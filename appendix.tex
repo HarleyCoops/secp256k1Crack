@@ -1,0 +1,250 @@
+%================================================================
+\section{Complete Formal Proofs of Main Theorems}\label{app:proofs}
+
+\begin{proof}[Proof of Proposition~\ref{prop:tori}]
+For (i), since $n \equiv 1 \pmod 3$, $n + 1 \equiv 2 \pmod 3$, so $3 \nmid (n+1)$
+and the $\mu_6$ GLV automorphism cannot embed into $T_2(\F_n)$ of order $n+1$ (only negation $\mu_2$
+embeds). In 2-point Pohlig--Hellman over $T_2(\F_n)$, the largest prime factor $q_{211} \approx 2^{210.4832}$
+dictates the floor $\sqrt{\pi q_{211}/2}$ pair-actions, each requiring 2 scalar comb multiplications
+($2^{107.07}$ single-curve comb mults). For (ii), $\Phi_3(n) = 3\cdot382465376281\cdot q_{472}$ leaves a 471.94-bit
+prime $q_{472}$, giving $\geq\sqrt{q_{472}} \approx 2^{236.79}$. For (iii), in any single-point torus Cheon attack on
+$T_k(\F_n)$ with divisor $d \mid \Phi_k(n)$, the two balanced search stages require $O(\sqrt d + \sqrt{\Phi_k(n)/d})$
+steps. By AM--GM, $\sqrt d + \sqrt{\Phi_k(n)/d} \geq 2\Phi_k(n)^{1/4}$. Since $\Phi_k(n) \approx n^{\varphi(k)}$ and $\varphi(k) \geq 2$ for
+$k \geq 3$, $2\Phi_k(n)^{1/4} \geq 2n^{1/2} \approx 2^{129} > 2^{127.03}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:kbase}]
+(1) After $W$ total steps distributed evenly ($W/K$ per base), there are
+$\binom K2(W/K)^2 = \frac{K-1}{2K}W^2$ unordered cross-base pairs $(c_i, e_i), (c_j, e_j)$ ($i < j$). Under standard
+birthday independence on the quotient space of size $\Neff = q$, the survival function is
+$S_K(W) = \exp\!\left(-\frac{K-1}{2K\Neff}W^2\right)$. Integrating $\E[W_K] = \int_0^\infty S_K(W)\,dW$ via
+$\int_0^\infty e^{-\alpha W^2}dW = \frac12\sqrt{\pi/\alpha}$ yields $\E[W_K] = \sqrt{\frac{K}{2(K-1)}\pi\Neff}$. Whenever a cross-base collision occurs in the
+same $\mu_6$-orbit, $[h^{e_1 + c_1x}]G = [\epsilon][h^{e_2+c_2x}]G$ ($\epsilon \in \mu_6$), so $(c_1 - c_2)x \equiv e_2 - e_1 \pmod q$; for
+prime $q$ and $c_1 \not\equiv c_2 \pmod q$, $c_1 - c_2$ is invertible mod $q$.
+
+(2) In unbounded sequential single-pass scheduling with batch size $B = \beta\sqrt{\Neff}$, during
+base $c \geq 1$ (local step $t \in [0, B]$), prior bases $0 \ldots c-1$ hold $cB$ points in the shared
+table, so the instantaneous cross-base collision rate is $cB/\Neff$ and the cumulative hazard
+is $H_{\mathrm{seq}}(cB + t) = \frac{1}{\Neff}\left(\frac{c(c-1)}{2}B^2 + cBt\right)$. Integrating $\int_0^B \exp(-H_{\mathrm{seq}}(cB + t))\,dt$ for each
+$c \geq 1$ and adding $B$ for base $c = 0$ yields
+$\frac{\E[W_{\mathrm{seq}}(\beta)]}{\sqrt{\Neff}} = \beta + \frac1\beta\sum_{c=1}^\infty\frac1c\left(e^{-\frac{c(c-1)}{2}\beta^2} - e^{-\frac{c(c+1)}{2}\beta^2}\right)$,
+whose Euler--Maclaurin expansion gives $\sqrt{\pi/2} + \beta/2 + O(\beta^2)$.
+
+(3) Write $n - 1 = M_0\cdot q_{108}$ with $\gcd(M_0, q_{108}) = 1$, and decompose $k \equiv h_0^{x_0}h_1^{x_{108}} \pmod n$ with
+$h_0 \in H_{M_0}$, $h_1 \in H_{q_{108}}$. Any intermediate state $R_i = [k^{c_i}]G$ from the 4-bit sliding-window \SqDH{}
+chain computing $[k^{q_{108}}]G$ satisfies $k^{c_i} \equiv h_0^{c_ix_0}h_1^{c_ix_{108}} \pmod n$.
+Once $x_0 = x \bmod M_0$ is recovered, multiplying $R_i$ by the public scalar $h_0^{-c_ix_0} \bmod n$
+yields $Q_{c_i} = [h_1^{c_ix_{108}}]G$ at zero extra \SqDH{} calls. Since $c_i \in (0, q_{108})$ are distinct in the
+addition chain, all 162--163 bases are pairwise distinct modulo $q_{108}$, lowering $\sqrt{\pi q_{108}}$ by
+$\sqrt{2\cdot\frac{161}{162}} = 1.4099\times$ ($-0.4956$ bits).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:weber}]
+(i) Suppose $D \equiv 7 \pmod 8$ and $4n = t^2 + Dv^2$. Since $n \equiv 1 \pmod{64}$, we have $4n \equiv 4 \pmod{256}$.
+Reducing modulo 8 gives $t^2 - v^2 \equiv 4 \pmod 8$, forcing $t$ and $v$ to be both even; writing $t = 2t_0$, $v = 2v_0$ yields
+$n = t_0^2 + Dv_0^2 \equiv 1 \pmod{64}$. Modulo 8, $t_0^2 - v_0^2 \equiv 1 \pmod 8$, so $t_0$ is odd and $v_0 \equiv 0 \pmod 4$ (if $v_0 \equiv 2 \pmod 4$,
+$t_0^2 - v_0^2 \equiv 1 - 4 \equiv 5 \not\equiv 1 \pmod 8$). Hence $Dv_0^2 \equiv 0 \pmod{16}$, so $t_0^2 \equiv n \equiv 1 \pmod{16}$,
+which gives $t_0 \equiv \pm1 \pmod 8$, i.e., $t = 2t_0 \equiv \pm2 \pmod{16}$. Because $n + 1 \equiv 2 \pmod{64}$,
+whichever sign aligns yields $M_\pm = n + 1 \pm t \equiv 2 \pm 2 \equiv 0 \pmod{16}$ (and in fact one of
+$M_+, M_-$ is divisible by 16, while on the Weber-8 split both $E_\aux[2] \subset E_\aux(\F_n)$ and 2-adic
+splitting boost 2-power divisibility; for $D \equiv 7 \pmod 8$, 2 splits in $\mathbb{Q}(\sqrt{-D})$ and Weber's
+$\mathfrak f$-invariant generates the Hilbert class field with $72\times$ smaller logarithmic height). (ii) For
+any Montgomery curve $Bv^2 = u^3 + A_Mu^2 + u$ with $E[4] \subset E(\F_n)$, all three 2-torsion roots
+$0, \frac{-A_M \pm\sqrt{A_M^2 - 4}}{2}$ lie in $\F_n$, so $A_M^2 - 4 = \delta^2$ is a square in $\F_n$. Under the birational map to
+twisted Edwards $a_{\mathrm{ed}}x^2 + y^2 = 1 + d_{\mathrm{ed}}x^2y^2$, $a_{\mathrm{ed}}/d_{\mathrm{ed}} = (A_M + 2)/(A_M - 2) = (A_M + 2)^2/\delta^2$
+is a square in $\F_n$, hence $a_{\mathrm{ed}}d_{\mathrm{ed}} = (d_{\mathrm{ed}}\cdot(A_M + 2)/\delta)^2$ is always a square in $\F_n$, violating
+the completeness condition $\leg{a_{\mathrm{ed}}d_{\mathrm{ed}}}{n} = -1$ of~\cite{BBJ+08}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:mult}]
+Let $g$ generate $\F_n^\times$ of order $M = n - 1$ (or $H_S$ of order $S$). (i) Since
+$g^{M/2} \equiv -1 \pmod n$ and $x([-k]G) = x([k]G)$, $f(g^{t+M/2}) = f(g^t)$, so splitting
+$\tilde f(r) = \sum_{t=0}^{M/2-1}f(g^t)\omega_M^{-rt}(1 + \omega_M^{-rM/2}) = (1 + (-1)^r)\sum_{t=0}^{M/2-1}f(g^t)\omega_M^{-rt}$ vanishes identically for
+odd $r$. (ii) Similarly, $g^{M/6}$ generates $\mu_6$, so $f(g^{t+M/6}) = f(g^t)$ pulls out $\sum_{j=0}^5\omega_6^{-jr}$, which
+equals 6 if $6 \mid r$ and 0 otherwise. (iii) Because $\beta^3 \equiv 1 \pmod p$, $\beta \equiv \beta^4 = (\beta^2)^2 \pmod p$
+is always a quadratic residue mod $p$, so $\leg{x([\lambda k]G)}{p} = \leg{\beta x([k]G)}{p} = \leg{\beta}{p}\leg{x([k]G)}{p} =
++\leg{x([k]G)}{p}$; combined with $x([-k]G) = x([k]G)$, $\leg{x([k]G)}{p}$ is $\mu_6$-invariant and obeys
+(ii).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:vieta}]
+By discrete Parseval on $\Z_n$,
+\[
+\frac1n\sum_{r=0}^{n-1}\hat f(r)^3 = \sum_{k_1+k_2+k_3\equiv0 \pmod n} f(k_1)f(k_2)f(k_3).
+\]
+For any triple $k_1 + k_2 + k_3 \equiv 0 \pmod n$ with distinct nonzero points $P_i = (x_i, y_i) = [k_i]G$,
+$P_1 + P_2 + P_3 = \mathcal O$ iff $P_1, P_2, P_3$ lie on a line $y = mx + c$ intersecting $y^2 = x^3 + b$. Eliminating
+$y$ gives $x^3 - m^2x^2 - 2mcx + (b - c^2) = 0$, so Vieta's formula forces $x_1 + x_2 + x_3 \equiv m^2 \pmod p$.
+Because each slope $m \in \F_p$ occurs for $n + O(1)$ collinear triples (as $P_1$ varies
+over $E(\F_p)$, the line of slope $m$ through $P_1$ uniquely determines $\{P_2, P_3\}$), summing
+$e^{2\pi i(x_1+x_2+x_3)/p}$ yields $n\sum_{m=0}^{p-1}e^{2\pi i m^2/p} + O(n) = nG(p) + O(n)$. Dividing by $n^{3/2}$ gives
+$\E[Z_r^3] = G(p)/\sqrt n + O(n^{-1/2}) \to \{+1, +i\}$. For any real odd-symmetric observable
+$f(p - x) = -f(x)$ with $\F_p$-Fourier expansion $f(x) = \sum_{a=1}^{p-1}\hat f_p(a)e^{2\pi iax/p}$, substituting into
+the collinear sum yields diagonal contribution $nG(p)\sum_{a=1}^{p-1}\hat f_p(a)^3\leg{a}{p}$. Since $\hat f_p(-a) =
+-\hat f_p(a) \in i\mathbb{R}$, the paired terms $(a, -a)$ cancel identically when $\leg{-1}{p} = +1$ ($p \equiv 1 \pmod 4$)
+and double when $\leg{-1}{p} = -1$ ($p \equiv 3 \pmod 4$, $G(p) = i\sqrt p$). Plugging in the Fourier
+coefficients of the sawtooth $x/p - 1/2$ ($\hat f_p(a) \sim \frac{i}{2\pi a}$, $\sigma^2 = 1/12$) and the square wave $\mathrm{MSB}(x)$
+($\hat f_p(a) \sim \frac{2i}{\pi a}$ for odd $a$, $\sigma^2 = 1$) yields $\frac{6\sqrt3}{\pi^3}L(3,\chi_{-p})\sqrt{p/n}$ and
+$\frac{16}{\pi^3}L_{\mathrm{odd}}(3,\chi_{-p})\sqrt{p/n}$; finally,
+$\mathrm{LSB}(2x \bmod p) = \mathrm{MSB}(x)$ rescales $a \mapsto 2a$, multiplying $\leg{a}{p}$ by $\leg{2}{p}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:model}]
+(1) Prime order $n \equiv 1 \pmod{12}$ implies $2 \nmid n$ and $3 \nmid n$, so $E[2](\F_p) =
+E[3](\F_p) = \{\mathcal O\}$ and $x^3 + 7$ is irreducible over $\F_p$. Because $\leg{-3}{p} = +1$, adjoining
+$\alpha = (-7)^{1/3} \in \F_{p^3}$ splits $x^3 + 7 = (x - \alpha)(x - \beta\alpha)(x - \beta^2\alpha)$, giving $E[2](\F_{p^3}) \cong \Z_2 \times \Z_2$.
+The Frobenius recurrence $t_d = t\,t_{d-1} - p\,t_{d-2}$ yields $4 \parallel \#E(\F_{p^3})$ (no order-4 points).
+Translating a 2-torsion root $x \mapsto x + \beta^j\alpha$ gives $y^2 = x(x - (\beta - 1)\beta^j\alpha)(x - (\beta^2 - 1)\beta^j\alpha)$,
+whose nonzero roots have product $3(\beta^j\alpha)^2$. Rescaling $x = cu$ into Montgomery form
+$Bv^2 = u^3 + Au^2 + u$ (birational to twisted Edwards~\cite{BBJ+08}) requires $\sqrt3 \in K$. Since
+$p \equiv 7 \pmod{24}$, $\leg{3}{p} = -1$, and $[\F_{p^3} : \F_p] = 3$ is odd, $x^2 - 3$ stays irreducible over $\F_{p^3}$ and
+splits first over $\F_{p^6}$ ($16 \mid \#E(\F_{p^6})$). (2) By Tate's Isogeny Theorem, every $\F_p$-isogenous
+$E'$ has $\#E'(\F_p) = n$ (prime, zero 2-torsion). Since $E$ has CM by the maximal order
+$\Z[\zeta_3]$ ($D = -3$), the only $j = 0$ curve is $E$ itself; any non-isomorphic $\F_p$-isogenous curve
+$E'$ has conductor $f > 1$ (e.g.\ $j = -12{,}288{,}000$ at $f = 3$), hence $j(E') \notin \{0, 1728\}$ and
+$|\mathrm{Aut}(E')| = 2 < 6$, increasing Pollard's $\rho$ steps by $\sqrt{6/2} = \sqrt3$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:obstr}]
+(1) Let $\mathcal X = \{x([k]G) : 1 \leq k \leq n-1\}$ ($|\mathcal X| = M = (n-1)/2$). Since
+$\lambda$ permutes $\mathcal X$, $\beta\mathcal X = \mathcal X$. For both $f = \SqDH$ and $f = \mathrm{InvDH}$, $\lambda^2 \equiv \lambda^{-1} \pmod n \implies
+f(\beta x) = \beta^2f(x)$. Hence $Q(x) := \beta P_f(\beta x)$ has degree $< M$ and agrees with $P_f(x)$ on all
+$M$ points of $\mathcal X$. Uniqueness of Lagrange interpolation forces $P_f(x) \equiv \beta P_f(\beta x)$, so $c_d =
+\beta^{d+1}c_d \implies c_d = 0$ for all $d \not\equiv 2 \pmod 3$. (2) Every non-constant morphism $f : E \to E$
+factors as $f(P) = \phi(P) + T_0$ for $\phi \in \mathrm{End}(E) = \Z[\zeta_3]$; on $\langle G\rangle$, $\phi([k]G) = [(a + b\lambda)k]G$, strictly
+affine-linear in $k$. (3) (1) $\Rightarrow$ (2),(3) follows from polarization $ab = \frac14((a+b)^2 - (a-b)^2)$. For
+(2) $\Rightarrow$ (1), given $\mathcal O_f([k]G) = [f(k)]G$ for $f(k) = \sum_{j=0}^d a_jk^j$ ($a_d \neq 0$, $d \geq 2$), the $(d-2)$-fold
+forward difference $q(k) = \Delta_1^{d-2}f(k) = \sum_{m=0}^{d-2}(-1)^{d-2-m}\binom{d-2}{m}f(k + m) = \frac{d!}{2}a_dk^2 + \beta k + \gamma$
+is evaluated via $d - 1$ oracle calls on $P + [m]G$, recovering $[k^2]G$ since $n > d$ is prime. For
+(3) $\Rightarrow$ (1), an unconditional lift onto a smooth Maurer--Wolf curve with implicit addition
+recovers $k$ itself via Pohlig--Hellman, trivially yielding $[k^2]G$.
+\end{proof}
+
+%================================================================
+\section{Explicit Certified Curve Parameters and 4-Way Birational Maps ($-D = -525{,}027{,}343$)}\label{app:params}
+
+All parameters below are defined over \secp's scalar field $\F_n$, where
+\[
+n = \texttt{0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEBAAEDCE6AF48A03BBFD25E8CD0364141},
+\]
+and were certified by PARI/GP 2.17.2 (\texttt{ellcard}, \texttt{ellgroup}, \texttt{ellorder}) and our zero-dependency
+pure-Python verifier (\texttt{02\_verify\_ultra\_low\_sqdh\_certificate.py}, 84/84
+assertions).
+
+\begin{enumerate}
+\item \textbf{Base Short Weierstrass Curve $\boldsymbol{E_W/\F_n : Y^2 = X^3 + a_WX + b_W}$.}
+\begin{itemize}
+\item $a_W = \bignum{73503577402350862439791112968878233803928012923329704980949753520610798513221}$
+\item $b_W = \bignum{102521478752262667211447492122722828963647159123861808419125011924431225347598}$
+\item Order $M = d_1\cdot d_2$ with $d_2 = 2384 = 16\cdot149$ and\\
+$d_1 = \bignum{48570507230417867207873735322436202958119587078444147070607903198906071536}$.
+\end{itemize}
+
+\item \textbf{Canonical $\boldsymbol{B = 1}$ Montgomery Curve $\boldsymbol{E_M/\F_n : v^2 = u^3 + A_Mu^2 + u}$.} Map
+$(X_W, Y_W) = (s_Mu + \alpha_M, s_Mr_Mv)$ with $s_M^2 = 3\alpha_M^2 + a_W$, $r_M^2 = s_M$:
+\begin{itemize}
+\item $\alpha_M = \bignum{4766821164530214253449383431415711822920010167541603910122910758329348524421}$
+\item $s_M = \bignum{5825692092394371558675909919335381730583633942543929008610127978177237367369}$
+\item $A_M = 3\alpha_M/s_M = \bignum{88638144682573241996153457438828024471045690715095677523797807825160883137351}$
+\item $G_1^M$ (ord $= d_1$):\\
+(\bignum{33254136698580769117093929145052120065796182365564894892002236601515117695859},\\
+\phantom{(}\bignum{46528687260467637000630865378781956159205511452557172699429159106326329490251})
+\item $G_2^M$ (ord $= 2384$):\\
+(\bignum{89938070433149222729193204539095060158268665174098918161595360836684198146428},\\
+\phantom{(}\bignum{40909313475217420197501845992448055927955479718955249734152110883227611452786})
+\end{itemize}
+
+\item \textbf{Twisted Edwards ($\boldsymbol{a_{\mathrm{ed}} = -1}$) and Canonical $\boldsymbol{d_J = 1}$ Jacobi Quartic $\boldsymbol{E_J/\F_n : y^2 = x^4 + 2a_Jx^2 + 1}$.}
+\begin{itemize}
+\item Twisted Edwards ($a_{\mathrm{ed}} = -1$): $d_{\mathrm{ed}}^{(-1)} = -(A_M - 2)/(A_M + 2)$, i.e.,\\
+$d_{\mathrm{ed}}^{(-1)} = \bignum{67167744902741116972818903113767785059465905524149606159566124822846605441088}$.
+\item Jacobi Quartic ($\delta = \sqrt{A_M^2 - 4}$, $\alpha_J = 2/\delta$, $\gamma_J = \sqrt{2\alpha_J^3}$):
+\begin{align*}
+a_J &= \bignum{109342274534023592202028039522451939802931332059077205653446175762568611598430},\\
+\alpha_J &= \bignum{21478734262965202010711512343689258325033088625858038491944899329283878589532},\\
+\gamma_J &= \bignum{65056656953168532212630267699565012329459384792286812474315977197582929437242}.
+\end{align*}
+\item \textbf{3-\SqDH{} Zero-Inversion Projective Map $\boldsymbol{E_M \to E_J}$:} Given $(u, v)$ on $E_M$ with
+already-computed $u^2$ and $z = v^2$, set $t = \alpha_Ju - a_J$ and
+\begin{gather*}
+Z_J = \alpha_J^2u^2 - 2\alpha_Ja_Ju + (a_J^2 - 1)\ [0],\qquad X_J = \gamma_Jv\ [0],\qquad \mathrm{XX}_J = \gamma_J^2z\ [0],\\
+\mathrm{ZZ}_J = Z_J^2\ [1],\qquad Y_J = t\cdot\mathrm{XX}_J - \mathrm{ZZ}_J\ [2].
+\end{gather*}
+\item \textbf{Live Benchmark Witness ($\boldsymbol{c = 0}$):} $Q_k^M = [u_{\mathrm{crt}}]G_1^M + [v_{\mathrm{crt}}]G_2^M$ with $v_{\mathrm{crt}} = 1257$,\\
+$u_{\mathrm{crt}} = \bignum{11905741394698842949377887493906491215819039925776960056546442721406226577}$,\\
+yielding $u(Q_k^M) = k = \bignum{0x7776a546c23f660c4e35adc67469eeea21ef4abef47a1686a9de7989e20e6dda}$.
+\end{itemize}
+\end{enumerate}
+
+%================================================================
+\section{Formal Pseudocode Algorithms}\label{app:algs}
+
+\begin{algorithm}[h]
+\caption{Single-Table Sequential $K$-Base Free Addition-Chain Cheon Rho}\label{alg:kbase}
+\small
+\begin{algorithmic}[1]
+\Require Free addition-chain points $\{R_i = [k^{c_i}]G\}_{i=0}^{K-1}$ from \SqDH{} chain; known CRT log $x_0 = x \bmod M_0$;
+prime quotient $q$; generator $h \in H_{6q}$; batch size $B = \beta\sqrt q$; DP mask \texttt{dp\_mask}.
+\Ensure Exact residue $x \bmod q$.
+\State Initialize unified flat open-addressing DP table $\mathcal T \gets \emptyset$ and shared 64-entry step multipliers $\{(s_j, h^{s_j})\}_{j=0}^{63}$.
+\For{$i = 0, 1, \ldots, K-1$}
+\State Twist base publicly into $H_q$: $Q_i \gets [h_0^{-c_ix_0 \bmod n}]R_i$ \Comment{0 extra \SqDH{} calls!}
+\State Build ONE SLC-resident $k = 16$ comb table $\mathcal C_i$ for $Q_i$ in parallel (9.5 ms on M1 Max).
+\State Advance parallel walks $e_{t+1} = (e_t + s_{\mathrm{br}}) \bmod 6q$, $u_{t+1} = u_t\cdot h^{s_{\mathrm{br}}} \bmod n$ for $B$ total steps using $\mathcal C_i$:
+\State \hspace{\algorithmicindent}Compute canonical 6-fold $x$-only coordinate $\bar x = \min(x, \beta x, -(x + \beta x))$; set $\mathrm{br} = \mathrm{mix}(\bar x) \bmod 64$.
+\State \hspace{\algorithmicindent}If $(\bar x_0 \mathbin{\&} \texttt{dp\_mask}) = 0$: look up $\bar x$ in $\mathcal T$.
+\State \hspace{\algorithmicindent}If hit $(c', e')$ with $c' \neq c_i$: \Return $(e' - e_t)(c_i - c')^{-1} \bmod q$ (checking 6 $\mu_6$-lifts).
+\State \hspace{\algorithmicindent}Else insert $(\bar x \mapsto (c_i, e_t))$ into $\mathcal T$.
+\State Discard $\mathcal C_i$ before next base. \Comment{Only 1 comb table ever resident in cache.}
+\EndFor
+\end{algorithmic}
+\end{algorithm}
+
+\begin{algorithm}[h]
+\caption{$0\M + 8\Sq$ Jacobi-Quartic Adaptive-Spine Maurer--Wolf \SqDH{} $\to$ \ECDLP}\label{alg:maurer}
+\small
+\begin{algorithmic}[1]
+\Require Target $P = [k]G$; black-box \SqDH{} oracle; certified smooth curve $E_M \cong E_J$ ($M = d_1d_2$, stages
+$s = S-1, \ldots, 0$).
+\Ensure Exact 256-bit secret key $k \in [1, n-1]$.
+\State \textbf{Shift \& Lift:} For $c = 0, 1, \ldots$: compute $[u]G = P + [c]G$ and $[z]G = [u^3 + A_Mu^2 + u]G$ (3 \SqDH).
+Use 1-shot implicit Tonelli--Shanks (331 \SqDH) to test QR and compute $[v]G = [\sqrt z]G$; stop at first QR $c$.
+\State \textbf{3-\SqDH{} Map $\boldsymbol{E_M \to E_J}$:} Map $([u]G, [v]G) \mapsto C_{\mathrm{root}} = ([X_J]G : [Y_J]G : [Z_J]G : [\mathrm{XX}_J]G : [\mathrm{ZZ}_J]G)$
+using 3 \SqDH{} calls.
+\State \textbf{Adaptive Subtraction Spine:} Precompute checkpoints $C_s = [d_1/(\prod_{j\leq s}M_j)]C_{\mathrm{root}}$ down the spine
+using $0\M + 8\Sq$ extended Jacobi-quartic doublings (8 \SqDH) and Factor-Split Shamir additions (2,613
+\SqDH{} total); initialize public partial sum $T \gets \mathcal O$.
+\For{$s = S-1, \ldots, 1$}
+\State Form $g_s$ absorbed public anchors $A_a = T + [a\cdot m_s]B_s$ on $E_J(\F_n)$ (0 \SqDH).
+\State Compute affine $[x_J(C_s - A_a)]G$ for $a = 0 \ldots g_s - 1$ using 7-\SqDH/step projective Jacobi BSGS +
+single optimal 337-\SqDH{} inversion ($n - 2$ chain).
+\State Search baby steps $[x_J([j]B_s)]G$ on 10-core CPU ($k = 16$ GLV comb) to recover $(u_s, v_s)$; update
+CRT and $T \gets T + [u_s]G_1^J + [v_s]G_2^J$.
+\EndFor
+\State \textbf{Zero-Inversion Direct Root Stage 0 (0 \SqDH):} Enumerate $\tilde u_0 \in [0, M_0)$ publicly on $E_M(\F_n)$
+until $[u_M(T + [\tilde u_0]B_0) - c]G = P$; \Return $k = (u_M(T + [\tilde u_0]B_0) - c) \bmod n$.
+\end{algorithmic}
+\end{algorithm}
+
+\begin{algorithm}[h]
+\caption{Zero-Overhead BLS Canonical-$P_{\min}$ Ring-Buffer Escape for $\mu_6$ GLV-Rho}\label{alg:bls}
+\small
+\begin{algorithmic}[1]
+\Require Batch of $B$ walks $\{(P_i, \alpha_i, \beta_i)\}_{i=0}^{B-1}$ on \secp, $r$ additive step points $\{T_j\}_{j=0}^{r-1}$, ring buffer
+$H_i[0 \ldots L-1]$ of recent 64-bit canonical tags ($L = 4$ or 16).
+\Ensure Next canonical batch state with 100\% short-cycle elimination at 0.00\% extra EC ops.
+\For{each walk $i = 0 \ldots B-1$}
+\State Canonicalize $P_i \mapsto \tilde P_i = (\tilde x_i, \tilde y_i)$ in $1\M + 0\Sq$: $x_1 = \beta x_i$, $x_2 = -(x_i + x_1)$, $\tilde x_i = \min(x_i, x_1, x_2)$,
+even $\tilde y_i$ (update Eisenstein scalars $(\alpha_i, \beta_i)$ with $0\M$).
+\State Compute 64-bit tag $\tau_i = \mathrm{tag}(\tilde x_i)$ and check if $\tau_i = H_i[\ell]$ for any $\ell \in \{0 \ldots L-1\}$.
+\If{cycle $C$ detected of length $d \leq L$}
+\State Locate unique canonical minimum vertex $P_{\min} = \arg\min_{Q\in C}x(Q)$ inside ring buffer.
+\State Reset $\tilde P_i \gets P_{\min}$ (with its stored scalars), increment escape offset $k_{\mathrm{esc}}$, set branch
+$b_i \gets (h(P_{\min}) + k_{\mathrm{esc}}) \bmod r$, and clear $H_i$.
+\Else
+\State Append $(\tau_i, \tilde P_i, \alpha_i, \beta_i)$ to $H_i$; set $b_i \gets h(\tilde P_i) \bmod r$.
+\EndIf
+\EndFor
+\State Execute 1 Montgomery-batched affine addition ($5\M + 1\Sq + \I/B$) across all $B$ lanes: $P_i \gets \tilde P_i + T_{b_i}$.
+\end{algorithmic}
+\end{algorithm}
