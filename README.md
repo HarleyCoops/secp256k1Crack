@@ -1,101 +1,227 @@
-# crypto
+<div align="center">
 
-Code, proofs, custom `Quartic` (`.qmw`) cryptanalysis language, and recovered LaTeX source for:
+# `secp256k1` Concrete Auxiliary-Input Cryptanalysis, `Quartic` (`.qmw`), & `SqDH` Frontier
 
-> **From $2^{54.37}$ Free-Base Cheon to 5,951-Query Jacobi-Quartic Maurer–Wolf: Concrete
-> Auxiliary-Input Cryptanalysis, Spectral Structure, and Cycle-Free GLV-Rho on `secp256k1`**
-> — Cassandra A. Heart (Quilibrium, Inc.)
+**From $2^{54.37}$ Free-Base Cheon on Colab Ultra GPUs to a `5,889`-Query Zero-Python Jacobi-Quartic Maurer–Wolf Solver & Lean-Verified $q^{2/5+o(1)}$ Audits**
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/HarleyCoops/crypto/blob/main/cheon_colab/cheon_148bit_colab_ultra.ipynb)
+![Language: Quartic (.qmw)](https://img.shields.io/badge/DSL-Quartic%20(.qmw)%20C%2B%2B17%20VM-7c3aed)
+![Record: 5,889 SqDH](https://img.shields.io/badge/256--Bit%20Maurer--Wolf-5%2C889%20SqDH%20Record-059669)
+![Cheon: 147.92 Bits](https://img.shields.io/badge/CUDA%20%2B%20OpenMP%20Cheon-147.9245%20Bits%20Live-2563eb)
+![Lean 4: 39 Modules](https://img.shields.io/badge/Lean%204-39%20Proof%20Modules-d97706)
+
+*Code, live cryptographic certificates, Colab Ultra GPU notebooks, custom `Quartic` (`.qmw`) compiler/VM, Lean 4 proofs, and recovered LaTeX source based on Cassandra A. Heart's paper:*
+**"From $2^{54.37}$ Free-Base Cheon to 5,951-Query Jacobi-Quartic Maurer–Wolf: Concrete Auxiliary-Input Cryptanalysis, Spectral Structure, and Cycle-Free GLV-Rho on `secp256k1`"**
+
+[Live Leaderboard](#live-verified-results--leaderboard) •
+[Colab Ultra GPU Notebook](#google-colab-ultra-gpu-suite-cheon_colab) •
+[`Quartic` (`.qmw`) Language](#the-quartic-qmw-language--zero-python-vm) •
+[Security Boundary & Lean 4](#security-boundary-audit-can-we-unlock-arbitrary-secp256k1-keys) •
+[Future Roadmap](#future-ideas--development-roadmap)
+
+</div>
 
 ---
 
-## Repository Layout
+## Overview & Cryptanalytic Landscape
 
-| Path | Contents |
-|---|---|
-| `maurer_wolf_quartic/` | **Zero-Python `Quartic` (`.qmw`) language & C++17 multi-threaded VM** (`quartic_vm.cpp`) + full 256-bit `0M + 8S` Jacobi-quartic Maurer–Wolf solver (`maurer_wolf_256.qmw`) achieving **`5,889 SqDH` queries** (`212.8×` below the unoptimized Python PH baseline and `-62` below the paper's `5,951` record), `34.31 s` Fast crack, `k+3` QNR-shift control, and `66/66` native assertions |
-| `cheon_colab/` | Heterogeneous CUDA GPU + OpenMP CPU Colab Ultra replication of the live **147.92-bit Cheon crack** (`cheon_148bit_colab_ultra.ipynb`, `cheon_engine.cu`, `18/18` assertions), correctness-first Python Maurer–Wolf baseline (`maurer_wolf.py`, `1,253,085 SqDH`), and `verify_sqdh_2_5_ledger.py` |
-| `sqdh-list-research/` | Lean 4 proofs & notes for the conditional $q^{2/5+o(1)}$ ($2^{102.4}$ asymptotic scale) asymmetric bipartite-cycle $\mathsf{SqDH}$ reduction and galactic contractor audits |
-| `main.tex`, `appendix.tex` | Full paper text, Sections 1–7, Tables 1–5, Proofs (App. A), Certified Curve Parameters (App. B), Algorithms 1–3 (App. C) |
-| `figures/*.pdf`, `original/paper1.pdf` | Vector-cropped Figures 1–4 and original PDF |
+This repository investigates **exact concrete complexity** across every known algebraic entry point into `secp256k1` ($E/\mathbb{F}_p : y^2 = x^3 + 7$, prime scalar order $n$):
+
+```mermaid
+flowchart TD
+    PK["Target secp256k1 Public Key P = [k]G (256-bit secret k)"]
+
+    PK -->|"Regime 1: Black-Box SqDH Oracle ([a]G -> [a^2 mod n]G)"| MW["0M + 8S Jacobi-Quartic Maurer-Wolf (.qmw)"]
+    PK -->|"Regime 2: Auxiliary Power Points {[k^d]G}"| CH["CUDA PTX + OpenMP Free-Base Cheon (Colab Ultra)"]
+    PK -->|"Regime 3: Standalone Key Only (Zero Oracle)"| SA["Asymmetric 3-List Semaev Audit & GLV-Rho (Lean 4)"]
+
+    MW --> MW_OUT["FULL 256-BIT KEY RECOVERED LIVE: 5,889 SqDH Record / 34.31 s Fast"]
+    CH --> CH_OUT["147.9245 BITS RECOVERED LIVE: ind_7(k) mod (S * q57 * q67)"]
+    SA --> SA_OUT["2^127.03 SECURITY INTACT: q^(2/5) gated on theta < 1/8 (< 2^21 ops/call)"]
+```
+
+> [!IMPORTANT]
+> **Standalone `secp256k1` keys are NOT broken.** The full 256-bit recovery (`5,889 SqDH` queries) and 147.92-bit Cheon recovery (`~2^{35.5}` group steps) operate strictly under **sealed `SqDH` oracle** or **strong-DH auxiliary-input** models. In standard Bitcoin, Ethereum, ECDSA, and ECDH deployments—where neither `[a^2 mod n]G` nor `[k^d]G` is exposed—unassisted classical security remains **$2^{127.03}$ group operations** ($\mu_6$ cycle-free GLV-rho).
 
 ---
 
-## The `Quartic` (`.qmw`) Language: How `.qmw` Files Work and Run
+## Live Verified Results & Leaderboard
 
-`Quartic` (`.qmw` = *Quartic Maurer–Wolf*) is a domain-specific, capability-safe algebraic cryptanalysis language implemented in pure C++17 (`maurer_wolf_quartic/quartic_vm.cpp`, zero external libraries, zero Python).
+All benchmark runs target the deterministic sealed secret $k_{\text{bench}} = \operatorname{SHA-256}(\text{"secp256k1-live-q57-cheon-2026"}) \bmod n$:
 
-### 1. Execution Pipeline
-1. **Lexer & Recursive-Descent AST Parser:** Tokenizes `.qmw` source into `fn` declarations, lexical `let` bindings, `if`/`else`, `while`, `for i in a..b` ranges, arrays, JSON-serializable maps, overloaded algebraic operators, and `assert(cond, msg)` proof gates.
-2. **Startup Table Synthesis (~120 ms):** Before executing top-level statements, the VM builds an L3-resident **`16.54 MiB` $k = 16$ signed GLV comb table** for `secp256k1`'s generator $G$ (`271,024` compact affine points in pure 32-bit limbs) using batched Montgomery inversions.
-3. **Capability-Tagged Tree-Walking VM + Hardware Intrinsics:** High-level protocol math (Tonelli–Shanks lifting, birational maps, `0M + 8S` Jacobi-quartic chains, polarization, Garner CRT) executes directly in `.qmw` over sealed handles, while embarrassingly parallel baby-step sweeps dispatch to multi-threaded C++17 `std::thread` intrinsics (`bsgs_jacobi_search`, `direct_root_stage0`) running 128-lane Montgomery batch inversions.
+```text
+k_bench = 0x7776a546c23f660c4e35adc67469eeea21ef4abef47a1686a9de7989e20e6dda
+```
 
-### 2. First-Class Algebraic & Capability Types
+| Solver / Operating Point | Stack | Model | `Lift+Map` | `Spine` | `Inv+BSGS` | **Total `SqDH`** | Wall Time | Bits Recovered & Checks |
+|---|---|---|---:|---:|---:|---:|---:|---|
+| **[`Quartic` Ultra-Low Record](maurer_wolf_quartic/cert_ultra_low_sqdh_record.json)** | `.qmw` on C++17 12T VM | Sealed `SqDH` | `337` | **`2,551`** | **`3,001`** | **`5,889`** 🏆 | `864.96 s` | **256 / 256 b** (`21/21` native) |
+| Paper Record Baseline (Heart, Table 3) | Rust + C++ (M1 Max 10C) | Sealed `SqDH` | `337` | `2,613` | `3,001` | `5,951` | `165.62 s` | **256 / 256 b** (`21/21` Python) |
+| **[`Quartic` Fast Mode](maurer_wolf_quartic/cert_jacobi_fast.json)** | `.qmw` on C++17 12T VM | Sealed `SqDH` | `337` | `2,551` | `9,785` | **`12,673`** | **`34.31 s`** ⚡ | **256 / 256 b** (`21/21` native) |
+| **[`Quartic` QNR Control (`k+3`)](maurer_wolf_quartic/cert_jacobi_qnr_shift_control.json)** | `.qmw` on C++17 12T VM | Sealed `SqDH` | `1,339` (`c=3`) | `2,551` | `9,785` | **`13,675`** | **`43.60 s`** | **256 / 256 b** (`c=0,1,2` QNR rejected) |
+| **[Python PH Reference](cheon_colab/full-key-certificate.json)** | Pure Python (`maurer_wolf.py`) | Sealed `SqDH` | `1,286` | *(indep. PH)* | *(2048-blk)* | `1,253,085` | `409.66 s` | **256 / 256 b** (correctness baseline) |
+| **[Colab Ultra Cheon Crack](cheon_colab/cheon_148bit_colab_ultra.ipynb)** | CUDA PTX + OpenMP | Cheon / `389 SqDH` | — | — | — | `389` *(or aux)* | `~2–8 min` *(H100/A100)* | **147.9245 b** (`18/18` assertions) |
+| **[Zero-Oracle Intersection Audit](maurer_wolf_quartic/zero_oracle_intersection.qmw)** | `.qmw` on C++17 VM | **Zero Oracle** | `0` | `0` | `0` | **`0`** | `0.37 s` | Proves $2^{255}$ conservation + 20b blind BSGS |
 
-| `Quartic` Type | Representation | Permitted Operations & Security Boundary |
+<details>
+<summary><b>📊 Expand Full 9-Stage Breakdown of Our <code>5,889-SqDH</code> World-Record Crack (<code>cert_ultra_low_sqdh_record.json</code>)</b></summary>
+
+<br/>
+
+Auxiliary Weber-8 CM curve ($-D = -525{,}027{,}343$) over $\mathbb{F}_n$: $E_M(\mathbb{F}_n) \cong E_J(\mathbb{F}_n) \cong \mathbb{Z}_{d_1} \times \mathbb{Z}_{2384}$ ($2384 = 16 \cdot 149$).
+Overhead: **`337 SqDH`** (1-shot $\mu_{64}$ Tonelli–Shanks + 3-`SqDH` zero-inversion map) + **`2,551 SqDH`** (Generalized Signed-Offset Shamir JSF Spine) + **`3,001 SqDH`** (7-`SqDH`/step Projective BSGS) = **`5,889 SqDH`** (`212.8×` below the unoptimized Python PH baseline and **`62 SqDH` below** the paper's `5,951` record).
+
+| Stage $s$ | Modulus $M_s$ (Factorization) | Rank-2 $r_2$ | Giant Steps $g_s$ | Stage `SqDH` | Baby Ops Evaluated | Time (s) | Recovered $u_{\text{crt}} \bmod M_s$ | $v_s$ |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|
+| **8** | `33,530,554,423` (prime) | `1` | `20` | `476` | `620,692,224` | `321.01` | `19,441,427,159` | — |
+| **7** | `736,507` (`149 · 4,943`) | `149` | `1` | `341` | `47,519,167` | `27.45` | `416,224` | `65` |
+| **6** | `9,118,192` (`16 · 569,887`) | `16` | `1` | `341` *(0-SqDH guard!)* | `71,684,746` | `40.14` | `5,208,785` | `9` |
+| **5** | `286,401,769` (`41 · 6,985,409`) | `1` | `2` | `349` | `47,801,984` | `24.29` | `102,575,391` | — |
+| **4** | `7,530,239` (prime) | `1` | `1` | `341` | `1,851,776` | `1.09` | `4,832,389` | — |
+| **3** | `151,277,087` (`13 · 11,636,699`) | `1` | `1` | `341` | `75,369,216` | `44.15` | `102,512,857` | — |
+| **2** | `2,592,784,379` (prime) | `1` | `6` | `378` | `109,947,776` | `58.53` | `1,728,024,114` | — |
+| **1** | `17,149,149,799` (prime) | `1` | `14` | `434` | `590,461,190` | `344.09` | `15,587,451,796` | — |
+| **0** | `14,868,929` *(direct root)* | `1` | `0` | **`0`** | `3,837,696` | `3.17` | `2,704,392` | — |
+| **Total** | **$\prod M_s = d_1$ (244.82 bits)** | **`2,384`** | **`46`** | **`3,001`** | **`1,569,165,775`** | **`864.96`** | **`u_crt = 11905741...6226577`** | **`v_crt = 1257`** |
+
+</details>
+
+---
+
+## Google Colab Ultra GPU Suite (`cheon_colab/`)
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/HarleyCoops/crypto/blob/main/cheon_colab/cheon_148bit_colab_ultra.ipynb)
+
+[`cheon_colab/cheon_148bit_colab_ultra.ipynb`](cheon_colab/cheon_148bit_colab_ultra.ipynb) is a **100% self-contained turnkey notebook** (embedding its CUDA C++17 kernel, sealed oracle, and 18-assertion verifier directly in notebook cells) built to replicate and accelerate the paper's live **147.92-bit Cheon crack** on **Colab Ultra (`H100 80GB`, `A100 80GB`, or `L4 24GB` + multi-core Xeon/EPYC CPUs)**.
+
+### How to Run on Colab Ultra
+1. Click **Open in Colab** above (or upload [`cheon_colab/cheon_148bit_colab_ultra.ipynb`](cheon_colab/cheon_148bit_colab_ultra.ipynb)).
+2. Select **`Runtime → Change runtime type → H100 GPU` (or `A100 GPU`) + `High-RAM`**.
+3. Click **`Runtime → Run all`**.
+
+### Heterogeneous GPU + CPU Engine Architecture ([`cheon_engine.cu`](cheon_colab/cheon_engine.cu))
+- **Pure-32-Bit PTX Comba Arithmetic:** Exploits inline PTX `mad.lo.cc.u32` / `madc.hi.cc.u32` carry chains and `secp256k1` Solinas reduction ($2^{256} \equiv 2^{32} + 977 \pmod p$) with zero local-memory register spills.
+- **L2-Pinned `33.08 MiB` Dual $k = 16$ GLV Comb:** Pins the signed-digit comb tables inside H100's `50 MB` / A100's `40 MB` L2 cache via `cudaAccessPropertyPersisting`.
+- **Warp-Batched Montgomery Inversion + Cross-Device DP Table:** Double-buffered CUDA streams and concurrent OpenMP CPU worker threads feed canonical $\mu_6$-quotient distinguished points $\bar{x} = \min(x, \beta x, -(x + \beta x))$ into a unified lock-free 64-bit CAS table until a live cross-base (`GPU <-> GPU` or `GPU <-> CPU`) collision solves $6 \cdot q_{67}$ (`69.83`-bit subgroup), combining via CRT with $S$ and $q_{57}$ for **`147.9245` bits** of $\operatorname{ind}_7(k) \bmod (n - 1)$.
+- **Companion Verification & CLI Tools:**
+  - [`cheon_recovery.py`](cheon_colab/cheon_recovery.py) & [`test_cheon_recovery.py`](cheon_colab/test_cheon_recovery.py) — Standalone transcript replay, toy exhaustive checks, and published residue verification (`paper-verification.json`).
+  - [`maurer_wolf.py`](cheon_colab/maurer_wolf.py) & [`verify_maurer_wolf.py`](cheon_colab/verify_maurer_wolf.py) — Strongly-unified 7-coordinate Bernstein–Lange Python Maurer–Wolf baseline (`full-key-certificate.json`).
+  - [`verify_sqdh_2_5_ledger.py`](cheon_colab/verify_sqdh_2_5_ledger.py) — Pure-Python numerical auditor for the conditional $q^{2/5}$ Semaev ledger.
+
+---
+
+## The `Quartic` (`.qmw`) Language & Zero-Python VM
+
+To execute the full 256-bit `0M + 8S` Jacobi-quartic Maurer–Wolf solver with **zero Python** and **provable black-box `SqDH` isolation**, [`maurer_wolf_quartic/`](maurer_wolf_quartic/README.md) introduces **`Quartic` (`.qmw`)**—a custom algebraic cryptanalysis language powered by a standalone 2,400-line C++17 compiler and multi-threaded VM ([`quartic_vm.cpp`](maurer_wolf_quartic/quartic_vm.cpp)).
+
+### Capability-Enforced Type System
+| `Quartic` Type | Backing Representation | Capabilities & Vault Enforcement |
 |---|---|---|
-| `Int` | 256-bit signed integer | Exact big-integer arithmetic (`+`, `-`, `*`, `/`, `%`, `bit_len`, `bit_at`, `mulmod`, `modinv`) for lossless 256-bit Garner CRT |
-| `Fn` | $\mathbb{F}_n$ (`mod secp256k1` order $n$) | Full field arithmetic (`+`, `-`, `*`, `/` via Fermat/Solinas reduction, `fn_pow`, `fn_inv`) |
-| `SecpPt` | Affine `secp256k1` point over $\mathbb{F}_p$ | Curve group law (`+`, `-`, `Fn * SecpPt`, `secp_mul_G`, `==`, `secp_is_inf`) |
-| `JacobiPub` | Extended $(X:Y:Z:XX:ZZ)$ on $E_J(\mathbb{F}_n)$ | Public auxiliary-curve arithmetic (`0M + 8S` doubling, `19S` addition, scalar mul, `jacobi_to_mont_u`) |
-| `Oracle` | Handle to `SealedOracleVault` | `oracle_new(seed, offset)`, `oracle_target_cipher(box)`, `oracle_queries(box)` |
-| `CipherPt` | Opaque token $[x]G$ inside vault | **Capability-sealed:** supports homomorphic `A + B`, `A - B`, `-A`, `Fn * A`, `sqdh(box, A)` (`+1` query), and `reveal(box, A) -> SecpPt`. **Cannot** be cast, printed, or inspected as `Fn` or `Int`. |
+| `Int` | 256-bit signed integer | Exact big-integer math (`+`, `-`, `*`, `/`, `%`, `bit_len`, `bit_at`, `mulmod`, `modinv`) for Garner CRT |
+| `Fn` | $\mathbb{F}_n$ (`mod secp256k1` $n$) | Prime-field arithmetic (`+`, `-`, `*`, `/`, `fn_pow`, `fn_inv`) |
+| `SecpPt` | Affine `secp256k1` point | Curve group ops (`+`, `-`, `Fn * SecpPt`, `secp_mul_G`, `==`, `secp_is_inf`) |
+| `JacobiPub` | Extended $E_J(\mathbb{F}_n)$ point | Public $(X:Y:Z:XX:ZZ)$ curve ops, `jacobi_from_mont`, `jacobi_to_mont_u` |
+| `Oracle` | `SealedOracleVault` ID | `oracle_new(seed, shift)`, `oracle_target_cipher(box)`, `oracle_queries(box)` |
+| `CipherPt` | Sealed slot token $[a]G$ | **Opaque capability:** permits `A + B`, `A - B`, `-A`, `Fn * A` (`0 SqDH`), `sqdh(box, A)` (`+1 SqDH`), and `reveal(box, A) -> SecpPt`. **No cast or scalar getter exists in the VM.** |
 
-Because `CipherPt` holds only an integer index into `SealedOracleVault::hidden_scalars_` (a `private` C++ vector with no getter), `.qmw` code is **type-theoretically incapable of cheating**: the only nonlinear operation on hidden scalars is `sqdh(box, A)`, and every call increments an immutable query counter.
+### Example `.qmw` Kernel (`0M + 8S = 8 SqDH` Extended Jacobi Doubling)
+```rust
+// Equation (6) in pure Quartic (.qmw): 0M + 8S = 8 SqDH calls on sealed CipherPt wires!
+fn jdbl_0m8s(box, P) {
+    let A_J_loc = Fn(109342274534023592202028039522451939802931332059077205653446175762568611598430);
+    let inv2 = Fn(1) / Fn(2);
+    let two_div_aJ = Fn(2) / A_J_loc;
 
-### 3. Build & Run `.qmw` Programs (Zero Python)
+    let X1 = P[0]; let Y1 = P[1]; let Z1 = P[2]; let XX1 = P[3]; let ZZ1 = P[4];
+    let B   = sqdh(box, Y1);                                      // [1]
+    let B2  = sqdh(box, B);                                       // [2]
+    let U   = sqdh(box, XX1);                                     // [3]
+    let V   = sqdh(box, ZZ1);                                     // [4]
+    let Z3  = V - U;
+    let ZZ3 = sqdh(box, Z3);                                      // [5]
+    let T   = (sqdh(box, X1 + Z1) - XX1) - ZZ1;                   // [6]
+    let T2  = two_div_aJ * ((B - U) - V);                         // [0 SqDH: public Fn scale!]
+    let X3  = inv2 * ((sqdh(box, T + Y1) - T2) - B);              // [7]
+    let XX3 = sqdh(box, X3);                                      // [8]
+    let Y3  = (Fn(2) * B2 - A_J_loc * XX3) - ZZ3;                 // [0 SqDH!]
+    return [X3, Y3, Z3, XX3, ZZ3];
+}
+```
 
+### Build & Run `.qmw` Programs Locally
 ```bash
 cd maurer_wolf_quartic
 clang++ -O3 -std=c++17 -march=native quartic_vm.cpp -o quartic_vm
 
-# Execute all 3 live 256-bit cracks + 66/66 native cryptographic assertions:
+# 1. Run all 3 full 256-bit cracks (Fast 34s, QNR k+3 Control, and 5,889-SqDH Record) + 66/66 assertions:
 ./quartic_vm maurer_wolf_256.qmw
+
+# 2. Run the zero-oracle Cheon x Maurer-Wolf candidate-intersection audit (0 SqDH, 4/4 assertions):
+./quartic_vm zero_oracle_intersection.qmw
 ```
 
 ---
 
-## Key Recovery on `secp256k1`: Regimes, Live Findings, and Reproduction
+## Security Boundary Audit: Can We Unlock Arbitrary `secp256k1` Keys?
 
-Whether and how a `secp256k1` private key $k \in [1, n-1]$ can be recovered from $P = [k]G$ depends strictly on **what auxiliary access is available**:
+[`sqdh-list-research/`](sqdh-list-research/README.md) (39 Lean 4 proof files + 20 audit notes) and [`zero_oracle_intersection.qmw`](maurer_wolf_quartic/zero_oracle_intersection.qmw) formalize every barrier standing between oracle-assisted recovery and standalone public keys $P = [k]G$:
 
-### Regime 1: Full 256-Bit Key Recovery with a `SqDH` Oracle (`5,889` Queries Live)
-Given a black-box **Square Diffie–Hellman (`SqDH`) oracle** ($\mathsf{SqDH}([a]G) = [a^2 \bmod n]G$), `maurer_wolf_quartic/maurer_wolf_256.qmw` recovers **all 256 bits** of $k$ using an auxiliary Weber-8 CM curve ($-D = -525{,}027{,}343$) over $\mathbb{F}_n$ whose group order $M = d_1 \cdot 2384$ splits into 9 smooth stages ($\le 35$ bits):
-
-1. **Autonomous Shift & 1-Shot Implicit Tonelli–Shanks (`334` QNR / `337` QR `SqDH`):** Shifts $[u]G = P + [c]G$ until $[z]G = [u^3 + A_M u^2 + u]G$ is a quadratic residue in $\mathbb{F}_n$ ($n - 1 = 64 \cdot q_{\text{TS}}$ tests QR and extracts $[\sqrt{z}]G$ against 32 public $\mu_{64}$ points at `0` extra `SqDH`), then maps $E_M \to E_J : y^2 = x^4 + 2a_J x^2 + 1$ in `3 SqDH` with zero inversions.
-2. **Generalized Signed-Offset Shamir JSF Spine (`2,551 SqDH`):** Builds checkpoints $C_0 \to \dots \to C_8$ using `0M + 8S = 8 SqDH` extended Jacobi-quartic doublings and optimal $k = \alpha \cdot 2^h \pm \beta$ signed-offset Joint Sparse Form chains (`62 SqDH` below the paper's `2,613` spine).
-3. **Top-Down 7-`SqDH`/Step Projective BSGS (`3,001 SqDH`):** Solves Stages $8 \to 1$ from top down, absorbing known public CRT partial sums $T_s$ into public anchors at `0 SqDH`, batch-inverting denominators via a `127`-leading-1s chain (`337 SqDH`), and disambiguating Stage 6's 2-torsion $x_J$-fiber via a `0-SqDH` projective wire check.
-4. **Zero-Inversion Direct Root Stage 0 (`0 SqDH`):** Sweeps the final 24-bit factor $M_0 = 14{,}868{,}929$ publicly on $E_J(\mathbb{F}_n)$ until $[u_M(T_0 + [\tilde{u}_0]B_0) - c]G = P$.
-
-| Implementation / Operating Point | `Lift+Map` | `Spine` | `Inv+BSGS` | **Total `SqDH`** | Wall Time | Recovered 256-Bit Secret |
-|---|---:|---:|---:|---:|---:|---|
-| Python Independent PH Baseline (`cheon_colab/maurer_wolf.py`) | `1,286` | *(indep. PH)* | *(unbatched)* | `1,253,085` | `409.66 s` | `0x7776a546...e20e6dda` |
-| **`Quartic` `.qmw` Fast Mode** (`cert_jacobi_fast.json`) | `337` | `2,551` | `9,785` | **`12,673`** | **`34.31 s`** | `0x7776a546...e20e6dda` |
-| **`Quartic` `.qmw` QNR Control `k+3`** (`cert_jacobi_qnr_shift_control.json`) | `1,339` (`c=0,1,2` QNR $\to$ `c=3`) | `2,551` | `9,785` | **`13,675`** | **`43.60 s`** | `0x7776a546...e20e6ddd` |
-| **`Quartic` `.qmw` Ultra-Low Record** (`cert_ultra_low_sqdh_record.json`) | `337` | **`2,551`** | **`3,001`** | **`5,889`** (`212.8×` < Python; `-62` < paper) | `864.96 s` | `0x7776a546...e20e6dda` |
-
-### Regime 2: 147.92-Bit Partial Key Recovery with Cheon Auxiliary Inputs (`cheon_colab/`)
-Given strong-DH / powers-of-tau points $\{[k^d]G\}$ (or `389` `SqDH` chain queries), `cheon_colab/cheon_148bit_colab_ultra.ipynb` recovers $\operatorname{ind}_7(k) \bmod (6 \cdot S_{\text{comb}} \cdot q_{57} \cdot q_{67})$ (**`147.9245` of 256 bits**) via single-table $K$-base free addition-chain rho and heterogeneous CUDA 32-bit Comba + OpenMP CPU distinguished-point search (`~2^{35.5}` steps). Because $n - 1$'s remaining 108-bit cofactor $q_{108}$ is prime, Cheon-1 stops at 147.92 bits unless $q_{108}$-power auxiliary inputs are also exposed.
-
-### Regime 3: Standalone Public Key $P = [k]G$ — Why Arbitrary Keys Remain Locked ($2^{127.03}$)
-First, note that **`G` is already public** (`G = (0x79BE667EF9DCBBAC55A06295CE870B07029BFCDB2DCE28D959F2815B16F81798, 0x483ADA7726A3C4655DA4FBFC0E1108A8FD17B448A68554199C47D08FFB10D4B8)`). What protects any real-world `secp256k1` key $P = [k]G$ is that **real protocols (Bitcoin, Ethereum, ECDSA, ECDH) expose neither a `SqDH` oracle nor $[k^d]G$ power points**.
-
-To bridge Maurer–Wolf (`5,889 SqDH` calls) to a standalone key $P = [k]G$ without an oracle, one would have to **instantiate `SqDH` (or solve ECDLP directly) via algebraic point decomposition**:
-
-- **The Conditional $q^{2/5+o(1)} \approx 2^{102.4}$ Reduction (`sqdh-list-research/`):** At arity $m = 3$ with two hashed factor-base slots ($B \approx q^{2/5}$) and one small slot ($L \approx q^{1/5}$), short bipartite cycles cancel both $B$-blocks and leave $2L + 1 \approx 2^{51}$ sparse linear equations solvable in $\widetilde{O}(L^2) \approx 2^{102.4}$ field ops (`2^{113.02}` decomposition calls in [`SqDHSecp256k1Ledger.lean`](sqdh-list-research/lean/SqDHSecp256k1Ledger.lean)).
-- **The Missing Piece (Sub-$2^{21}$ Point-Decomposition Contractor):** Each relation requires solving $X_1 + X_2 + X_3 = T$ with $X_i \in F_i \subset E(\mathbb{F}_p)$ via Semaev's 3rd summation polynomial $S_3(x_1, x_2, x_3, x_T) = 0$. By [`SqDHAsymmetricCost.lean`](sqdh-list-research/lean/SqDHAsymmetricCost.lean), total work is $q^{2(1 + 2\theta)/5}$, beating unassisted GLV-rho ($2^{127.03}$) **only if** a single 3-point decomposition runs in $\theta < 1/8$ (**$< 2^{14}$–$2^{21}$ EC ops/call** concretely).
-- **Why Both Known $q^{o(1)}$ Contractors Fail at 256 Bits:**
-  1. *Kaarelson `fast-ecdlp`* ([`concrete-engine-cost-audit.md`](sqdh-list-research/notes/concrete-engine-cost-audit.md)): routes 256-bit inputs into a precomputed tree of **$2^{9.96 \times 10^{28}}$ leaves**; its table-free `v2` mode crosses over only past $\log_2(\log_2 p) \ge 4.37 \times 10^7$.
-  2. *Bochum Boolean Tensor Network* ([`bochum-subexponential-audit.md`](sqdh-list-research/notes/bochum-subexponential-audit.md)): leaves `ContractionSolver` as an uninstantiated axiom; Boolean TN treewidth over $\mathbb{F}_p$ only beats Pollard's $\rho$ past $\log_2 b \approx 10^{15}$.
-- **No Spectral Shortcut (Section 5):** Full `18,051,648`-point multiplicative FFTs over $H_S / \mu_6$ match exact $\mathrm{Exp}(1)$ white noise (`0.5615` vs $e^{-\gamma} = 0.56146$), ruling out Fourier leakage.
-
-**Bottom line:** Without a breakthrough sub-$2^{21}$-op prime-field Semaev $S_3$ contractor (which would still leave $\ge 2^{102.4}$–$2^{113}$ classical work) or a fault-tolerant quantum computer running Shor's algorithm (~`2,330` logical qubits), standalone `secp256k1` keys remain at **$2^{127.03}$ classical group operations** (cycle-free $\mu_6$ GLV-rho).
+1. **Why Unassisted Candidate Intersection Doesn't Shrink Below $2^{255}$ ([`zero_oracle_intersection.qmw`](maurer_wolf_quartic/zero_oracle_intersection.qmw)):**
+   - Without $[k^d]G$, Cheon's multiplicative cosets partition all $n - 1 \approx 2^{256}$ scalars (`0` keys eliminated; $\Pr[k \in H_S] = 1.56 \times 10^{-70}$).
+   - Without `SqDH`, Maurer–Wolf's smooth curve $E_M(\mathbb{F}_n)$ covers all quadratic-residue $u$-lifts ($(M + 2)/2 \approx 2^{255}$ keys = **50% of the keyspace**), and its 9 stage moduli remain multiplied ($\prod M_s \approx 2^{256}$) rather than summed.
+2. **Why $q^{2/5+o(1)} \approx 2^{102.4}$ Is Conditional ([`SqDHSecp256k1Ledger.lean`](sqdh-list-research/lean/SqDHSecp256k1Ledger.lean), [`SqDHAsymmetricCost.lean`](sqdh-list-research/lean/SqDHAsymmetricCost.lean)):**
+   - Using two large factor-base slots ($B \approx q^{2/5}$) and one small slot ($L \approx q^{1/5}$), short bipartite cycles cancel both $B$-blocks and reduce relation solving to $\widetilde{O}(L^2) \approx 2^{102.4}$ ops (`2^{113.02}` calls concretely)—**if and only if** each 3-point Semaev summation-polynomial query $S_3(x_1, x_2, x_3, x_T) \equiv 0 \pmod p$ runs in cost $T = q^\theta$ with **$\theta < 1/8$** (**$< 2^{14}\text{--}2^{21}$ EC ops/call** concretely).
+   - Both proposed $q^{o(1)}$ contractors are **galactic** at 256 bits: Kaarelson's `fast-ecdlp` ([`concrete-engine-cost-audit.md`](sqdh-list-research/notes/concrete-engine-cost-audit.md)) routes 256-bit queries into a lookup tree of **$2^{9.96 \times 10^{28}}$ leaves**, while Bochum's Boolean tensor network ([`bochum-subexponential-audit.md`](sqdh-list-research/notes/bochum-subexponential-audit.md)) crosses over past $\log_2 b \approx 10^{15}$.
+3. **Why Spectral Shortcuts Vanish (Paper Section 5):**
+   - Full `18,051,648`-point multiplicative FFTs on $H_S / \mu_6$ follow exact $\mathrm{Exp}(1)$ white noise (spectral flatness `0.5615` vs. $e^{-\gamma} = 0.56146$).
 
 ---
 
-## Paper Build
+## Future Ideas & Development Roadmap
 
-```bash
-latexmk -pdf main.tex
+### A. Systems, GPU & `Quartic` Compiler Engineering
+1. **Colab Ultra CUDA Backend for `Quartic` (`maurer_wolf_256_colab_ultra.ipynb` — Target `< 1.5 s` Record Crack):**
+   - Offload `quartic_vm.cpp`'s `parallel_bsgs_jacobi` (`1.57B` baby ops in the `5,889-SqDH` record run) onto H100/A100 GPUs by pairing our `33.08 MiB` L2-persisting CUDA GLV comb with 3-mul affine Jacobi baby steps over $\mathbb{F}_n$, compressing the `865 s` CPU record run into **`~1–2 seconds`**.
+2. **Sub-`5,750 SqDH` 3-Way Shamir & Shortest-Addition-Chain Pass in `.qmw`:**
+   - Extend `jmul_wnaf4`'s signed-offset 2-split JSF (`2,551 SqDH`) to 3-way multi-scalar JSF ($k = \alpha 2^{2h} + \beta 2^h + \gamma$) and exact Bergeron–Berstel–Brlek–Duboc addition chains for the 8 spine moduli, targeting **`< 2,380 SqDH`** on the spine (**`< 5,720 SqDH`** end-to-end).
+3. **GPU Cycle-Free $\mu_6$ GLV-Rho Notebook (Algorithm 3):**
+   - Implement the paper's zero-overhead BLS canonical-$P_{\min}$ 16-tag ring-buffer escape inside `cheon_engine.cu` to benchmark 100% short-cycle elimination at `0.00%` extra EC ops on `48–64`-bit scaled `secp256k1` challenges on Colab Ultra.
+
+### B. Cryptanalytic & Formal-Verification Frontiers
+4. **Empirical Prime-Field Semaev $S_3$ / Gröbner / Tensor Scaling Harness ($p \in [2^{16}, 2^{48}]$):**
+   - Build a reproducible `.qmw` + SAT/Gröbner/TN testbed on scaled prime-order $j = 0$ curves to measure concrete treewidth, degree of regularity, and the split-radix coefficient functional $c_B(P) = x([a^2]G)^B$ proposed in [`open-directions.md`](sqdh-list-research/notes/open-directions.md) against the $\theta = 1/8$ break-even line.
+5. **Lean 4 Formalization of the Néron–Severi $m^4 \le 72 \alpha D n^3$ Correspondence Bound:**
+   - Machine-check the intersection-theory proof sketch in [`open-directions.md`](sqdh-list-research/notes/open-directions.md) on $E \times E$ inside `sqdh-list-research/lean/`, establishing unconditional projection-degree lower bounds for any fixed algebraic curve approximating $([a]G, [a^2]G)$.
+6. **Multi-Curve Smoothness Atlas (`BN254`, `BLS12-381`, `Ed25519`):**
+   - Extend the Weber-8 CM Cornacchia search ($-D \equiv 7 \pmod 8$) and `.qmw` solver templates to `BN254` (see [`SqDHBN254Parameters.lean`](sqdh-list-research/lean/SqDHBN254Parameters.lean)), `BLS12-381`, and `Curve25519` to compare concrete `SqDH` query floors across SNARK and EdDSA curves.
+
+---
+
+## Repository Directory Map
+
+```text
+crypto/
+├── maurer_wolf_quartic/                  # Zero-Python Quartic (.qmw) language & 5,889-SqDH 256-bit solver
+│   ├── quartic_vm.cpp                    # Standalone C++17 lexer, parser, capability VM & 128-lane GLV comb
+│   ├── maurer_wolf_256.qmw               # 9-stage 0M+8S Jacobi-quartic solver + 66/66 native assertions
+│   ├── zero_oracle_intersection.qmw      # Zero-oracle Cheon x Maurer-Wolf intersection & blind BSGS audit
+│   ├── cert_ultra_low_sqdh_record.json   # Live 5,889-SqDH 256-bit crack certificate
+│   ├── cert_jacobi_fast.json             # Live 34.31s Fast 256-bit crack certificate
+│   └── cert_jacobi_qnr_shift_control.json# Live k+3 QNR-shift (c=0,1,2 -> c=3) certificate
+├── cheon_colab/                          # Google Colab Ultra CUDA + OpenMP Cheon & Python baselines
+│   ├── cheon_148bit_colab_ultra.ipynb    # Self-contained H100/A100 Colab Ultra 147.92-bit Cheon notebook
+│   ├── cheon_engine.cu                   # 32-bit PTX Comba CUDA + OpenMP distinguished-point engine
+│   ├── sealed_sqdh_oracle.py             # Closure-sealed SqDH vault + free addition-chain base twisting
+│   ├── cheon_recovery.py                 # Standalone Cheon DP solver, replay & paper residue verifier
+│   ├── maurer_wolf.py                    # 7-coord strongly-unified Python Maurer-Wolf PH baseline (1.25M SqDH)
+│   ├── verify_cheon_148bit.py            # 18/18 pure-Python Cheon assertion suite
+│   ├── verify_maurer_wolf.py             # Certificate verifier for full-key-certificate.json
+│   └── verify_sqdh_2_5_ledger.py         # Concrete cost auditor for q^(2/5) Semaev decomposition
+├── sqdh-list-research/                   # Formal Lean 4 proofs & contractor audits for q^(2/5+o(1)) SqDH
+│   ├── lean/                             # 39 Lean 4 modules (SqDHSecp256k1Ledger, SqDHAsymmetricCost, ...)
+│   ├── notes/                            # 20 technical audits (Bochum TN, fast-ecdlp, open-directions, ...)
+│   └── validation/                       # Reproducible JSON verification certificates
+├── main.tex & appendix.tex               # Full 19-page LaTeX paper source (`latexmk -pdf main.tex`)
+├── figures/                              # Vector PDF plots (Figures 1–4)
+└── original/paper1.pdf                   # Reference PDF
 ```
-
-Works on Overleaf with default TeX Live (`pdfLaTeX`, 19 pages, A4).
