@@ -720,7 +720,7 @@ def self_test() -> dict[str, Any]:
         point = ec_affine(ec_scalar(scalar))
         table = FixedBaseTable((GX, GY), 4)
         if ec_affine(table.multiply(scalar % N)) != point:
-            raise AssertionError(f"fixed-table scalar multiplication failed for {scalar}")
+            raise AssertionError(f"fixed-base scalar multiplication failed for {scalar}")
     # A short real search produces a transcript whose endpoints and paths are checked.
     group = Subgroup(397, 7, 11)
     x = 321
