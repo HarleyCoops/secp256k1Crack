@@ -23,4 +23,7 @@ clang++ -O3 -std=c++17 -march=native quartic_vm.cpp -o quartic_vm
 
 # Run all three full 256-bit black-box cracks + 66/66 native Quartic assertions:
 ./quartic_vm maurer_wolf_256.qmw
+
+# Run the zero-oracle Cheon x Maurer-Wolf candidate-intersection audit (0 SqDH, 4/4 assertions):
+./quartic_vm zero_oracle_intersection.qmw
 ```

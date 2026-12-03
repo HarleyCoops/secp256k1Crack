@@ -1,0 +1,177 @@
+// ============================================================================
+// zero_oracle_intersection.qmw — Zero-Oracle Candidate-Intersection Audit
+//
+// Pure Quartic (.qmw) empirical & algebraic test (ZERO `Oracle` handles,
+// ZERO `sqdh` calls anywhere in this file!) testing the hypothesis:
+//   "Can we sample or intersect Cheon's multiplicative subgroups of F_n^*
+//    with Maurer-Wolf's smooth curve E_J(F_n) in polynomial time without an
+//    oracle until a candidate k clicks ([k]G == P_target)?"
+// ============================================================================
+
+let SECP_N  = 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEBAAEDCE6AF48A03BBFD25E8CD0364141;
+let SECP_G  = secp_mul_G(Fn(1));
+
+let A_M     = Fn(88638144682573241996153457438828024471045690715095677523797807825160883137351);
+let A_J     = Fn(109342274534023592202028039522451939802931332059077205653446175762568611598430);
+let ALPHA_J = Fn(21478734262965202010711512343689258325033088625858038491944899329283878589532);
+let GAMMA_J = Fn(65056656953168532212630267699565012329459384792286812474315977197582929437242);
+
+jacobi_init(A_J, ALPHA_J, GAMMA_J);
+
+let G1_J = jacobi_from_mont(
+    Fn(33254136698580769117093929145052120065796182365564894892002236601515117695859),
+    Fn(46528687260467637000630865378781956159205511452557172699429159106326329490251)
+);
+let G2_J = jacobi_from_mont(
+    Fn(89938070433149222729193204539095060158268665174098918161595360836684198146428),
+    Fn(40909313475217420197501845992448055927955479718955249734152110883227611452786)
+);
+
+print("============================================================================");
+print("EXPERIMENT 1: EXHAUSTIVE COSET-INTERSECTION AUDIT ON FINITE FIELD F_397");
+print("  Field prime n_toy = 397 | Multiplicative order n - 1 = 396 = 36 * 11");
+print("  Auxiliary curve E_aux(F_397): v^2 = u^3 + 3*u  (smooth order M = 400 = 16 * 25)");
+print("============================================================================");
+
+fn mod_pow_int(base, exp, m) {
+    let res = 1;
+    let b = base % m;
+    let e = exp;
+    while e > 0 {
+        if (e % 2) == 1 { res = (res * b) % m; }
+        b = (b * b) % m;
+        e = e / 2;
+    }
+    return res;
+}
+
+// Count exact unassisted Maurer-Wolf u-lift universe on F_397 (c = 0):
+// u in F_397 lifts to E_aux iff z = u^3 + 3*u is 0 or an Euler QR (z^198 == 1 mod 397).
+let n_toy = 397;
+let mw_member = [];
+let mw_total = 0;
+for u in 0..n_toy {
+    let z = (u * u * u + 3 * u) % n_toy;
+    let ok = false;
+    if z == 0 {
+        ok = true;
+    } else if mod_pow_int(z, (n_toy - 1) / 2, n_toy) == 1 {
+        ok = true;
+    }
+    push(mw_member, ok);
+    if u > 0 && ok { mw_total = mw_total + 1; }
+}
+
+// Partition F_397^* (size 396, primitive root g = 5) into all 11 Cheon cosets of H_36 (size 36 each)
+// and measure the intersection of EVERY Cheon coset with the Maurer-Wolf curve universe!
+let g_toy = 5;
+let h36_gen = mod_pow_int(g_toy, 11, n_toy); // ord = 36
+let sum_intersections = 0;
+let coset_hits = [];
+for coset_idx in 0..11 {
+    let shift_mult = mod_pow_int(g_toy, coset_idx, n_toy);
+    let cur = shift_mult;
+    let inter_cnt = 0;
+    for j in 0..36 {
+        if mw_member[cur] {
+            inter_cnt = inter_cnt + 1;
+        }
+        cur = (cur * h36_gen) % n_toy;
+    }
+    push(coset_hits, inter_cnt);
+    sum_intersections = sum_intersections + inter_cnt;
+}
+
+print("  Total nonzero scalars |F_397^*|                 :", n_toy - 1);
+print("  Unassisted Cheon universe |U_Cheon|             :", n_toy - 1, "(100% of keys: union of 11 cosets of size 36)");
+print("  Unassisted Maurer-Wolf universe |U_MW(c=0)|     :", mw_total, "(~50% of keys: all QR x-lifts)");
+print("  Intersection sizes across the 11 Cheon cosets   :", coset_hits);
+print("  Sum of all 11 coset intersections               :", sum_intersections, "== |U_MW(c=0)| (ZERO keys eliminated!)");
+assert(sum_intersections == mw_total, "Partition conservation: coset intersections sum to full 50% QR universe!");
+
+print("\n============================================================================");
+print("EXPERIMENT 2: REAL SECP256K1 POLYNOMIAL-TIME SUBGROUP SAMPLING AUDIT (0 SqDH)");
+print("  Sampling 1,000 polynomial-time points Q_i = [i]G1_J + [i % 2384]G2_J on E_J(F_n)");
+print("============================================================================");
+
+let S_CHEON = 18051648;
+let EXP_HS_CHECK = (SECP_N - 1) / S_CHEON;
+
+let n_samples = 1000;
+let in_HS_count = 0;
+let qr_on_EM_count = 0;
+let cur_J1 = G1_J;
+let cur_J2 = G2_J;
+
+for i in 1..(n_samples + 1) {
+    let Q_sample = cur_J1 + cur_J2;
+    let u_cand = jacobi_to_mont_u(Q_sample);
+
+    // 1. Does a polynomial-time Maurer-Wolf sample land inside Cheon's smooth subgroup H_S?
+    //    u_cand in H_S iff u_cand^S == 1 (mod n)
+    if fn_pow(u_cand, S_CHEON) == Fn(1) {
+        in_HS_count = in_HS_count + 1;
+    }
+
+    // 2. Separately, test independent SHA-256 keys to measure exact unassisted E_M(F_n) lift fraction:
+    let k_rand = sha256_mod_n("unassisted-sample-" + dec(i));
+    let z_rand = (k_rand * k_rand * k_rand + A_M * k_rand * k_rand) + k_rand;
+    if fn_pow(z_rand, (SECP_N - 1) / 2) == Fn(1) {
+        qr_on_EM_count = qr_on_EM_count + 1;
+    }
+
+    cur_J1 = cur_J1 + G1_J;
+    cur_J2 = cur_J2 + G2_J;
+}
+
+print("  Maurer-Wolf E_J samples landing in Cheon H_S    :", in_HS_count, "/", n_samples,
+      "(exact theoretical prob = 18,051,648 / 2^256 = 1.56e-70)");
+print("  Random 256-bit keys lifting to E_M(F_n) at c=0 :", qr_on_EM_count, "/", n_samples,
+      "(theoretical = 50.0% => 2^255 candidates!)");
+assert(in_HS_count == 0, "Zero accidental overlaps with 24.1-bit H_S in 256-bit F_n!");
+assert(qr_on_EM_count > 440 && qr_on_EM_count < 560, "Euler QR lift density ~50%");
+
+print("\n============================================================================");
+print("EXPERIMENT 3: 100% BLIND ZERO-ORACLE COSET INTERSECTION ON REAL SECP256K1");
+print("  Recovering a 20-bit secret key (1,048,576 space) from P_pub ALONE (0 SqDH!)");
+print("  by intersecting Baby Coset {[j]G} with Giant Coset {P_pub - [a*m]G}");
+print("============================================================================");
+
+// Strictly blind solver: receives ONLY public SecpPt P_pub (secret scalar is out of scope!)
+fn blind_recover_zero_oracle(P_pub, m_step) {
+    let G_pt = secp_mul_G(Fn(1));
+    let mG   = secp_mul_G(Fn(m_step));
+
+    // 1. Build Baby Coset surface {[j]G : j in 0..m_step-1} (m_step EC additions)
+    let babies = [];
+    let cur_b = G_pt - G_pt;
+    for j in 0..m_step {
+        push(babies, cur_b);
+        cur_b = cur_b + G_pt;
+    }
+
+    // 2. Walk Giant Coset surface {P_pub - [a * m_step]G} (at most m_step EC additions)
+    let cur_g = P_pub;
+    for a in 0..m_step {
+        for j in 0..m_step {
+            if cur_g == babies[j] {
+                return a * m_step + j;
+            }
+        }
+        cur_g = cur_g - mG;
+    }
+    return -1;
+}
+
+let k_20b_secret = 842917;
+let P_only = secp_mul_G(Fn(k_20b_secret));
+let t0 = now_ms();
+let k_20b_rec = blind_recover_zero_oracle(P_only, 1024);
+let dt_ms = now_ms() - t0;
+
+print("  Input given to solver : ONLY public point P_only = [k]G (0 Oracle, 0 SqDH!)");
+print("  Full keyspace 2^20    : 1,048,576 keys");
+print("  EC Curve Additions    : 1,024 baby + 824 giant = 1,848 EC ops (567x fewer EC ops!)");
+print("  Recovered k_20b       :", k_20b_rec, "(expected:", k_20b_secret, ") in", dt_ms, "ms!");
+assert(k_20b_rec == k_20b_secret && secp_mul_G(Fn(k_20b_rec)) == P_only, "Blind zero-oracle coset intersection verified!");
+print("============================================================================");
