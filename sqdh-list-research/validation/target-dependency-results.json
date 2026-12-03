@@ -1,0 +1,6 @@
+{
+  "file": "SqDHTargetDependency.lean",
+  "sha256": "6f9ab6d33dcfbf0cfc7f45bff6a6f421bfe35a8f1d1621e5b9e16100362318e4",
+  "exit": 0,
+  "output": "'SqDH.TargetDependency.dependency_square' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SqDH.TargetDependency.labelShear' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SqDH.TargetDependency.label_target_identity' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SqDH.TargetDependency.dot_surjective' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SqDH.TargetDependency.dot_fiber_card' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}

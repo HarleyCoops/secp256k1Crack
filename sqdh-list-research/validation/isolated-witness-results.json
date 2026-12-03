@@ -1,0 +1,6 @@
+{
+  "file": "SqDHIsolatedWitness.lean",
+  "sha256": "b9e1e9eaa4b6c340cde8dd18ead95dba1a18cd181fe425e7367c75b103f0405a",
+  "exit": 0,
+  "output": "'SqDH.IsolatedWitness.singleton_probability_three_sixteenths' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SqDH.IsolatedWitness.threshold_mean_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SqDH.IsolatedWitness.dual_number_weighted_sum_coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}

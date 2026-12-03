@@ -1,0 +1,71 @@
+{
+  "reviewed_date": "2026-12-03",
+  "scope": "Primary-source algebraic and complexity literature review; no ECC execution and no new upstream Lean rebuild.",
+  "sources": [
+    {
+      "title": "Galbraith, Mathematics of Public Key Cryptography, Chapter 9",
+      "url": "https://www.math.auckland.ac.nz/~sgal018/crypto-book/ch9.pdf",
+      "inspected": "Theorem 9.2.1, Corollary 9.2.3; rational maps extend and decompose as homomorphism plus translation.",
+      "deduction": "A fixed global curve-valued rational map agrees with scalar squaring at at most two odd-prime subgroup points. The finite-group deduction is ours, not a quoted theorem from the book."
+    },
+    {
+      "title": "Mérai–Winterhof, On the linear complexity profile of some sequences derived from elliptic curves",
+      "url": "https://arxiv.org/pdf/1509.06909",
+      "inspected": "Theorem 2 and pole-degree convention; linear-complexity bound for elliptic power generators.",
+      "deduction": "For primitive scalar e and f=x^B of pole degree 2B within the theorem's degree range, recurrence length is bounded below on the scale (q/B)^(1/3). Fourier-support transfer additionally requires characteristic coprime to period."
+    },
+    {
+      "title": "Jao–Miller–Venkatesan, Do All Elliptic Curves of the Same Order Have the Same Difficulty of Discrete Log?",
+      "url": "https://web.williams.edu/Mathematics/sjmiller/public_html/crypto/handouts/JaoMillerVenkatesan_DoAllEllCurvesSameDiscreteLog.pdf",
+      "inspected": "Theorem 1.1 and Corollary 1.2; GRH-dependent reducibility within fixed endomorphism-ring levels."
+    },
+    {
+      "title": "Galbraith–Hess–Vercauteren, Aspects of Pairing Inversion",
+      "url": "https://homes.esat.kuleuven.be/~fvercaut/papers/pairing_inversion.pdf",
+      "inspected": "Forward pairing and fixed-argument inversion are separate computational interfaces."
+    },
+    {
+      "title": "Smart, The Discrete Logarithm Problem on Elliptic Curves of Trace One",
+      "url": "https://link.springer.com/content/pdf/10.1007/s001459900052.pdf",
+      "inspected": "Trace-one hypothesis and p-adic ratio using lifts modulo p squared."
+    },
+    {
+      "title": "Semaev, Summation polynomials and the discrete logarithm problem on elliptic curves",
+      "url": "https://eprint.iacr.org/2004/031.pdf",
+      "inspected": "Prime-field reduction explicitly requires a sufficiently efficient constrained polynomial solver."
+    },
+    {
+      "title": "Gaudry, Index calculus for abelian varieties of small dimension",
+      "url": "https://www.sciencedirect.com/science/article/pii/S074771710800182X",
+      "inspected": "Weil-restriction/extension-field scope and heuristic complexity claims; publisher abstract."
+    },
+    {
+      "title": "Kosters–Yeo, Notes on summation polynomials",
+      "url": "https://arxiv.org/abs/1503.08001",
+      "inspected": "First-fall versus regularity distinction and conditional variable-arity hardness scope."
+    },
+    {
+      "title": "Huang–Kosters–Yang–Yeo, On the last fall degree of zero-dimensional Weil descent systems",
+      "url": "https://arxiv.org/abs/1505.02532",
+      "inspected": "Zero-dimensionality and original-system parameter dependencies; warning for summation systems without field equations."
+    },
+    {
+      "title": "Petit–Kosters–Messeng, Algebraic approaches for the Elliptic Curve Discrete Logarithm Problem over prime fields",
+      "url": "https://people.maths.ox.ac.uk/petit/files/16PKC_primeECDLP.pdf",
+      "inspected": "Prime-field constrained root finding, heuristic boundaries, Section 5 open algorithmic primitive."
+    },
+    {
+      "title": "Shoup, Lower Bounds for Discrete Logarithms and Related Problems",
+      "url": "https://www.shoup.net/papers/dlbounds1.pdf",
+      "inspected": "Generic encoding model only; extracted text from this PDF is damaged, so no additional fine theorem constants were inferred."
+    },
+    {
+      "title": "OpenAI release scope documents 378 and 379",
+      "urls": [
+        "https://github.com/openai/math/blob/main/lean/docs/378.md",
+        "https://github.com/openai/math/blob/main/lean/docs/379.md"
+      ],
+      "inspected": "Formalization/model scope, cross-checked against existing local release review; no upstream rebuild."
+    }
+  ]
+}

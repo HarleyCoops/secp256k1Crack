@@ -1,0 +1,171 @@
+{
+  "audit_date": "2026-12-03",
+  "scope": "Theory audit of Ethereum alt_bn128 P=[a]G -> [a^2]G; no ECC runs",
+  "curve": {
+    "name": "Ethereum alt_bn128 / BN_SNARK1",
+    "u": "4965661367192848881",
+    "u_hex": "0x44e992b44a6909f1",
+    "p": "21888242871839275222246405745257275088696311157297823662689037894645226208583",
+    "r": "21888242871839275222246405745257275088548364400416034343698204186575808495617",
+    "h1": "1",
+    "h2": "21888242871839275222246405745257275088844257914179612981679871602714643921549",
+    "embedding_degree": 12
+  },
+  "integer_consistency_checks": {
+    "method": "Python integer arithmetic only; no primality or curve arithmetic computation",
+    "p_polynomial": true,
+    "r_polynomial": true,
+    "h2_polynomial": true,
+    "p_bits": 254,
+    "r_bits": 254,
+    "p12_bits": 3044,
+    "p12_mod_r": 1,
+    "proper_divisor_powers_not_1": [
+      1,
+      2,
+      3,
+      4,
+      6
+    ],
+    "r_squared_not_dividing_p12_minus1": true,
+    "v2_r_minus1": 28,
+    "u_mod4": 1,
+    "p_mod8": 7,
+    "p_minus_r_equals_6u_squared": true
+  },
+  "sources": [
+    {
+      "id": "eip196",
+      "url": "https://eips.ethereum.org/EIPS/eip-196",
+      "type": "primary specification",
+      "supports": [
+        "coordinate field and G1 equation",
+        "public group operations"
+      ]
+    },
+    {
+      "id": "eip197",
+      "url": "https://eips.ethereum.org/EIPS/eip-197",
+      "type": "primary specification",
+      "supports": [
+        "subgroup order",
+        "G2 twist and fixed generator",
+        "bilinear nondegenerate pairing",
+        "on-chain check-only interface"
+      ]
+    },
+    {
+      "id": "ark_bn",
+      "url": "https://github.com/arkworks-rs/curves/blob/master/bn254/src/curves/mod.rs",
+      "type": "primary implementation, live branch",
+      "supports": [
+        "positive BN seed",
+        "D-type twist",
+        "Fp12 target implementation"
+      ]
+    },
+    {
+      "id": "ark_g1",
+      "url": "https://github.com/arkworks-rs/curves/blob/master/bn254/src/curves/g1.rs",
+      "type": "primary implementation, live branch",
+      "supports": [
+        "cofactor one",
+        "GLV constants and use"
+      ]
+    },
+    {
+      "id": "ark_g2",
+      "url": "https://github.com/arkworks-rs/curves/blob/master/bn254/src/curves/g2.rs",
+      "type": "primary implementation, live branch",
+      "supports": [
+        "nontrivial twist cofactor",
+        "G2 generator matches EIP-197"
+      ]
+    },
+    {
+      "id": "bd2019",
+      "url": "https://link.springer.com/content/pdf/10.1007/s00145-018-9280-5.pdf",
+      "version": "Journal 2019; online 2018-01-29",
+      "location": "section 6.2, PDF pp.17-18",
+      "estimate": "99.69 modeled bits",
+      "parameter_match": false,
+      "seed": "-(2^62+2^55+1)",
+      "caution": "Different seed; not an Ethereum timing"
+    },
+    {
+      "id": "aehg2023",
+      "url": "https://pure.au.dk/ws/files/421721754/A_survey_of_elliptic_curves_for_proof_systems.pdf",
+      "version": "Accepted manuscript version 3, October 2023",
+      "location": "Tables 6-7, PDF pp.22-23",
+      "estimate": "2^103 finite-field model operations; 127 generic curve bits",
+      "parameter_match": true,
+      "method": "Guillevic-Singh TNFS simulation software",
+      "caution": "Simulation-based estimate, no full-size computation"
+    },
+    {
+      "id": "botrel2026",
+      "url": "https://opencryptology.org/2026/2831.pdf",
+      "version": "December 2026 PDF; December 2 snapshot",
+      "location": "Tables 11, 14-15; sections 1.2 and 9",
+      "status": "Recent preprint; not independently reproduced",
+      "parameter_match": true,
+      "caution": "Conditional smoothness/rank/instruction models; enormous unpriced aggregate storage; normalized scores differ from raw work"
+    },
+    {
+      "id": "kim_jeong2016",
+      "url": "https://opencryptology.org/2016/526",
+      "version": "2016-10-06 update; PKC 2017",
+      "supports": [
+        "arbitrary-composite exTNFS extension",
+        "parameter-dependent special asymptotic constant"
+      ]
+    },
+    {
+      "id": "kim_barbulescu2016",
+      "url": "https://ecc2016.yasar.edu.tr/slides/ecc2016-razvan.pdf",
+      "version": "Authors' ECC 2016 presentation",
+      "supports": [
+        "exTNFS construction and asymptotic scope"
+      ]
+    },
+    {
+      "id": "ghv2008",
+      "url": "https://homes.esat.kuleuven.be/~fvercaut/papers/pairing_inversion.pdf",
+      "version": "IEEE Transactions on Information Theory 54(12), 2008",
+      "supports": [
+        "fixed-argument inversion distinction",
+        "ordinary-curve eigenspace obstruction to distortion endomorphisms"
+      ],
+      "caution": "No general impossibility theorem for arbitrary computational G1-to-G2 maps is claimed"
+    },
+    {
+      "id": "zll2025_descent",
+      "url": "https://link.springer.com/article/10.1007/s10623-025-01590-3",
+      "version": "2025-04-10 version of record",
+      "access": "abstract and public appendix only",
+      "supports": [
+        "two-subfield individual-log improvement for degrees divisible by six"
+      ],
+      "caution": "Exact Ethereum tower compatibility and concrete savings unverified"
+    },
+    {
+      "id": "zll2026_complexity",
+      "url": "https://link.springer.com/article/10.1007/s10623-025-01788-5",
+      "version": "2026-02-16 version of record",
+      "access": "abstract and public appendix only",
+      "supports": [
+        "restricted NFS-framework complexity-floor claim"
+      ],
+      "caution": "Not an unconditional lower bound on all DLP algorithms; full hypotheses not audited"
+    }
+  ],
+  "formalization": {
+    "new_lean_files": 1,
+    "file": "lean/SqDHPairingTransfer.lean",
+    "validation": "validation/pairing-transfer-results.json",
+    "checked_theorems": "Target/source logarithm equivalence, squared output, and a sound optional-scalar empty-or-singleton wrapper",
+    "assumptions": "An injective linear map; no actual pairing construction or BN254 instantiation",
+    "outside_scope": "No primality, NFS complexity, success probability or runtime theorem, and no ECC experiment",
+    "open_analytic_input": "Costed distinct-relation and target-descent theorem for an explicit Ethereum tower"
+  }
+}

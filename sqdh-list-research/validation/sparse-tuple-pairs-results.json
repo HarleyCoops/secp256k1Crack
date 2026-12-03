@@ -1,0 +1,6 @@
+{
+  "file": "SqDHSparseTuplePairs.lean",
+  "sha256": "60d3b1b90dc59a67bc2ccbfafd9ce2ada598e1b75e306b0b03be2eced2f65597",
+  "exit": 0,
+  "output": "'SqDH.SparseTuplePairs.freeCoordinates_injective' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SqDH.SparseTuplePairs.agreeingPairs_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SqDH.SparseTuplePairs.no_single_difference' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SqDH.SparseTuplePairs.differingPairs_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SqDH.SparseTuplePairs.differingPairs_card_eq_zero_of_card_one' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}

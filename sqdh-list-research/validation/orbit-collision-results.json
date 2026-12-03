@@ -1,0 +1,6 @@
+{
+  "file": "SqDHOrbitCollision.lean",
+  "sha256": "07b075f431ffab21cf21eaa51a842110b7b0f5e1de8fa97696cb066dc20b5aea",
+  "exit": 0,
+  "output": "'SqDH.OrbitCollision.collision_square' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SqDH.OrbitCollision.degenerate_iff_scaled_pair' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SqDH.OrbitCollision.six_orbit_card' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SqDH.OrbitCollision.offset_collision_square' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SqDH.OrbitCollision.recoverChecked_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}

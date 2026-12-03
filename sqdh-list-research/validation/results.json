@@ -1,0 +1,51 @@
+{
+  "checked_at_utc": "2026-12-03T10:00:36Z",
+  "method": "lean --stdin with existing cached project libraries; selected #print axioms commands appended in memory",
+  "lean": "4.37.0-rc1",
+  "mathlib_revision": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
+  "project_dependency": "../semaev-last-fall-lean",
+  "results": [
+    {
+      "file": "SqDHProbabilisticLists.lean",
+      "sha256": "84db280eb244e68060c90c2da957f7cd08e2bb707b47f9419182a2db5cca7c95",
+      "exit": 0,
+      "output": "'SqDHListGenerator.point_list_success_card' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SqDHListGenerator.point_list_card' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SqDHListGenerator.affine_candidates_success_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Semaev.ListSquareBlinding.unblind_error' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Semaev.ListSquareBlinding.blinded_input_total_bad_count' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Semaev.ListSquareSelection.repeated_eq_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "file": "SemaevCoefficientBulkSchur.lean",
+      "sha256": "bcaf7ad3bf090ad268abdecc15673411c8bc554a00422d8d7e6c3f2dcd888070",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "file": "SemaevCoefficientUniformInverse.lean",
+      "sha256": "8fa22bda63affa0257cd807a9b9c218b0d9a76b3805ac609ae43a3907b14562d",
+      "exit": 0,
+      "output": ""
+    },
+    {
+      "file": "SemaevCoefficientSplitElimination.lean",
+      "sha256": "b34b0b5f0870f26af20360afa57b8e9b615108abf057e40ee229b25f7f80130d",
+      "exit": 0,
+      "output": "'Semaev.CoefficientSplitElimination.cokernelEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]\n'Semaev.CoefficientSplitElimination.kernelEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "file": "SemaevCoefficientRankDrop.lean",
+      "sha256": "e6b77034924eb5fefeba8a18850583f487df132bbf71c7f177b48d18a38dfa99",
+      "exit": 0,
+      "output": "'Semaev.CoefficientRankDrop.rank_drop_count_dense_slots' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "file": "SemaevFiberReduction.lean",
+      "sha256": "05a1716bd2ed7e960d4754bb992540f5609a86d4c8708699fd7e02840aa9ec62",
+      "exit": 0,
+      "output": "'SemaevFiberReduction.family_fiber_multiplication_injective' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "file": "SemaevMaskedIdeal.lean",
+      "sha256": "6297e2398107ae1b4c9c68b07bdcbff8d53e431979b6e4d1635b207ad84013e6",
+      "exit": 0,
+      "output": "'SemaevMaskedIdeal.coordinate_stable_submodule_eq_bot' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SemaevMaskedIdeal.masked_normal_kernel_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SemaevMaskedIdeal.masked_normal_witness_unique' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    }
+  ]
+}

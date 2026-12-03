@@ -1,0 +1,141 @@
+{
+  "repository": "bochum-crypto/subexponential-ecdl",
+  "commit": "de03d4b7e49c94086d2132d87af71a3fbb7b528d",
+  "upstream_lean": "4.34.1",
+  "local_lean": "4.37.0-rc1",
+  "purpose": "Pinned source slice and working local port for parsimonious decomposition composition. No upstream full-project rebuild claimed.",
+  "files": [
+    {
+      "path": "lean/lean-toolchain",
+      "git_blob_sha": "ba8ebf2dbaf6a668cd2a0e086186d6d569b69ff5",
+      "sha256": "d5edba4e4b8faad9c1baeadb265716d20d03be4d1a2647dc5e35b0c0325bea7b",
+      "url": "https://github.com/bochum-crypto/subexponential-ecdl/blob/de03d4b7e49c94086d2132d87af71a3fbb7b528d/lean/lean-toolchain"
+    },
+    {
+      "path": "lean/lakefile.toml",
+      "git_blob_sha": "212c17a23d72107dcf8c64ad8d5346710b40817c",
+      "sha256": "aa502260a483b9752e99e888c163dd4f36e1d35690dd7b2a44d0bc15cac025ce",
+      "url": "https://github.com/bochum-crypto/subexponential-ecdl/blob/de03d4b7e49c94086d2132d87af71a3fbb7b528d/lean/lakefile.toml"
+    },
+    {
+      "path": "lean/ECDLog/Master/DecompNetwork.lean",
+      "git_blob_sha": "42b64c8654690daf0924b1ab497d9736ce957e84",
+      "sha256": "bf81f4281b9ec57312cc652d16539abec341b9375fb058f04e09a53570196428",
+      "url": "https://github.com/bochum-crypto/subexponential-ecdl/blob/de03d4b7e49c94086d2132d87af71a3fbb7b528d/lean/ECDLog/Master/DecompNetwork.lean"
+    },
+    {
+      "path": "lean/ECDLog/BTN/Gadget.lean",
+      "git_blob_sha": "897e7399c6e5988dc2e1f2d4039b0f95b4e9046d",
+      "sha256": "ca2f84f47b3b907b358f1dfb73c91edf5925b3672ac637967c1e21c5749cfede",
+      "url": "https://github.com/bochum-crypto/subexponential-ecdl/blob/de03d4b7e49c94086d2132d87af71a3fbb7b528d/lean/ECDLog/BTN/Gadget.lean"
+    },
+    {
+      "path": "lean/ECDLog/EC/PointAdd.lean",
+      "git_blob_sha": "8248dd0123d5d4ac7165a8bd10e9d3c03822ca50",
+      "sha256": "4b5bfa93acfef0d9b46da8e21b52c38267933dee6a8d08a3bb4b4f426147cb2a",
+      "url": "https://github.com/bochum-crypto/subexponential-ecdl/blob/de03d4b7e49c94086d2132d87af71a3fbb7b528d/lean/ECDLog/EC/PointAdd.lean"
+    },
+    {
+      "path": "lean/ECDLog/BTN/Normalize.lean",
+      "git_blob_sha": "950e2dc344fbcf197b8c14a806f09c598be215d6",
+      "sha256": "e78147cec5f2b165bc435f7b5cb349c5dd529a5c71110821a82474bb66101c8e",
+      "url": "https://github.com/bochum-crypto/subexponential-ecdl/blob/de03d4b7e49c94086d2132d87af71a3fbb7b528d/lean/ECDLog/BTN/Normalize.lean"
+    },
+    {
+      "path": "lean/ECDLog/Encodings/ModArith.lean",
+      "git_blob_sha": "aaa4b3219fc6c14cba2defced2302fa8e5915f86",
+      "sha256": "0d638a7d2a176fa7086ad4ac19ab4c828d5a7cdc44af3feef0bad756af1148b6",
+      "url": "https://github.com/bochum-crypto/subexponential-ecdl/blob/de03d4b7e49c94086d2132d87af71a3fbb7b528d/lean/ECDLog/Encodings/ModArith.lean"
+    },
+    {
+      "path": "lean/ECDLog/Master/Basic.lean",
+      "git_blob_sha": "bbde97e006bbd2e5ba9cee4997a261df422b735f",
+      "sha256": "e1a82913b2addc342e536eb39d71b516bfbced4ff0f6413b06a151eae611d336",
+      "url": "https://github.com/bochum-crypto/subexponential-ecdl/blob/de03d4b7e49c94086d2132d87af71a3fbb7b528d/lean/ECDLog/Master/Basic.lean"
+    },
+    {
+      "path": "lean/ECDLog/BTN/Compose.lean",
+      "git_blob_sha": "df7b4ccd64041d2cfa38fbd425bcf5aa51771f93",
+      "sha256": "6e8b8c570283e86eeca646e13ce07772e55fc898f4ae5465ac45f5ddfadd6ba7",
+      "url": "https://github.com/bochum-crypto/subexponential-ecdl/blob/de03d4b7e49c94086d2132d87af71a3fbb7b528d/lean/ECDLog/BTN/Compose.lean"
+    },
+    {
+      "path": "lean/ECDLog/EC/AddSystem.lean",
+      "git_blob_sha": "a0c11785fbf358fab140a8baa0d5b0abbcbea70f",
+      "sha256": "a061aaa188a321563aaff49bcbfd0f7209b945b9b462fa696dc40b9598f4bc84",
+      "url": "https://github.com/bochum-crypto/subexponential-ecdl/blob/de03d4b7e49c94086d2132d87af71a3fbb7b528d/lean/ECDLog/EC/AddSystem.lean"
+    },
+    {
+      "path": "lean/ECDLog/BTN/Multigraph.lean",
+      "git_blob_sha": "e530be1ae4e40f6c027c01bca71391ccd77ce441",
+      "sha256": "d829a1c3cab1fa7fe49d9ff1c5586542c8ba64293b89c03af04ad91e9ebad279",
+      "url": "https://github.com/bochum-crypto/subexponential-ecdl/blob/de03d4b7e49c94086d2132d87af71a3fbb7b528d/lean/ECDLog/BTN/Multigraph.lean"
+    },
+    {
+      "path": "lean/ECDLog/Encodings/Words.lean",
+      "git_blob_sha": "4194d72eee249b04dada930f24ea49cb4cfa98f6",
+      "sha256": "1971bda02b455d3f4f6912f7c3b4a15be63f1a2d51ce9ac5d70eec9241ed0165",
+      "url": "https://github.com/bochum-crypto/subexponential-ecdl/blob/de03d4b7e49c94086d2132d87af71a3fbb7b528d/lean/ECDLog/Encodings/Words.lean"
+    },
+    {
+      "path": "lean/ECDLog/Mult/Network.lean",
+      "git_blob_sha": "a141e854695c0987bc0ffb860eed8eec12127b76",
+      "sha256": "5b2621a92b8c1ad4860bda5e2fb4e3c7bda6496ff4aaff883e4cc8afca3e9919",
+      "url": "https://github.com/bochum-crypto/subexponential-ecdl/blob/de03d4b7e49c94086d2132d87af71a3fbb7b528d/lean/ECDLog/Mult/Network.lean"
+    },
+    {
+      "path": "lean/ECDLog/BTN/Encoding.lean",
+      "git_blob_sha": "4d15bcc63ef4a33e5fddd003e0e504ba600a9f6d",
+      "sha256": "6ba77f3eb54e8baca6206e8e353824600324d817bec140d98a44da026f88e2e5",
+      "url": "https://github.com/bochum-crypto/subexponential-ecdl/blob/de03d4b7e49c94086d2132d87af71a3fbb7b528d/lean/ECDLog/BTN/Encoding.lean"
+    },
+    {
+      "path": "lean/ECDLog/BTN/Constraint.lean",
+      "git_blob_sha": "aa310360b6cacf03a03f76d2a93d0a0d45aa5e8a",
+      "sha256": "d8823af0cc0ff4c4e29fe622f975eada887d67153b4c86939dbf32dc91fde7ce",
+      "url": "https://github.com/bochum-crypto/subexponential-ecdl/blob/de03d4b7e49c94086d2132d87af71a3fbb7b528d/lean/ECDLog/BTN/Constraint.lean"
+    },
+    {
+      "path": "lean/ECDLog/Mult/Correct.lean",
+      "git_blob_sha": "af91c527f8eec271fbf6b0c2935d14992c58a0ba",
+      "sha256": "d7d11910a2fadd264866200fdde3c84e71db6b0e00e44a05219acb1ebd046cc7",
+      "url": "https://github.com/bochum-crypto/subexponential-ecdl/blob/de03d4b7e49c94086d2132d87af71a3fbb7b528d/lean/ECDLog/Mult/Correct.lean"
+    },
+    {
+      "path": "lean/ECDLog/Mult/Params.lean",
+      "git_blob_sha": "b382f2b9c83f56a3529d78c496ff2720b218a3e0",
+      "sha256": "5f1675062ef44c8f98129c2e5474cce08e65a92ad2b58c628196cd1b1db38bb8",
+      "url": "https://github.com/bochum-crypto/subexponential-ecdl/blob/de03d4b7e49c94086d2132d87af71a3fbb7b528d/lean/ECDLog/Mult/Params.lean"
+    },
+    {
+      "path": "lean/ECDLog/BTN/Basic.lean",
+      "git_blob_sha": "0e776e089c6fb9ba112ac7c12bc101e43e635c5f",
+      "sha256": "36833af7b456af59ee5bc62700c7e2ac82a3a78a7de8e1e27a698c1013abf73b",
+      "url": "https://github.com/bochum-crypto/subexponential-ecdl/blob/de03d4b7e49c94086d2132d87af71a3fbb7b528d/lean/ECDLog/BTN/Basic.lean"
+    },
+    {
+      "path": "lean/ECDLog/Mult/Construction.lean",
+      "git_blob_sha": "d90d29525ff59d881e36487f4319f89756983a7c",
+      "sha256": "d35e4422d951746c70c8807f1feed56b204f9c2a1e158fdb018480f6a436b6f8",
+      "url": "https://github.com/bochum-crypto/subexponential-ecdl/blob/de03d4b7e49c94086d2132d87af71a3fbb7b528d/lean/ECDLog/Mult/Construction.lean"
+    },
+    {
+      "path": "lean/ECDLog/Mult/Limbs.lean",
+      "git_blob_sha": "1de2ed1c64c5b846433142068ba453894798088c",
+      "sha256": "dc498858da2f6e13fb2311764f453fe47291b74da01387738d2b92feeadbcda8",
+      "url": "https://github.com/bochum-crypto/subexponential-ecdl/blob/de03d4b7e49c94086d2132d87af71a3fbb7b528d/lean/ECDLog/Mult/Limbs.lean"
+    },
+    {
+      "path": "lean/ECDLog/Mult/DFT.lean",
+      "git_blob_sha": "a96f34adcffdc597327f969885c1d9b46aa34c75",
+      "sha256": "1b4692b56fb98b831731660f1bd038a1b1539c1ac93a83ab1fed20e59edb0dad",
+      "url": "https://github.com/bochum-crypto/subexponential-ecdl/blob/de03d4b7e49c94086d2132d87af71a3fbb7b528d/lean/ECDLog/Mult/DFT.lean"
+    },
+    {
+      "path": "lean/ECDLog/BTN/Scoped.lean",
+      "git_blob_sha": "239e521df577dd0e1f8fe2185b687e0fbced0148",
+      "sha256": "3c1ff236e424277f284c2ce9c249a6cb9393b9532154f2896a79a78e448012a1",
+      "url": "https://github.com/bochum-crypto/subexponential-ecdl/blob/de03d4b7e49c94086d2132d87af71a3fbb7b528d/lean/ECDLog/BTN/Scoped.lean"
+    }
+  ]
+}

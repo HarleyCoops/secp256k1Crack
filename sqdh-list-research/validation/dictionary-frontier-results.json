@@ -1,0 +1,6 @@
+{
+  "file": "SqDHDictionaryFrontier.lean",
+  "sha256": "86faa8a77cf712d952ff614d0972401c3e3ceec863774f5bedca2c3a9112ef21",
+  "exit": 0,
+  "output": "'SqDH.DictionaryFrontier.probability_yield_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SqDH.DictionaryFrontier.full_cost_sqrt_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}

@@ -1,0 +1,6 @@
+{
+  "file": "SqDHAsymmetricCost.lean",
+  "sha256": "06875f5bf52b07967764286a46caffe0a609a9b90dac1c23f85361d6c7ee334d",
+  "exit": 0,
+  "output": "'SqDH.AsymmetricCost.exponent_le_of_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SqDH.AsymmetricCost.exponent_achieved' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SqDH.AsymmetricCost.strict_gain' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}

@@ -1,0 +1,26 @@
+{
+  "checked_date": "2026-12-03",
+  "repository": "kaarelkaarelson/fast-ecdlp",
+  "commit": "d1deb5abe008e981206ed58cbd83012b6afc3740",
+  "theorem": "ECDLP.subexponentialRate",
+  "run_id": 41396680438,
+  "job_id": 125119476792,
+  "conclusion": "success",
+  "run_url": "https://github.com/kaarelkaarelson/fast-ecdlp/actions/runs/41396680438",
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "comparator_enable_nanoda": true,
+  "selected_log_lines": [
+    "2026-11-02T06:25:36.9972522Z info: Solution.lean:26:0: 'ECDLP.subexponentialRate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-02T06:25:43.9049000Z info: Verify.lean:8:0: 'ECDLP.subexponentialRate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-02T06:25:50.9632291Z 'ECDLP.subexponentialRate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-02T06:26:05.9943716Z info: Solution.lean:26:0: 'ECDLP.subexponentialRate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "2026-11-02T06:36:02.0502289Z nanoda kernel accepts the solution",
+    "2026-11-02T06:36:02.0509364Z Lean default kernel accepts the solution",
+    "2026-11-02T06:36:02.1775768Z PASS comparator.json"
+  ],
+  "scope": "Source and public CI evidence inspected; upstream toolchain not locally rebuilt. Full coverage and q^(3/m+o(1)) cost composition are written proofs. Separate v2 counting project not verified by this run."
+}

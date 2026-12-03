@@ -1,0 +1,38 @@
+[
+  {
+    "file": "SqDHObliviousRelations.lean",
+    "sha256": "17da59009f7866333ddff1c994bbba0d2c5ad1ddae42a2b1a1e75c0e78addf11",
+    "exit": 0,
+    "output": "'SqDH.ObliviousRelations.outside_basis_count' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SqDH.ObliviousRelations.deficiency_after_row' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SqDH.ObliviousRelations.deficiency_mul_hits_le_progress' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  },
+  {
+    "file": "SqDHFiniteDrift.lean",
+    "sha256": "0db3cda175c2e6b26aac9eb8c6a5d6c1509c48503dc41c9c95cbc8cefe83ab16",
+    "exit": 0,
+    "output": "'SqDH.FiniteDrift.failure_fraction_le_geometric' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SqDH.FiniteDrift.mean_nat_deficiency_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  },
+  {
+    "file": "SqDHRelationCertificates.lean",
+    "sha256": "0231eab27685883f9610552cee81c9cb703c5bda693ae65dd7ca10dc43e3a5cd",
+    "exit": 0,
+    "output": "'SqDH.RelationCertificates.transposed_certificate_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SqDH.RelationCertificates.verified_scalar_square' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SqDH.RelationCertificates.transposed_certificate_square' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  },
+  {
+    "file": "SqDHLinearRelationInformation.lean",
+    "sha256": "1e1471d39bad33f1a2555c28c0cfa3748571ff6541efa41936046edae243a47c",
+    "exit": 0,
+    "output": "'SqDH.LinearRelationInformation.square_determined_iff_scalar_determined' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'SqDH.LinearRelationInformation.square_value_determined_on_nonempty_fiber_iff' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'SqDH.LinearRelationInformation.zero_and_one_readouts_on_fiber' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+  },
+  {
+    "file": "SqDHDiagonalPreconditioning.lean",
+    "sha256": "e3fb9d3b8baf3a311d8e2bbafc53ba4ba84fde9fa0f39be2012e5a7c992e7e7c",
+    "exit": 0,
+    "output": "'SqDH.DiagonalPreconditioning.det_weightedGram_selection' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SqDH.DiagonalPreconditioning.exists_weightedGram_det_ne_zero' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'SqDH.DiagonalPreconditioning.gramDetPoly_ne_zero_of_minor' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SqDH.DiagonalPreconditioning.totalDegree_gramDetPoly' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SqDH.DiagonalPreconditioning.singular_fraction_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SqDH.DiagonalPreconditioning.singular_fraction_le_of_span_eq_top' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+  },
+  {
+    "file": "SqDHScalarRecurrence.lean",
+    "sha256": "806619ba553e677257bd2d4104aa46dfd8237d3cefba78d012a79478fc647e9c",
+    "exit": 0,
+    "output": "'SqDH.ScalarRecurrence.preimage_mem_forward_span' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SqDH.ScalarRecurrence.inverse_functional_from_scalar_recurrence' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'SqDH.ScalarRecurrence.preimage_mem_finite_forward_span' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SqDH.ScalarRecurrence.inverse_functional_from_finite_recurrence' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'SqDH.ScalarRecurrence.finite_recurrence_moment_bound' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SqDH.ScalarRecurrence.exists_normalized_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SqDH.ScalarRecurrence.exists_normalized_hankel_solution' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SqDH.ScalarRecurrence.checked_inverse_functional' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SqDH.ScalarRecurrence.exists_passing_recurrence_check' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+  }
+]

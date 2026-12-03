@@ -1,0 +1,6 @@
+{
+  "file": "SqDHSingularReadout.lean",
+  "sha256": "c8564db3b1f513a7b5df184815337419b44e1f72f53704fc6d91829cb8df599b",
+  "exit": 0,
+  "output": "'SqDH.SingularReadout.shiftedFunctional_comp_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SqDH.SingularReadout.shifted_ratio_eq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SqDH.SingularReadout.output_factors_of_nonzero_constant' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SqDH.SingularReadout.scalar_division_denominator_ne' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SqDH.SingularReadout.shifted_square_of_point_rows' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SqDH.SingularReadout.checkedMomentCandidate_sound' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}

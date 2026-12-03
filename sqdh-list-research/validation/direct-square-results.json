@@ -1,0 +1,24 @@
+{
+  "checked_at_utc": "2026-12-03T10:52:49Z",
+  "method": "lean --stdin with existing cached project libraries; axiom audits included in source",
+  "results": [
+    {
+      "file": "SqDHPreprocessedWalks.lean",
+      "sha256": "0238f30327e4c30ac6653cd624cf67eeccd1400ad9db321480795ab166173a00",
+      "exit": 0,
+      "output": "'SqDH.PreprocessedWalks.outputAt_correct' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SqDH.PreprocessedWalks.candidateList_card_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "file": "SqDHPowerTagLists.lean",
+      "sha256": "3a1c156cbe109dc16878d043c31f962141d123aab100a190d2b7111dfb5dd9ed",
+      "exit": 0,
+      "output": "'SqDH.PowerTagLists.powerTagList_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SqDH.SingletonContraction.weighted_singleton_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SqDH.PowerTagLists.powerTagList_card_le_of_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SqDH.PowerTagLists.recover_from_power_tag' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    },
+    {
+      "file": "SqDHLandmarkFeatures.lean",
+      "sha256": "d9e13183459156d283314742fca8f803f4734c2a179a1b499ed93f78f7b195ee",
+      "exit": 0,
+      "output": "'SqDH.LandmarkFeatures.square_feature_from_solution' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SqDH.LandmarkFeatures.square_feature_from_inverse' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "file": "SqDHCompiledThreshold.lean",
+  "sha256": "5f37de603adb9eb79abc32aa7c8839f0108d3c2dc8463f44eeaa8784920b6b79",
+  "exit": 0,
+  "output": "'SqDH.CompiledThreshold.reduced_query_below_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SqDH.CompiledThreshold.fullTreeLeaves_eq' depends on axioms: [propext]\n'SqDH.CompiledThreshold.largest_lookup_tree_five' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}

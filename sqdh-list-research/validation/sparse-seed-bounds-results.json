@@ -1,0 +1,6 @@
+{
+  "file": "SqDHSparseSeedBounds.lean",
+  "sha256": "f9ebfcbb069b9975c8deec093c7755d9fb5c3b59e6249dfcf28768dc91b53cbf",
+  "exit": 0,
+  "output": "'SqDH.SparseSeedBounds.good_seed_count' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SqDH.SparseSeedBounds.singleton_yield' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SqDH.SparseSeedBounds.balanced_sizes_product_and_sum' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}

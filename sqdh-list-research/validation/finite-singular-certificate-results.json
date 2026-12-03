@@ -1,0 +1,6 @@
+{
+  "file": "SqDHFiniteSingularCertificate.lean",
+  "sha256": "be19a4b65691e40b71d22a5b316ab39559120a7e178ce6f003335d17c1a5e0f3",
+  "exit": 0,
+  "output": "'SqDH.FiniteSingularCertificate.checked_two_probe_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SqDH.FiniteSingularCertificate.functional_zero_of_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SqDH.FiniteSingularCertificate.scalar_recurrence_of_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SqDH.FiniteSingularCertificate.checked_recurrence_extends' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SqDH.FiniteSingularCertificate.finite_minimality_of_hankel_injective' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'SqDH.FiniteSingularCertificate.denominator_ne_of_finite_minimality' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'SqDH.FiniteSingularCertificate.two_probe_row_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SqDH.FiniteSingularCertificate.two_probe_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SqDH.FiniteSingularCertificate.symmetric_two_probe_counterexample' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+}

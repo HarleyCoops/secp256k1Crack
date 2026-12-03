@@ -1,0 +1,6 @@
+{
+  "file": "SqDHRecurrenceOrder.lean",
+  "sha256": "3128dfc24379dd7940a95a90228c1f80e2f7a437e0f948da65549d122f4409cf",
+  "exit": 0,
+  "output": "'SqDH.RecurrenceOrder.declared_order_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SqDH.RecurrenceOrder.declared_reverse_coeff_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}

@@ -1,0 +1,6 @@
+{
+  "file": "SqDHOrbitBlock.lean",
+  "sha256": "a70a222e279dd3b8a9feb0ec88c177e7c89dcc825d644bea72db9b21e4465ba3",
+  "exit": 0,
+  "output": "'SqDH.OrbitBlock.short_eigen_relation_zero' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SqDH.OrbitBlock.block_grid_injective' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SqDH.OrbitBlock.shifted_collision_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SqDH.OrbitBlock.block_shift_image_card' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SqDH.OrbitBlock.block_success_count' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}

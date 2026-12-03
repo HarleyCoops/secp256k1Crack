@@ -1,0 +1,6 @@
+{
+  "file": "SqDHBoundedWitnesses.lean",
+  "sha256": "4e944b1fdfc268020593d37d77337f4bd7a6e157dd07497cdbecb71fc7c6f82c",
+  "exit": 0,
+  "output": "'SqDH.BoundedWitnesses.bounded_twenty_coverage' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SqDH.BoundedWitnesses.binomial_weight_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SqDH.BoundedWitnesses.binomial_sum_exact_lift' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SqDH.BoundedWitnesses.bounded_two_coverage' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SqDH.BoundedWitnesses.two_binomial_sum_exact_lift' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SqDH.BoundedWitnesses.decodePair_correct' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SqDH.BoundedWitnesses.decodeBoundedTwo_correct' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SqDH.BoundedWitnesses.decodeResidues_correct' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}

@@ -1,0 +1,9 @@
+I have a Lean-verified proof of a 2/5 reduction for secp256k1 to 102.4bits via a sqDH oracle
+
+originally identified by Cassie Heart (@cass_on_mars).
+
+I have recreated her research.
+
+https://github.com/tuxxy/sqdh-list-research
+
+currently private.

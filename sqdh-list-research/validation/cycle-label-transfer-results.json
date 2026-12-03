@@ -1,0 +1,6 @@
+{
+  "file": "SqDHCycleLabelTransfer.lean",
+  "sha256": "28bbf6a9c46dab0390d3edbe760054d7453338ef48b9bae4b218a04dcff3ddba",
+  "exit": 0,
+  "output": "'SqDH.CycleLabelTransfer.splitLabelShear' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SqDH.CycleLabelTransfer.residual_label_fiber_card' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SqDH.CycleLabelTransfer.combine_scalar_rows' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SqDH.CycleLabelTransfer.eliminate_large_columns' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SqDH.CycleLabelTransfer.walkIncidence_telescopes' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SqDH.CycleLabelTransfer.chord_minus_walk_cancels' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SqDH.CycleLabelTransfer.bipartite_rows_cancel_of_oriented' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}

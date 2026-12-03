@@ -1,0 +1,49 @@
+{
+  "reviewed_date": "2026-12-03",
+  "scope": "Primary sources read by the root and delegated reviewers. No independent rebuild of the upstream proof projects and no ECC experiment.",
+  "sources": [
+    {
+      "repository": "openai/math",
+      "path": "overview.tex",
+      "git_blob_sha": "1a56184b1f28a8750722dc2dd6306af8424da0b6",
+      "url": "https://github.com/openai/math/blob/main/overview.tex",
+      "use": "Catalog entries 378 and 379 identify the ETH and Euclidean tensor releases."
+    },
+    {
+      "repository": "kaarelkaarelson/fast-ecdlp",
+      "commit": "d1deb5abe008e981206ed58cbd83012b6afc3740",
+      "path": "README.md",
+      "git_blob_sha": "81f4d16e04bfd11b0ee9afb697ac7370f5c343fe",
+      "url": "https://github.com/kaarelkaarelson/fast-ecdlp/blob/d1deb5abe008e981206ed58cbd83012b6afc3740/README.md",
+      "use": "The already-pinned upstream statement includes the 2/m exponent."
+    },
+    {
+      "repository": "bochum-crypto/subexponential-ecdl",
+      "commit": "de03d4b7e49c94086d2132d87af71a3fbb7b528d",
+      "path": "subexponential-ecdl.pdf",
+      "git_blob_sha": "9d8bb7af97d9d77a6496e7d4a8da12483980f64f",
+      "version": "1.0, December 2, 2026",
+      "use": "Paper runtime, network model and target-labelled dependency extraction; downloaded blob hash verified by delegated reviewer."
+    },
+    {
+      "repository": "bochum-crypto/subexponential-ecdl",
+      "commit": "de03d4b7e49c94086d2132d87af71a3fbb7b528d",
+      "path": "lean/README.md",
+      "git_blob_sha": "e7f8804d1d12173ae63a5d474e126147ce674aa1",
+      "version_note": "Documentation still references November 30 numbering.",
+      "use": "Formalization boundaries, separately checked against selected Lean definitions."
+    },
+    {
+      "title": "Liu–Zhang–Ren, Theorem 1.1 and Sections 4–5",
+      "url": "https://opencryptology.org/2026/3020.pdf",
+      "use": "Conditional deterministic DLP rate and boundary-preserving contraction; no independent upstream Lean check."
+    },
+    {
+      "repository": "bitcoin-core/secp256k1",
+      "path": "src/scalar_impl.h",
+      "git_blob_sha": "39a491c5b58532609f7dc4867ce96b7aec577f10",
+      "url": "https://github.com/bitcoin-core/secp256k1/blob/master/src/scalar_impl.h",
+      "use": "Public matching coordinate and scalar eigenvalues for the order-three endomorphism."
+    }
+  ]
+}

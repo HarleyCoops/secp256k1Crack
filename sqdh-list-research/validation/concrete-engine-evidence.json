@@ -1,0 +1,67 @@
+{
+  "checked_date": "2026-12-03",
+  "commit": "d1deb5abe008e981206ed58cbd83012b6afc3740",
+  "repository": "kaarelkaarelson/fast-ecdlp",
+  "source_files": [
+    {
+      "path": "lean/ECDLP/L92_Hr3.lean",
+      "git_blob_sha": "3bdc0b3302aa5853a16d1896ec161a42fea71caa",
+      "url": "https://github.com/kaarelkaarelson/fast-ecdlp/blob/d1deb5abe008e981206ed58cbd83012b6afc3740/lean/ECDLP/L92_Hr3.lean"
+    },
+    {
+      "path": "lean/ECDLP/L92_Tree.lean",
+      "git_blob_sha": "415e7fc1b270c934ba03d9b728bef5513c46ea23",
+      "url": "https://github.com/kaarelkaarelson/fast-ecdlp/blob/d1deb5abe008e981206ed58cbd83012b6afc3740/lean/ECDLP/L92_Tree.lean"
+    },
+    {
+      "path": "lean/ECDLP/L92_Look.lean",
+      "git_blob_sha": "63f0411a9d822763966d8a28c47ac7af43fbc1a7",
+      "url": "https://github.com/kaarelkaarelson/fast-ecdlp/blob/d1deb5abe008e981206ed58cbd83012b6afc3740/lean/ECDLP/L92_Look.lean"
+    },
+    {
+      "path": "lean/ECDLP/L92_Count.lean",
+      "git_blob_sha": "9c0190a65e67b814f0453e2c3ad121697a57b836",
+      "url": "https://github.com/kaarelkaarelson/fast-ecdlp/blob/d1deb5abe008e981206ed58cbd83012b6afc3740/lean/ECDLP/L92_Count.lean"
+    },
+    {
+      "path": "lean/ECDLP/L104_Final.lean",
+      "git_blob_sha": "dc3a69f94e9e2c6484671604e9fd1486476de7c8",
+      "url": "https://github.com/kaarelkaarelson/fast-ecdlp/blob/d1deb5abe008e981206ed58cbd83012b6afc3740/lean/ECDLP/L104_Final.lean"
+    },
+    {
+      "path": "lean/ECDLP/L92_LookOk.lean",
+      "git_blob_sha": "100c8a8da78557cdf35f23a224367911c6407a28",
+      "url": "https://github.com/kaarelkaarelson/fast-ecdlp/blob/d1deb5abe008e981206ed58cbd83012b6afc3740/lean/ECDLP/L92_LookOk.lean"
+    },
+    {
+      "path": "lean/ECDLP/L92_Br.lean",
+      "git_blob_sha": "f2636ed1c929360c25c36086eda6db119d7f7cf2",
+      "url": "https://github.com/kaarelkaarelson/fast-ecdlp/blob/d1deb5abe008e981206ed58cbd83012b6afc3740/lean/ECDLP/L92_Br.lean"
+    },
+    {
+      "path": "lean/ECDLP/L65_Fam.lean",
+      "git_blob_sha": "b2669ab930c146270c6a41aeeb7283e65c028b1b",
+      "url": "https://github.com/kaarelkaarelson/fast-ecdlp/blob/d1deb5abe008e981206ed58cbd83012b6afc3740/lean/ECDLP/L65_Fam.lean"
+    }
+  ],
+  "cutoff_formula": "max(18*m^2+3*m+1, 4*(1544832*m)^4)",
+  "reduced_length_bound": "n <= 6*bits(p)+3*m+1",
+  "examples": [
+    {
+      "m": 5,
+      "bits": 256,
+      "max_reduced_length": 1552,
+      "cutoff": "14238526124970147777085440000"
+    },
+    {
+      "m": 7,
+      "bits": 256,
+      "max_reduced_length": 1558,
+      "cutoff": "54698721961685319700451426304"
+    }
+  ],
+  "literal_tree_leaf_count": "2^(7*(T1-1))",
+  "literal_tree_leaf_exponent_m5": "99669682874791034439598079993",
+  "arithmetic_check": "lean/SqDHCompiledThreshold.lean",
+  "scope": "Pinned source inspected, not locally rebuilt. The formalized arithmetic is transcribed; the bridge to upstream syntax is a source audit. The literal tree size is not a lower bound for all equivalent programs. Fixed-m asymptotic validity is unchanged."
+}

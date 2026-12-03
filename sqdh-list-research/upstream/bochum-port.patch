@@ -1,0 +1,352 @@
+--- a/upstream/bochum-port/ECDLog/Master/DecompNetwork.lean
++++ b/upstream/bochum-port/ECDLog/Master/DecompNetwork.lean
+@@ -19,10 +19,62 @@
+ def tupleBits (rep : G → Fin ℓ → Bool) (A : Fin m → G) : Fin m × Fin ℓ → Bool :=
+   fun p ↦ rep (A p.1) p.2
+ 
++/-- Ordered decompositions with an independent threshold for each slot. -/
++def slotDecompSet (rep : G → Fin ℓ → Bool) (σ : Seed m h) (τ : Fin m → ℕ) (R : G) :
++    Set (Fin m → G) :=
++  {A | (∀ i, A i ∈ factorBase rep (σ i) (τ i)) ∧ (∑ i, A i) = R}
++
++/-- The represented language for slot-dependent thresholds. -/
++def slotDecompLang (rep : G → Fin ℓ → Bool) (σ : Seed m h) (τ : Fin m → ℕ) (R : G) :
++    Set (Fin m × Fin ℓ → Bool) :=
++  {w | ∃ A ∈ slotDecompSet rep σ τ R, tupleBits rep A = w}
++
+ /-- The words representing decompositions of the fixed target. -/
+ def decompLang (rep : G → Fin ℓ → Bool) (σ : Seed m h) (τ : ℕ) (R : G) :
+     Set (Fin m × Fin ℓ → Bool) :=
+   {w | ∃ A ∈ decompSet rep σ τ R, tupleBits rep A = w}
++
++@[simp] theorem slotDecompSet_const (rep : G → Fin ℓ → Bool) (σ : Seed m h) (τ : ℕ) (R : G) :
++    slotDecompSet rep σ (fun _ ↦ τ) R = decompSet rep σ τ R := rfl
++
++@[simp] theorem slotDecompLang_const (rep : G → Fin ℓ → Bool) (σ : Seed m h) (τ : ℕ) (R : G) :
++    slotDecompLang rep σ (fun _ ↦ τ) R = decompLang rep σ τ R := rfl
++
++omit [AddCommMonoid G] in
++theorem tupleBits_injective (rep : G → Fin ℓ → Bool) (hrep : Function.Injective rep) :
++    Function.Injective (tupleBits (m := m) rep) := by
++  intro A A' he
++  funext i
++  apply hrep
++  funext b
++  exact congrFun he (i, b)
++
++/-- Counting represented decompositions counts the ordered point tuples exactly. -/
++theorem slotDecompLang_ncard (rep : G → Fin ℓ → Bool) (hrep : Function.Injective rep)
++    (σ : Seed m h) (τ : Fin m → ℕ) (R : G) :
++    (slotDecompLang rep σ τ R).ncard = (slotDecompSet rep σ τ R).ncard := by
++  change (tupleBits rep '' slotDecompSet rep σ τ R).ncard = _
++  exact Set.ncard_image_of_injective _ (tupleBits_injective rep hrep)
++
++/-- The Boolean contraction of a parsimonious decomposition network is the
++same ordered-tuple count used by the coverage theorem. -/
++theorem parsimoniousSlotDecomp_contract (rep : G → Fin ℓ → Bool) (hrep : Function.Injective rep)
++    (σ : Seed m h) (τ : Fin m → ℕ) (R : G)
++    (N : ParsimoniousEncoding _ (slotDecompLang rep σ τ R)) :
++    N.net.contract = (slotDecompSet rep σ τ R).ncard :=
++  N.parsimonious.contract_eq_ncard.trans (slotDecompLang_ncard rep hrep σ τ R)
++
++/-- Uniform-threshold counting is the constant-slot specialization. -/
++theorem decompLang_ncard (rep : G → Fin ℓ → Bool) (hrep : Function.Injective rep)
++    (σ : Seed m h) (τ : ℕ) (R : G) :
++    (decompLang rep σ τ R).ncard = (decompSet rep σ τ R).ncard :=
++  slotDecompLang_ncard rep hrep σ (fun _ ↦ τ) R
++
++theorem parsimoniousDecomp_contract (rep : G → Fin ℓ → Bool) (hrep : Function.Injective rep)
++    (σ : Seed m h) (τ : ℕ) (R : G)
++    (N : ParsimoniousEncoding _ (decompLang rep σ τ R)) :
++    N.net.contract = (decompSet rep σ τ R).ncard :=
++  parsimoniousSlotDecomp_contract rep hrep σ (fun _ ↦ τ) R N
+ 
+ private abbrev Wire (m ℓ : ℕ) := (Fin m × Fin ℓ) ⊕ (Fin (m + 1) × Fin ℓ)
+ 
+@@ -103,12 +155,52 @@
+         rw [hval]
+         exact lt_min hw (hcan 4)
+ 
++private theorem hashGadgets_det [NeZero h] (σ : (ZMod h)ˣ × ZMod h) (τ ℓ : ℕ)
++    (hhi : h < 2 ^ (ℓ + 1)) (x x' : Fin 5 × Fin (ℓ + 1) → Bool)
++    (hx : ∀ k, (hashGadgets σ τ ℓ k).Holds x)
++    (hx' : ∀ k, (hashGadgets σ τ ℓ k).Holds x')
++    (he : x ∘ hashInterface ℓ = x' ∘ hashInterface ℓ) : x = x' := by
++  have hz : x (0, Fin.last ℓ) = false := congrFun (hx (.inr false)) ()
++  have hz' : x' (0, Fin.last ℓ) = false := congrFun (hx' (.inr false)) ()
++  have hinput : (fun i ↦ x (0, i)) = (fun i ↦ x' (0, i)) := by
++    funext i
++    induction i using Fin.lastCases with
++    | last => exact hz.trans hz'.symm
++    | cast i => exact congrFun he i
++  have h0 : wordVal x 0 = wordVal x' 0 := congrArg ofBits hinput
++  obtain ⟨hcan, hcs⟩ := (ModConstraint.holds_gadgets hhi).1 fun k ↦ hx (.inl k)
++  obtain ⟨hcan', hcs'⟩ := (ModConstraint.holds_gadgets hhi).1 fun k ↦ hx' (.inl k)
++  have hmod (j : Fin 5) : wordVal x j % h = wordVal x j := Nat.mod_eq_of_lt (hcan j)
++  have hmod' (j : Fin 5) : wordVal x' j % h = wordVal x' j := Nat.mod_eq_of_lt (hcan' j)
++  simp only [hashConstraints, List.forall_mem_cons, List.not_mem_nil, IsEmpty.forall_iff,
++    implies_true, and_true, ModConstraint.Holds, hmod] at hcs
++  simp only [hashConstraints, List.forall_mem_cons, List.not_mem_nil, IsEmpty.forall_iff,
++    implies_true, and_true, ModConstraint.Holds, hmod'] at hcs'
++  obtain ⟨hα, hβ, hmul, hadd⟩ := hcs
++  obtain ⟨hα', hβ', hmul', hadd'⟩ := hcs'
++  have h1 : wordVal x 1 = wordVal x' 1 := hα.trans hα'.symm
++  have h2 : wordVal x 2 = wordVal x' 2 := hβ.trans hβ'.symm
++  have h3 : wordVal x 3 = wordVal x' 3 := by
++    rw [← hmul, ← hmul', h1, h0]
++  have h4 : wordVal x 4 = wordVal x' 4 := by
++    rw [← hadd, ← hadd', h3, h2]
++  have hv : ∀ j : Fin 5, wordVal x j = wordVal x' j := by
++    intro j
++    fin_cases j
++    · exact h0
++    · exact h1
++    · exact h2
++    · exact h3
++    · exact h4
++  funext ⟨j, i⟩
++  exact congrFun (ofBits_injective (hv j)) i
++
+ /-- The affine-hash language has linear size and degree of order `ℓ^(3/4)` when the modulus
+ fits in one extra bit. -/
+-theorem factorBaseLang_hasCompactEncoding :
++theorem factorBaseLang_hasCompactParsimoniousEncoding :
+     ∃ C : ℝ, 3 ≤ C ∧ ∀ (ℓ h τ : ℕ) [NeZero h], 2 ≤ h → 2 ^ ℓ ≤ h →
+       h < 2 ^ (ℓ + 1) → ∀ σ : (ZMod h)ˣ × ZMod h,
+-      HasEncoding (factorBaseLang σ τ ℓ) (C * (ℓ + 2)) (C * ((ℓ : ℝ) + 2) ^ (3 / 4 : ℝ)) := by
++      HasParsimoniousEncoding (factorBaseLang σ τ ℓ) (C * (ℓ + 2)) (C * ((ℓ : ℝ) + 2) ^ (3 / 4 : ℝ)) := by
+   obtain ⟨C₁, hC₁, hmod⟩ := ModConstraint.gadgets_hasParsimoniousEncoding
+   obtain ⟨C₂, hlt⟩ := ltConst_hasParsimoniousEncoding
+   let K := max C₁ C₂
+@@ -117,19 +209,19 @@
+   let d := ℓ + 1
+   let δ : ℝ := K * ((d : ℝ) + 1) ^ (3 / 4 : ℝ)
+   have hδ : K ≤ δ := le_mul_of_one_le_right (by linarith) (one_le_add_one_rpow d)
+-  have hG := Gadget.hasEncoding_lang (s := fun _ ↦ K * ((d : ℝ) + 1)) (δ := δ)
++  have hG := Gadget.hasParsimoniousEncoding_lang (s := fun _ ↦ K * ((d : ℝ) + 1)) (δ := δ)
+     (hashInterface ℓ) (hashGadgets σ τ ℓ) (by
+       rintro (k | (_|_))
+-      · exact (hmod _ _ _ hh hhi k).hasEncoding.mono
++      · exact (hmod _ _ _ hh hhi k).mono
+           (mul_le_mul_of_nonneg_right (le_max_left _ _) (by positivity))
+           (mul_le_mul_of_nonneg_right (le_max_left _ _) (by positivity))
+-      · exact (hasParsimoniousEncoding_const (fun _ : Unit ↦ false)).hasEncoding.mono
++      · exact (hasParsimoniousEncoding_const (fun _ : Unit ↦ false)).mono
+           (by simp; nlinarith [mul_nonneg (show 0 ≤ K by linarith) (Nat.cast_nonneg (α := ℝ) d)])
+           (hK.trans hδ)
+-      · exact (hlt _ _ ((min_le_right _ _).trans_lt hhi)).hasEncoding.mono
++      · exact (hlt _ _ ((min_le_right _ _).trans_lt hhi)).mono
+           (mul_le_mul_of_nonneg_right (le_max_right _ _) (by positivity))
+           ((le_max_right _ _).trans hδ))
+-    (hK.trans hδ)
++    (hK.trans hδ) (hashGadgets_det σ τ ℓ hhi)
+   rw [hashGadgets_lang σ τ ℓ hlo hhi] at hG
+   refine hG.mono ?_ ?_
+   · have hc : Fintype.card ((Fin (hashConstraints σ).length ⊕ Fin 5) ⊕ Bool) = 11 := by
+@@ -145,7 +237,15 @@
+     rw [show δ = K * ((d : ℝ) + 1) ^ (3 / 4 : ℝ) from rfl, hpow]
+     exact mul_le_mul_of_nonneg_right (by linarith) (by positivity)
+ 
+-private def gadgets (rep : G → Fin ℓ → Bool) (σ : Seed m h) (τ : ℕ) (R : G) :
++/-- The non-parsimonious interface retained for existing callers. -/
++theorem factorBaseLang_hasCompactEncoding :
++    ∃ C : ℝ, 3 ≤ C ∧ ∀ (ℓ h τ : ℕ) [NeZero h], 2 ≤ h → 2 ^ ℓ ≤ h →
++      h < 2 ^ (ℓ + 1) → ∀ σ : (ZMod h)ˣ × ZMod h,
++      HasEncoding (factorBaseLang σ τ ℓ) (C * (ℓ + 2)) (C * ((ℓ : ℝ) + 2) ^ (3 / 4 : ℝ)) := by
++  obtain ⟨C, h3, henc⟩ := factorBaseLang_hasCompactParsimoniousEncoding
++  exact ⟨C, h3, fun ℓ h τ _ hh hlo hhi σ ↦ (henc ℓ h τ hh hlo hhi σ).hasEncoding⟩
++
++private def gadgets (rep : G → Fin ℓ → Bool) (σ : Seed m h) (τ : Fin m → ℕ) (R : G) :
+     Gate m → Gadget (Wire m ℓ)
+   | .inl false => { I := Fin ℓ, φ := fun b ↦ .inr (0, b), L := {rep 0} }
+   | .inl true => { I := Fin ℓ, φ := fun b ↦ .inr (Fin.last m, b), L := {rep R} }
+@@ -154,15 +254,15 @@
+       φ := fun p ↦ ![Sum.inr (i.castSucc, p.2), Sum.inl (i, p.2), Sum.inr (i.succ, p.2)] p.1
+       L := groupOpLang rep }
+   | .inr (.inr i) =>
+-    { I := Fin ℓ, φ := fun b ↦ .inl (i, b), L := factorBaseLang (σ i) τ ℓ }
++    { I := Fin ℓ, φ := fun b ↦ .inl (i, b), L := factorBaseLang (σ i) (τ i) ℓ }
+ 
+ private theorem partialSum_last (A : Fin m → G) :
+     Fin.partialSum A (Fin.last m) = ∑ i, A i := by
+   rw [Fin.partialSum, Fin.val_last, List.take_of_length_le (by simp), List.sum_ofFn]
+ 
+ private theorem lang_gadgets (rep : G → Fin ℓ → Bool) (hrep : Function.Injective rep)
+-    (σ : Seed m h) (τ : ℕ) (R : G) :
+-    Gadget.lang Function.Embedding.inl (gadgets rep σ τ R) = decompLang rep σ τ R := by
++    (σ : Seed m h) (τ : Fin m → ℕ) (R : G) :
++    Gadget.lang Function.Embedding.inl (gadgets rep σ τ R) = slotDecompLang rep σ τ R := by
+   ext w
+   constructor
+   · rintro ⟨x, rfl, hx⟩
+@@ -184,7 +284,7 @@
+         have hp : P i = Fin.partialSum A i.castSucc := hrep ((hin i).symm.trans ih)
+         rw [hout, hp, Fin.partialSum_succ]
+     refine ⟨A, ⟨fun i ↦ ?_, ?_⟩, funext fun ⟨i, b⟩ ↦ (congrFun (ha i) b).symm⟩
+-    · have hf : (fun b ↦ x (.inl (i, b))) ∈ factorBaseLang (σ i) τ ℓ := hx (.inr (.inr i))
++    · have hf : (fun b ↦ x (.inl (i, b))) ∈ factorBaseLang (σ i) (τ i) ℓ := hx (.inr (.inr i))
+       rw [ha] at hf
+       exact hf
+     · simpa only [partialSum_last] using hrep ((hs (Fin.last m)).symm.trans htarget)
+@@ -208,10 +308,10 @@
+ 
+ /-- The constant of `factorBaseLang_hasCompactEncoding`. -/
+ noncomputable def hashConst : ℝ :=
+-  factorBaseLang_hasCompactEncoding.choose
++  factorBaseLang_hasCompactParsimoniousEncoding.choose
+ 
+ theorem three_le_hashConst : 3 ≤ hashConst :=
+-  factorBaseLang_hasCompactEncoding.choose_spec.1
++  factorBaseLang_hasCompactParsimoniousEncoding.choose_spec.1
+ 
+ /-- The modulus `h` has exactly `ℓ + 1` bits, as in the paper, so that the factor-base test can
+ use the compact gadget. -/
+@@ -240,14 +340,120 @@
+   exact_mod_cast h3.trans (Nat.le_ceil _)
+ 
+ /-- The factor-base test as it is built into the decomposition network. -/
+-theorem factorBaseLang_hasEncoding_factorBase (σ : (ZMod h)ˣ × ZMod h) (τ ℓ : ℕ)
++theorem factorBaseLang_hasParsimoniousEncoding_factorBase (σ : (ZMod h)ˣ × ZMod h) (τ ℓ : ℕ)
+     (hfit : ModulusFits ℓ h) :
+-    HasEncoding (factorBaseLang σ τ ℓ) (factorBaseEdges ℓ) (factorBaseDegree ℓ) := by
++    HasParsimoniousEncoding (factorBaseLang σ τ ℓ) (factorBaseEdges ℓ) (factorBaseDegree ℓ) := by
+   unfold factorBaseEdges factorBaseDegree
+   obtain ⟨h2, hlo, hhi⟩ := hfit
+   have : NeZero h := ⟨by omega⟩
+-  exact (factorBaseLang_hasCompactEncoding.choose_spec.2 ℓ h τ h2 hlo hhi σ).mono le_rfl
++  exact (factorBaseLang_hasCompactParsimoniousEncoding.choose_spec.2 ℓ h τ h2 hlo hhi σ).mono le_rfl
+     (Nat.le_ceil _)
++
++theorem factorBaseLang_hasEncoding_factorBase (σ : (ZMod h)ˣ × ZMod h) (τ ℓ : ℕ)
++    (hfit : ModulusFits ℓ h) :
++    HasEncoding (factorBaseLang σ τ ℓ) (factorBaseEdges ℓ) (factorBaseDegree ℓ) :=
++  (factorBaseLang_hasParsimoniousEncoding_factorBase σ τ ℓ hfit).hasEncoding
++
++
++/-- Two satisfying global decomposition assignments agreeing on the summands
++have identical partial sums. -/
++private theorem decompGadgets_det (rep : G → Fin ℓ → Bool)
++    (hrep : Function.Injective rep) (σ : Seed m h) (τ : Fin m → ℕ) (R : G)
++    (x x' : Wire m ℓ → Bool)
++    (hx : ∀ k, (gadgets rep σ τ R k).Holds x)
++    (hx' : ∀ k, (gadgets rep σ τ R k).Holds x')
++    (he : x ∘ Function.Embedding.inl = x' ∘ Function.Embedding.inl) : x = x' := by
++  have hs : ∀ j : Fin (m + 1),
++      (fun b ↦ x (.inr (j, b))) = (fun b ↦ x' (.inr (j, b))) := by
++    intro j
++    induction j using Fin.induction with
++    | zero =>
++        exact (show (fun b ↦ x (.inr (0, b))) = rep 0 from hx (.inl false)).trans
++          (show (fun b ↦ x' (.inr (0, b))) = rep 0 from hx' (.inl false)).symm
++    | succ i ih =>
++        obtain ⟨P, A, hi⟩ := hx (.inr (.inl i))
++        obtain ⟨P', A', hi'⟩ := hx' (.inr (.inl i))
++        have hin : (fun b ↦ x (.inr (i.castSucc, b))) = rep P :=
++          funext fun b ↦ congrFun hi (0, b)
++        have hin' : (fun b ↦ x' (.inr (i.castSucc, b))) = rep P' :=
++          funext fun b ↦ congrFun hi' (0, b)
++        have ha : (fun b ↦ x (.inl (i, b))) = rep A :=
++          funext fun b ↦ congrFun hi (1, b)
++        have ha' : (fun b ↦ x' (.inl (i, b))) = rep A' :=
++          funext fun b ↦ congrFun hi' (1, b)
++        have hsummand : (fun b ↦ x (.inl (i, b))) = (fun b ↦ x' (.inl (i, b))) :=
++          funext fun b ↦ congrFun he (i, b)
++        have hP : P = P' := hrep (hin.symm.trans (ih.trans hin'))
++        have hA : A = A' := hrep (ha.symm.trans (hsummand.trans ha'))
++        funext b
++        calc
++          x (.inr (i.succ, b)) = rep (P + A) b := congrFun hi (2, b)
++          _ = rep (P' + A') b := by rw [hP, hA]
++          _ = x' (.inr (i.succ, b)) := (congrFun hi' (2, b)).symm
++  funext z
++  rcases z with ⟨i, b⟩ | ⟨j, b⟩
++  · exact congrFun he (i, b)
++  · exact congrFun (hs j) b
++
++/-- Parsimonious decomposition, with the same edge and degree bounds as the
++ordinary composition theorem. The group-operation encoding must itself
++be parsimonious. -/
++theorem slotDecompLang_hasParsimoniousEncoding (rep : G → Fin ℓ → Bool)
++    (hrep : Function.Injective rep) (Γ : ParsimoniousEncoding _ (groupOpLang rep))
++    [Fact (ModulusFits ℓ h)] (σ : Seed m h) (τ : Fin m → ℕ) (R : G) :
++    HasParsimoniousEncoding (slotDecompLang rep σ τ R)
++      (m * ℓ + (m + 1) * ℓ + 9 * (6 * ℓ + m * (Γ.net.numEdges + factorBaseEdges ℓ)))
++      (max (Γ.net.degree : ℝ) (factorBaseDegree ℓ : ℝ)) := by
++  classical
++  let s : Gate m → ℝ := Sum.elim (fun _ ↦ 3 * ℓ)
++    (Sum.elim (fun _ ↦ Γ.net.numEdges) (fun _ ↦ factorBaseEdges ℓ))
++  let δ : ℝ := max Γ.net.degree (factorBaseDegree ℓ)
++  have hδ : 3 ≤ δ :=
++    le_trans (by exact_mod_cast three_le_factorBaseDegree ℓ) (le_max_right _ _)
++  have henc : ∀ k, HasParsimoniousEncoding (gadgets rep σ τ R k).L (s k) δ := by
++    rintro ((_|_) | (_ | i))
++    · simpa [gadgets, s] using (hasParsimoniousEncoding_const (rep 0)).mono le_rfl hδ
++    · simpa [gadgets, s] using (hasParsimoniousEncoding_const (rep R)).mono le_rfl hδ
++    · exact ⟨Γ, le_rfl, le_max_left _ _⟩
++    · exact (factorBaseLang_hasParsimoniousEncoding_factorBase (σ i) (τ i) ℓ Fact.out).mono
++        le_rfl (le_max_right _ _)
++  have H := Gadget.hasParsimoniousEncoding_lang Function.Embedding.inl
++    (gadgets rep σ τ R) henc hδ (decompGadgets_det rep hrep σ τ R)
++  have hs : ∑ k, s k = 6 * ℓ + m * (Γ.net.numEdges + factorBaseEdges ℓ) := by
++    simp [s, Fintype.sum_sum_type]
++    ring
++  rw [hs, lang_gadgets rep hrep] at H
++  simpa [Wire, Fintype.card_sum, Fintype.card_prod, Fintype.card_fin,
++    Nat.cast_add, Nat.cast_mul] using H
++
++/-- Multigraph completion preserves the parsimonious decomposition and its bounds. -/
++theorem slotDecompLang_hasParsimoniousMultigraphEncoding (rep : G → Fin ℓ → Bool)
++    (hrep : Function.Injective rep) (Γ : ParsimoniousEncoding _ (groupOpLang rep))
++    [Fact (ModulusFits ℓ h)] (σ : Seed m h) (τ : Fin m → ℕ) (R : G) :
++    HasParsimoniousMultigraphEncoding (slotDecompLang rep σ τ R)
++      (m * ℓ + (m + 1) * ℓ + 9 * (6 * ℓ + m * (Γ.net.numEdges + factorBaseEdges ℓ)))
++      (max (Γ.net.degree : ℝ) (factorBaseDegree ℓ : ℝ)) := by
++  apply (slotDecompLang_hasParsimoniousEncoding rep hrep Γ σ τ R).hasParsimoniousMultigraphEncoding
++  have h3 : (3 : ℝ) ≤ (factorBaseDegree ℓ : ℝ) := by
++    exact_mod_cast three_le_factorBaseDegree ℓ
++  exact (by linarith : (1 : ℝ) ≤ (factorBaseDegree ℓ : ℝ)).trans (le_max_right _ _)
++
++/-- Uniform-threshold decomposition is the constant-slot specialization. -/
++theorem decompLang_hasParsimoniousEncoding (rep : G → Fin ℓ → Bool)
++    (hrep : Function.Injective rep) (Γ : ParsimoniousEncoding _ (groupOpLang rep))
++    [Fact (ModulusFits ℓ h)] (σ : Seed m h) (τ : ℕ) (R : G) :
++    HasParsimoniousEncoding (decompLang rep σ τ R)
++      (m * ℓ + (m + 1) * ℓ + 9 * (6 * ℓ + m * (Γ.net.numEdges + factorBaseEdges ℓ)))
++      (max (Γ.net.degree : ℝ) (factorBaseDegree ℓ : ℝ)) :=
++  slotDecompLang_hasParsimoniousEncoding rep hrep Γ σ (fun _ ↦ τ) R
++
++theorem decompLang_hasParsimoniousMultigraphEncoding (rep : G → Fin ℓ → Bool)
++    (hrep : Function.Injective rep) (Γ : ParsimoniousEncoding _ (groupOpLang rep))
++    [Fact (ModulusFits ℓ h)] (σ : Seed m h) (τ : ℕ) (R : G) :
++    HasParsimoniousMultigraphEncoding (decompLang rep σ τ R)
++      (m * ℓ + (m + 1) * ℓ + 9 * (6 * ℓ + m * (Γ.net.numEdges + factorBaseEdges ℓ)))
++      (max (Γ.net.degree : ℝ) (factorBaseDegree ℓ : ℝ)) :=
++  slotDecompLang_hasParsimoniousMultigraphEncoding rep hrep Γ σ (fun _ ↦ τ) R
+ 
+ private theorem decompEncoding_bounds (rep : G → Fin ℓ → Bool)
+     (hrep : Function.Injective rep) (Γ : Encoding _ (groupOpLang rep)) [Fact (ModulusFits ℓ h)]
+@@ -263,7 +469,7 @@
+   let δ : ℝ := max Γ.net.degree (factorBaseDegree ℓ)
+   have hδ : 3 ≤ δ :=
+     le_trans (by exact_mod_cast three_le_factorBaseDegree ℓ) (le_max_right _ _)
+-  let g := gadgets rep σ τ R
++  let g := gadgets rep σ (fun _ ↦ τ) R
+   let enc : (k : Gate m) → Encoding (g k).I (g k).L
+     | .inl false => (hasParsimoniousEncoding_const (rep 0)).choose.toEncoding
+     | .inl true => (hasParsimoniousEncoding_const (rep R)).choose.toEncoding
+@@ -345,3 +551,4 @@
+   exact henc.choose.net.degree_normalize_le.trans hdegree
+ 
+ end ECDLog.Master
++
+--- a/upstream/bochum-port/ECDLog/EC/AddSystem.lean
++++ b/upstream/bochum-port/ECDLog/EC/AddSystem.lean
+@@ -378,7 +378,7 @@
+   obtain ⟨h11, h12, h13, h14⟩ := h1
+   repeat' apply And.intro
+   all_goals first
+-    | rfl | exact Nat.cast_zero.symm | exact Nat.cast_one.symm | exact Nat.cast_ofNat.symm
++    | rfl | exact Nat.cast_zero.symm | exact Nat.cast_one.symm
+     | assumption | exact (zt_spec _).1 | exact (zt_spec _).2.1 | exact (zt_spec _).2.2
+     | (simp only [ia, add_zero]; rw [hm]; rfl)
+     | (simp only [ia, dxv, X3v, Y3v, Fin.castSucc_zero, show Fin.castSucc (1 : Fin 2) = 1 from rfl]

@@ -1,0 +1,286 @@
+{
+  "ECDLog.BTN.Basic": {
+    "key": "cf15d116e8c83f952ad35e77a0b0a869d0d433f7b9550fffc3ba0801eb6dd51e",
+    "source_sha256": "36833af7b456af59ee5bc62700c7e2ac82a3a78a7de8e1e27a698c1013abf73b",
+    "lean": "Lean (version 4.37.0-rc1, arm64-apple-darwin24.6.0, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)",
+    "mathlib_revision": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
+    "dependencies": [],
+    "exit": 0,
+    "output": ""
+  },
+  "ECDLog.BTN.Encoding": {
+    "key": "772cecdfe850917c094b1170e4740db4c8b387bc73ed9f5fa267e1660be5e601",
+    "source_sha256": "6ba77f3eb54e8baca6206e8e353824600324d817bec140d98a44da026f88e2e5",
+    "lean": "Lean (version 4.37.0-rc1, arm64-apple-darwin24.6.0, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)",
+    "mathlib_revision": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
+    "dependencies": [
+      "ECDLog.BTN.Basic"
+    ],
+    "exit": 0,
+    "output": ""
+  },
+  "ECDLog.BTN.Constraint": {
+    "key": "0931f62b15f016ca06681aa3c065818bf45a9ed374895f7e0cd2af7770e40b3c",
+    "source_sha256": "d8823af0cc0ff4c4e29fe622f975eada887d67153b4c86939dbf32dc91fde7ce",
+    "lean": "Lean (version 4.37.0-rc1, arm64-apple-darwin24.6.0, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)",
+    "mathlib_revision": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
+    "dependencies": [
+      "ECDLog.BTN.Encoding"
+    ],
+    "exit": 0,
+    "output": ""
+  },
+  "ECDLog.BTN.Compose": {
+    "key": "4ef1372a87e37216bf13ce77787dd25b9e2ff767cf2d39624727f2cb9ff0fcd4",
+    "source_sha256": "6e8b8c570283e86eeca646e13ce07772e55fc898f4ae5465ac45f5ddfadd6ba7",
+    "lean": "Lean (version 4.37.0-rc1, arm64-apple-darwin24.6.0, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)",
+    "mathlib_revision": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
+    "dependencies": [
+      "ECDLog.BTN.Constraint"
+    ],
+    "exit": 0,
+    "output": ""
+  },
+  "ECDLog.Encodings.Words": {
+    "key": "ed7d9a4cca6b77b900c177dc7b0ddd18765de769e00cacee30a8f262a3d13e92",
+    "source_sha256": "1971bda02b455d3f4f6912f7c3b4a15be63f1a2d51ce9ac5d70eec9241ed0165",
+    "lean": "Lean (version 4.37.0-rc1, arm64-apple-darwin24.6.0, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)",
+    "mathlib_revision": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
+    "dependencies": [
+      "ECDLog.BTN.Compose"
+    ],
+    "exit": 0,
+    "output": ""
+  },
+  "ECDLog.BTN.Scoped": {
+    "key": "9cd2a37acd0512b4616a88d065b31eaac004da676962a4fb7c008b7f7f47a38d",
+    "source_sha256": "3c1ff236e424277f284c2ce9c249a6cb9393b9532154f2896a79a78e448012a1",
+    "lean": "Lean (version 4.37.0-rc1, arm64-apple-darwin24.6.0, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)",
+    "mathlib_revision": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
+    "dependencies": [
+      "ECDLog.BTN.Basic"
+    ],
+    "exit": 0,
+    "output": ""
+  },
+  "ECDLog.Mult.DFT": {
+    "key": "5f4b7433d5d5b494e3e6d197e95bd6ea84e11134ce450532c211a0cb9bf4cebe",
+    "source_sha256": "1b4692b56fb98b831731660f1bd038a1b1539c1ac93a83ab1fed20e59edb0dad",
+    "lean": "Lean (version 4.37.0-rc1, arm64-apple-darwin24.6.0, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)",
+    "mathlib_revision": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
+    "dependencies": [],
+    "exit": 0,
+    "output": ""
+  },
+  "ECDLog.Mult.Construction": {
+    "key": "d990385dccf2a7f7373aae08f3d64e07a970bc750f8deec365224596bcef61b4",
+    "source_sha256": "d35e4422d951746c70c8807f1feed56b204f9c2a1e158fdb018480f6a436b6f8",
+    "lean": "Lean (version 4.37.0-rc1, arm64-apple-darwin24.6.0, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)",
+    "mathlib_revision": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
+    "dependencies": [
+      "ECDLog.BTN.Scoped",
+      "ECDLog.BTN.Encoding",
+      "ECDLog.Mult.DFT"
+    ],
+    "exit": 0,
+    "output": ""
+  },
+  "ECDLog.Mult.Limbs": {
+    "key": "3eceecbe32e37bd970498c3fd98ae3c6b630701910f196dd1c36b5b4d2e4de5d",
+    "source_sha256": "dc498858da2f6e13fb2311764f453fe47291b74da01387738d2b92feeadbcda8",
+    "lean": "Lean (version 4.37.0-rc1, arm64-apple-darwin24.6.0, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)",
+    "mathlib_revision": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
+    "dependencies": [
+      "ECDLog.BTN.Encoding",
+      "ECDLog.Mult.DFT"
+    ],
+    "exit": 0,
+    "output": ""
+  },
+  "ECDLog.Mult.Correct": {
+    "key": "945e28a8ef0c533348d6b3e43a4147849b097d715a4128b2878d525a787e0987",
+    "source_sha256": "d7d11910a2fadd264866200fdde3c84e71db6b0e00e44a05219acb1ebd046cc7",
+    "lean": "Lean (version 4.37.0-rc1, arm64-apple-darwin24.6.0, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)",
+    "mathlib_revision": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
+    "dependencies": [
+      "ECDLog.Mult.Construction",
+      "ECDLog.Mult.Limbs"
+    ],
+    "exit": 0,
+    "output": ""
+  },
+  "ECDLog.Mult.Params": {
+    "key": "44bc59fc88fd65e9e7f38ccb39d351e69b38149c481df1626af37788eb224a6d",
+    "source_sha256": "5f1675062ef44c8f98129c2e5474cce08e65a92ad2b58c628196cd1b1db38bb8",
+    "lean": "Lean (version 4.37.0-rc1, arm64-apple-darwin24.6.0, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)",
+    "mathlib_revision": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
+    "dependencies": [
+      "ECDLog.Mult.DFT"
+    ],
+    "exit": 0,
+    "output": ""
+  },
+  "ECDLog.Mult.Network": {
+    "key": "9944ce76742ce2277a5928cf695effb06bd13d2081ac49bb2d81c34d57eff98c",
+    "source_sha256": "5b2621a92b8c1ad4860bda5e2fb4e3c7bda6496ff4aaff883e4cc8afca3e9919",
+    "lean": "Lean (version 4.37.0-rc1, arm64-apple-darwin24.6.0, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)",
+    "mathlib_revision": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
+    "dependencies": [
+      "ECDLog.Mult.Correct",
+      "ECDLog.Mult.Params"
+    ],
+    "exit": 0,
+    "output": ""
+  },
+  "ECDLog.BTN.Gadget": {
+    "key": "94b154cefe16ce84faade69e762e1bec720ddb7f9ff07c99011881945d975c7a",
+    "source_sha256": "ca2f84f47b3b907b358f1dfb73c91edf5925b3672ac637967c1e21c5749cfede",
+    "lean": "Lean (version 4.37.0-rc1, arm64-apple-darwin24.6.0, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)",
+    "mathlib_revision": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
+    "dependencies": [
+      "ECDLog.BTN.Compose"
+    ],
+    "exit": 0,
+    "output": ""
+  },
+  "ECDLog.Encodings.ModArith": {
+    "key": "4a134e6d63aa45b9e2fc09472eaf480e87e31503daf6d3ef30b70f18a980ac30",
+    "source_sha256": "0d638a7d2a176fa7086ad4ac19ab4c828d5a7cdc44af3feef0bad756af1148b6",
+    "lean": "Lean (version 4.37.0-rc1, arm64-apple-darwin24.6.0, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)",
+    "mathlib_revision": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
+    "dependencies": [
+      "ECDLog.Encodings.Words",
+      "ECDLog.Mult.Network",
+      "ECDLog.BTN.Gadget"
+    ],
+    "exit": 0,
+    "output": ""
+  },
+  "ECDLog.EC.AddSystem": {
+    "key": "8f4cc165c1d808724ca1e180fa9d507fea210c3aa852cf8e2820371ab01de5b2",
+    "source_sha256": "d08cf7e4667ed57993ba1964011884d9255a94af4a4056dde2ddabdf9445f834",
+    "lean": "Lean (version 4.37.0-rc1, arm64-apple-darwin24.6.0, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)",
+    "mathlib_revision": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
+    "dependencies": [
+      "ECDLog.Encodings.ModArith"
+    ],
+    "exit": 0,
+    "output": ""
+  },
+  "ECDLog.EC.PointAdd": {
+    "key": "37729f9bd74cadf259b4016fed292fcdcc8e3dcce6db2b5b25a21846223ebe09",
+    "source_sha256": "4b5bfa93acfef0d9b46da8e21b52c38267933dee6a8d08a3bb4b4f426147cb2a",
+    "lean": "Lean (version 4.37.0-rc1, arm64-apple-darwin24.6.0, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)",
+    "mathlib_revision": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
+    "dependencies": [
+      "ECDLog.EC.AddSystem"
+    ],
+    "exit": 0,
+    "output": ""
+  },
+  "ECDLog.BTN.Multigraph": {
+    "key": "ecb25fd285054a32a24ff1687b409e54f9acc6b466b7e48d7743ddcc8cd0dab9",
+    "source_sha256": "d829a1c3cab1fa7fe49d9ff1c5586542c8ba64293b89c03af04ad91e9ebad279",
+    "lean": "Lean (version 4.37.0-rc1, arm64-apple-darwin24.6.0, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)",
+    "mathlib_revision": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
+    "dependencies": [
+      "ECDLog.BTN.Encoding"
+    ],
+    "exit": 0,
+    "output": ""
+  },
+  "ECDLog.BTN.Normalize": {
+    "key": "f6a7853cea2a4de506f0bcdbb22b061f7271e9ac1a8c72c9688caf102ed68515",
+    "source_sha256": "e78147cec5f2b165bc435f7b5cb349c5dd529a5c71110821a82474bb66101c8e",
+    "lean": "Lean (version 4.37.0-rc1, arm64-apple-darwin24.6.0, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)",
+    "mathlib_revision": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
+    "dependencies": [
+      "ECDLog.BTN.Compose",
+      "ECDLog.BTN.Multigraph"
+    ],
+    "exit": 0,
+    "output": ""
+  },
+  "ECDLog.Master.Basic": {
+    "key": "0bb566df712b11fe998a0f5626b91222b1633c5ebee7ef7c48cc8d3f2a88cc1a",
+    "source_sha256": "e1a82913b2addc342e536eb39d71b516bfbced4ff0f6413b06a151eae611d336",
+    "lean": "Lean (version 4.37.0-rc1, arm64-apple-darwin24.6.0, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)",
+    "mathlib_revision": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
+    "dependencies": [
+      "ECDLog.BTN.Encoding"
+    ],
+    "exit": 0,
+    "output": ""
+  },
+  "ECDLog.Master.DecompNetwork": {
+    "key": "1d3bc27c5577844f6edc0e10816abb610d03a911c80d0e0201a3563ab6c197fb",
+    "source_sha256": "8ff66965d55419633f6c96e4c234349060d176efc31dcd2699e4d5c6a9cec48e",
+    "lean": "Lean (version 4.37.0-rc1, arm64-apple-darwin24.6.0, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)",
+    "mathlib_revision": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
+    "dependencies": [
+      "ECDLog.BTN.Normalize",
+      "ECDLog.Encodings.ModArith",
+      "ECDLog.Master.Basic"
+    ],
+    "exit": 0,
+    "output": ""
+  },
+  "ECDLog.EC.ParsimoniousDecomp": {
+    "key": "0011b0b5c75535c241e5027bd5a3dd03790bf273106557854c3089361ee04a43",
+    "source_sha256": "312b84d495dcb0d5afef9d86f25abbc21c0a86a7135fb30298c06abde7732df9",
+    "lean": "Lean (version 4.37.0-rc1, arm64-apple-darwin24.6.0, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)",
+    "mathlib_revision": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
+    "dependencies": [
+      "ECDLog.EC.PointAdd",
+      "ECDLog.Master.DecompNetwork"
+    ],
+    "exit": 0,
+    "output": ""
+  },
+  "ECDLog.BTN.WeightedReadout": {
+    "key": "aca64994abcb7bb5541348ef774df61299b7bf6ee8be8994b5ec706603c4349d",
+    "source_sha256": "4c71dee608d95244de2e946c0efb95ff3110718d31f0263dd519d7f641d3c8e2",
+    "lean": "Lean (version 4.37.0-rc1, arm64-apple-darwin24.6.0, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)",
+    "mathlib_revision": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
+    "dependencies": [
+      "ECDLog.BTN.Multigraph"
+    ],
+    "exit": 0,
+    "output": ""
+  },
+  "ECDLog.EC.SingletonReadout": {
+    "key": "c89d2b987a60d153962b13cf175ede027a7cfdb9189128257183205d9c668066",
+    "source_sha256": "d8711e2e34910da1737ea695cd1e26ebf30a4b210526d5ddd561e6c2d1584556",
+    "lean": "Lean (version 4.37.0-rc1, arm64-apple-darwin24.6.0, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)",
+    "mathlib_revision": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
+    "dependencies": [
+      "ECDLog.EC.ParsimoniousDecomp",
+      "ECDLog.BTN.WeightedReadout"
+    ],
+    "exit": 0,
+    "output": ""
+  },
+  "ECDLog.Master.SparseHashMoments": {
+    "key": "75196849e75a879c16373b9731a4b89772f6c5473f9d8b257c32acf61c47da32",
+    "source_sha256": "938dd83fe4c1ae921f4e907a7bd4be8d930a22c48a01b95b5c8a37286bf973d0",
+    "lean": "Lean (version 4.37.0-rc1, arm64-apple-darwin24.6.0, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)",
+    "mathlib_revision": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
+    "dependencies": [
+      "ECDLog.Master.Basic"
+    ],
+    "exit": 0,
+    "output": "'ECDLog.Master.SparseHashMoments.sum_centered_size_sq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ECDLog.Master.SparseHashMoments.affine_factorBase_mean' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ECDLog.Master.SparseHashMoments.affine_factorBase_variance' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ECDLog.Master.SparseHashMoments.slot_factorBase_variance' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ECDLog.Master.SparseHashMoments.sum_slot_factorBase_variance_le' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+  },
+  "ECDLog.VerifyParsimony": {
+    "key": "4ecfc5f8e3ff3c930e11ba2edcb76571b18fb87756dc4c4b9b628ae037f8ae91",
+    "source_sha256": "6aa2836cd32ca937e28c2098a4be7ce81ad2aa290ef27cff3edb1a3822282b10",
+    "lean": "Lean (version 4.37.0-rc1, arm64-apple-darwin24.6.0, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)",
+    "mathlib_revision": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
+    "dependencies": [
+      "ECDLog.EC.SingletonReadout",
+      "ECDLog.Master.SparseHashMoments"
+    ],
+    "exit": 0,
+    "output": "'ECDLog.Master.factorBaseLang_hasCompactParsimoniousEncoding' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ECDLog.Master.factorBaseLang_hasParsimoniousEncoding_factorBase' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'ECDLog.Master.decompLang_hasParsimoniousEncoding' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ECDLog.Master.decompLang_hasParsimoniousMultigraphEncoding' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ECDLog.Master.tupleBits_injective' depends on axioms: [Quot.sound]\n'ECDLog.Master.decompLang_ncard' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ECDLog.Master.parsimoniousDecomp_contract' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ECDLog.EC.BoundedDecomposition.pointWord_injective' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ECDLog.EC.BoundedDecomposition.groupOpLang_pointWord_hasParsimoniousEncoding' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'ECDLog.EC.BoundedDecomposition.decompLang_hasParsimoniousMultigraphEncoding' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'ECDLog.BTN.exists_incident_of_multigraph' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ECDLog.BTN.weightedEntry_congr' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ECDLog.BTN.weighted_vertex_product' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ECDLog.BTN.weighted_contract_eq_words' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ECDLog.BTN.weighted_contract_fst' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ECDLog.BTN.weighted_contract_snd' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ECDLog.BTN.modularReadout_count' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ECDLog.BTN.modularReadout_singleton' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ECDLog.BTN.modularReadout_decode_mem' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ECDLog.Master.slotDecompLang_ncard' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ECDLog.Master.parsimoniousSlotDecomp_contract' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ECDLog.Master.slotDecompLang_hasParsimoniousMultigraphEncoding' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'ECDLog.EC.BoundedDecomposition.slotDecompLang_hasParsimoniousMultigraphEncoding' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n'ECDLog.EC.SlotSingletonReadout.numberedNetwork_graph' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ECDLog.EC.SlotSingletonReadout.readout_count' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ECDLog.EC.SlotSingletonReadout.singleton_readout_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ECDLog.EC.SingletonReadout.singleton_readout_spec' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ECDLog.Master.SparseHashMoments.sum_centered_size_sq' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ECDLog.Master.SparseHashMoments.affine_factorBase_mean' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ECDLog.Master.SparseHashMoments.affine_factorBase_variance' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ECDLog.Master.SparseHashMoments.slot_factorBase_variance' depends on axioms: [propext, Classical.choice, Quot.sound]\n'ECDLog.Master.SparseHashMoments.sum_slot_factorBase_variance_le' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n"
+  }
+}

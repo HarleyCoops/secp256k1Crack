@@ -1,0 +1,139 @@
+{
+  "review_date": "2026-12-03",
+  "review_file": "notes/broad-algorithm-literature-review.md",
+  "scope": "Primary-source broad classical SqDH, ECDLP, preprocessing, lists, algebraic lower bounds, sparse algebra and witness extraction review; quantum explicitly separate.",
+  "local_validation": "No ECC experiments, no upstream build and no new Lean theorem in this review. Read existing local math-drops, Bochum, dictionary, bounded-fiber and list work. Proposed deductions are labeled in the note.",
+  "sources": [
+    {
+      "id": "multi-instance-sqdh-2026",
+      "title": "Generic Bounds for Multi-Instance Problems: The Strange Case of Inverse Diffie-Hellman",
+      "authors": "Akshima; Eike Kiltz; Aysan Nishaburi; Samin Nooripoor; Emiel Wiedijk",
+      "date": "2026-09-28",
+      "archive_version_listed": "2026-10-02",
+      "url": "https://opencryptology.org/2026/2253.pdf",
+      "original_archive": "https://eprint.iacr.org/2026/2253",
+      "locations": ["Sections 3.1-3.2", "Section 6.1, Lemmas 3-5", "Section 7.1"],
+      "checked_claim": "Exact SqDH query bound and affine-output zero-query argument checked; see review section 2.",
+      "limitations": "Not native coordinate algorithms; not arbitrary list outputs without a reduction; retain n in the displayed bound. No local formal verification.",
+      "proposed_transfer": "Prove the zero-query finite counting bound through squarefree quotient spanning and evaluation surjectivity; adaptive query reduction remains separate."
+    },
+    {
+      "id": "structured-generic-groups-2026",
+      "title": "The Structured Generic-Group Model",
+      "authors": "Henry Corrigan-Gibbs; Alexandra Henzinger; David J. Wu",
+      "venue": "EUROCRYPT 2026",
+      "url": "https://www.cs.utexas.edu/~dwu4/papers/SGGM.pdf",
+      "locations": ["Definition 2.2", "Theorem 3.2", "Appendix B"],
+      "checked_claim": "Model and bounds transcribed in review section 3.",
+      "limitations": "No native-coordinate ECC theorem asserted."
+    },
+    {
+      "id": "constructive-preprocessing-2022",
+      "title": "A Fully-Constructive Discrete-Logarithm Preprocessing Algorithm with an Optimal Time-Space Tradeoff",
+      "authors": "Lior Rotem; Gil Segev",
+      "venue": "ITC 2022",
+      "url": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol230-itc2022/LIPIcs.ITC.2022.12/LIPIcs.ITC.2022.12.pdf",
+      "locations": ["Section 3 preprocessing algorithm A0", "Theorem 6", "Corollary 7"],
+      "checked_claim": "Parameters, probability and cost transcribed in review section 4.",
+      "cost_deduction": "Charge the displayed preprocessing loops, hash construction and indexing."
+    },
+    {
+      "id": "shoup-generic-and-self-correction",
+      "title": "Lower Bounds for Discrete Logarithms and Related Problems",
+      "authors": "Victor Shoup",
+      "venue": "Revised EUROCRYPT 1997 paper",
+      "url": "https://www.shoup.net/papers/dlbounds1.pdf",
+      "checked_claim": "Foundational generic lower bounds and faulty-DH oracle correction.",
+      "limitations": "Used for attribution, not an asserted new list cleanup algorithm. PDF text extraction is imperfect; author listing confirms revised version."
+    },
+    {
+      "id": "galbraith-square-dh-self-reduction",
+      "title": "Mathematics of Public Key Cryptography, Chapter 21",
+      "authors": "Steven Galbraith",
+      "version": "Author-hosted extended and corrected version 2.0",
+      "url": "https://www.math.auckland.ac.nz/~sgal018/crypto-book/ch21.pdf",
+      "locations": ["Exercises 21.1.10-12", "Section 21.3"],
+      "checked_claim": "Square-DH random self-reduction, fixed versus variable base distinctions, faulty-oracle/list correction discussion.",
+      "limitations": "Historical author exposition used for attribution; local affine masking, independence, setup and cost bounds are in SqDHProbabilisticLists.lean and README."
+    },
+    {
+      "id": "arbitrary-field-nested-dissection",
+      "title": "Matrix sparsification and nested dissection over arbitrary fields",
+      "authors": "Noga Alon; Raphael Yuster",
+      "url": "https://web.math.princeton.edu/~nalon/PDFS/sparsesystem1.pdf",
+      "locations": ["Theorem 1.1", "Theorem 3.1", "Section 4 closing separator remark"],
+      "checked_claim": "Nonsingular arbitrary-field systems; planar/bounded-genus O(n^(omega/2)); stated fixed-minor-free O(n^(3omega/(omega+3))), with later separator improvement in closing remark; general cost includes separator construction and n log n.",
+      "limitations": "Finite-field Las Vegas arithmetic cost, bit cost separate. Requires support separators, not only sparse or bounded-degree support. No automatic singular-functional-readout transfer."
+    },
+    {
+      "id": "block-projections-2007",
+      "title": "Faster Inversion and Other Black Box Matrix Computations Using Efficient Block Projections",
+      "authors": "Wayne Eberly; Mark Giesbrecht; Pascal Giorgi; Arne Storjohann; Gilles Villard",
+      "url": "https://arxiv.org/abs/cs/0701188",
+      "checked_claim": "Sparse inverse, nullspace-basis and rank computations; reported soft-O(n^2.27) sparse inverse at then-current multiplication exponent.",
+      "limitations": "Not a subquadratic arbitrary finite-field single-functional solve; current local O(n*nnz+n^2) baseline already quadratic for linear sparsity."
+    },
+    {
+      "id": "numerical-sparse-solver-2020",
+      "title": "Solving Sparse Linear Systems Faster than Matrix Multiplication",
+      "authors": "Richard Peng; Santosh Vempala",
+      "url": "https://arxiv.org/abs/2007.10254",
+      "checked_claim": "Numerical approximate sparse solve with conditioning and precision dependence.",
+      "limitations": "Does not supply exact arbitrary finite-field recovery."
+    },
+    {
+      "id": "baur-strassen-1983",
+      "title": "The Complexity of Partial Derivatives",
+      "authors": "Walter Baur; Volker Strassen",
+      "url": "https://web.vu.lt/mif/s.jukna/tropical/Baur-Strassen.pdf",
+      "checked_claim": "Constant-factor complexity for all first partial derivatives in the paper's arithmetic complexity model.",
+      "limitations": "Not automatic differentiation of an arbitrary Boolean or integer counting algorithm."
+    },
+    {
+      "id": "tensor-reverse-differentiation-2024",
+      "title": "Probabilistic inference in the era of tensor networks and differential programming",
+      "authors": "Martin Roa-Villescas; Xuanzhao Gao; Sander Stuijk; Henk Corporaal; Jin-Guo Liu",
+      "date": "2024-09-06",
+      "url": "https://pure.tue.nl/ws/portalfiles/portal/339503576/PhysRevResearch.6.033261.pdf",
+      "locations": ["Section III", "Corollary III.1"],
+      "checked_claim": "Reverse differentiation of a binary tensor-contraction-tree program costs three times forward arithmetic work; unary derivatives produce marginals.",
+      "proposed_transfer": "With an eligible exact arithmetic engine, minority pinning fixes a visible witness using at most floor(log2 M)+1 differentiated contractions, including final readout.",
+      "limitations": "Program uniformity, coefficients, precision and reverse-mode storage must be charged; existing external Boolean/two-adic engine interface does not provide these hypotheses."
+    },
+    {
+      "id": "summation-polynomial-cautions-2015",
+      "title": "Notes on summation polynomials",
+      "authors": "Michiel Kosters; Sze Ling Yeo",
+      "url": "https://arxiv.org/abs/1503.08001",
+      "checked_claim": "Conditional hardness of general summation-polynomial zero testing and unconditional singular analogue; binary-field degree-two falls caution against identifying first fall with solving complexity.",
+      "limitations": "Does not prove prime-field ECC lower bounds or the cost of the user's coefficient evaluator."
+    },
+    {
+      "id": "gaudry-small-extension-index-calculus",
+      "title": "Index calculus for abelian varieties of small dimension and the elliptic curve discrete logarithm problem",
+      "authors": "Pierrick Gaudry",
+      "date": "2009-12",
+      "url": "https://www.sciencedirect.com/science/article/pii/S074771710800182X",
+      "checked_claim": "Heuristic index-calculus improvements via small-dimensional abelian varieties and Weil restrictions of small extension-field elliptic curves.",
+      "limitations": "Field and dimension hypotheses do not directly yield a prime-field secp256k1 algorithm."
+    },
+    {
+      "id": "cheon-auxiliary-input-2006",
+      "title": "Security Analysis of the Strong Diffie-Hellman Problem",
+      "authors": "Jung Hee Cheon",
+      "venue": "EUROCRYPT 2006",
+      "url": "https://www.math.snu.ac.kr/~jhcheon/publications/2006/Eurocrypt_Cheon_LNCS.pdf",
+      "locations": ["Theorem 1"],
+      "checked_claim": "Given g,g^alpha,g^(alpha^d), d divides p-1, recover alpha in O(log p*(sqrt(p/d)+sqrt(d))) group operations.",
+      "limitations": "Auxiliary powers are inputs; theorem does not generate them from ordinary input. d=2 alone changes the square-root scale only by a constant factor."
+    },
+    {
+      "id": "shor-quantum-dlp",
+      "title": "Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer",
+      "authors": "Peter W. Shor",
+      "url": "https://arxiv.org/abs/quant-ph/9508027",
+      "checked_claim": "Polynomial-time quantum discrete logarithm algorithm.",
+      "limitations": "Separate computation model; no classical consequence or hardware estimate asserted."
+    }
+  ]
+}

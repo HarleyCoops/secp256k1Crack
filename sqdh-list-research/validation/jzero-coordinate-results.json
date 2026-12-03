@@ -1,0 +1,6 @@
+{
+  "file": "SqDHJZeroOrbit.lean",
+  "sha256": "890e2a4ded3362c3a522e51808940a569eb3303d77564944391dc98f05eee6f7",
+  "exit": 0,
+  "output": "'SqDH.JZeroOrbit.ordinate_key_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SqDH.JZeroOrbit.same_ordinate_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SqDH.JZeroOrbit.transformed_on_curve' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SqDH.JZeroOrbit.same_scalar_square_iff' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}

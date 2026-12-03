@@ -1,0 +1,6 @@
+{
+  "file": "SqDHQuadraticParity.lean",
+  "sha256": "d2fcb3cb380edae1350863ce9fc684d8d4e3d43d61788b0c137a5d010f9cda20",
+  "exit": 0,
+  "output": "'SqDH.QuadraticParity.quadratic_parity_readout' depends on axioms: [propext, Classical.choice, Quot.sound]\n'SqDH.QuadraticParity.quadratic_parity_point_readout' depends on axioms: [propext, Classical.choice, Quot.sound]\n"
+}
