@@ -10,16 +10,20 @@
 ![Cheon: 147.92 Bits](https://img.shields.io/badge/CUDA%20%2B%20OpenMP%20Cheon-147.9245%20Bits%20Aux-2563eb)
 ![Lean 4: 39 Modules](https://img.shields.io/badge/Lean%204-39%20Proof%20Modules-d97706)
 
-*Code, live benchmark certificates, Colab Ultra GPU notebooks, custom `Quartic` (`.qmw`) compiler/VM, Lean 4 proofs, and recovered LaTeX source based on Cassandra A. Heart's paper:*
+*Code, benchmark certificates, Colab Ultra GPU notebooks, custom `Quartic` (`.qmw`) compiler/VM, Lean 4 proofs, and recovered LaTeX source based on Cassandra A. Heart's paper:*
 **"From $2^{54.37}$ Free-Base Cheon to 5,951-Query Jacobi-Quartic Maurer–Wolf: Concrete Auxiliary-Input Cryptanalysis, Spectral Structure, and Cycle-Free GLV-Rho on `secp256k1`"**
 
-[Benchmark Summary](#live-verified-benchmarks) •
+[Benchmark Certificates](#benchmark-certificates--verification-status) •
+[Certificate Visualization](#certificate-visualization) •
 [Colab Ultra GPU Notebook](#google-colab-ultra-gpu-suite-cheon_colab) •
 [`Quartic` (`.qmw`) Language](#the-quartic-qmw-language--zero-python-vm) •
 [Security Boundary & Lean 4](#security-boundary-audit-can-we-unlock-arbitrary-secp256k1-keys) •
 [Future Roadmap](#future-ideas--development-roadmap)
 
 </div>
+
+> [!CAUTION]
+> **SCOPE — READ THIS FIRST.** $G$ is the **already-public canonical `secp256k1` generator**, not a recovered secret. **No standalone arbitrary public-key recovery is demonstrated.** Every full 256-bit result below is a **fixed, deterministic, sealed-`SqDH` benchmark** with an explicit oracle and test scalar; Cheon results are **auxiliary-input partial recovery**, not recovery from a public key alone. In standard Bitcoin, Ethereum, ECDSA, and ECDH deployments—where neither `[a^2 mod n]G` nor `[k^d]G` is exposed—unassisted classical security remains **$2^{127.03}$ group operations** ($\mu_6$ cycle-free GLV-rho).
 
 ---
 
@@ -35,33 +39,47 @@ flowchart TD
     PK -->|"Regime 2: Auxiliary Power Points {[k^d]G}"| CH["CUDA PTX + OpenMP Free-Base Cheon (Colab Ultra)"]
     PK -->|"Regime 3: Standalone Key Only (Zero Oracle)"| SA["Asymmetric 3-List Semaev Audit & GLV-Rho (Lean 4)"]
 
-    MW --> MW_OUT["ORACLE-ASSISTED 256-BIT REDUCTION: 5,889 SqDH Queries / 34.31 s Fast"]
+    MW --> MW_OUT["ORACLE-ASSISTED 256-BIT BENCHMARKS: 5,889 SqDH low-query; 34.31 s fast mode"]
     CH --> CH_OUT["AUXILIARY-INPUT PARTIAL LOG: 147.9245 bits mod (S * q57 * q67)"]
     SA --> SA_OUT["2^127.03 SECURITY INTACT: q^(2/5) gated on theta < 1/8 (< 2^21 ops/call)"]
 ```
 
 > [!IMPORTANT]
-> **Standalone `secp256k1` keys are NOT broken.** The 256-bit Maurer–Wolf reduction (`5,889 SqDH` queries) and 147.92-bit Cheon recovery (`~2^{35.5}` group steps) operate strictly under **synthetic `SqDH` oracle** or **strong-DH auxiliary-input** models. In standard Bitcoin, Ethereum, ECDSA, and ECDH deployments—where neither `[a^2 mod n]G` nor `[k^d]G` is exposed—unassisted classical security remains **$2^{127.03}$ group operations** ($\mu_6$ cycle-free GLV-rho).
+> **Standalone `secp256k1` keys are NOT broken.** The 256-bit Maurer–Wolf reductions and 147.92-bit Cheon partial recovery (`~2^{35.5}` group steps) operate strictly under **synthetic `SqDH` oracle** or **strong-DH auxiliary-input** models. Neither result applies to an arbitrary standalone public key without those additional capabilities.
 
 ---
 
-## Live Verified Benchmarks
+## Benchmark Certificates & Verification Status
 
-All benchmark runs target the deterministic test scalar $k_{\text{bench}} = \operatorname{SHA-256}(\text{"secp256k1-live-q57-cheon-2026"}) \bmod n$ sealed inside an opaque `SqDH` test harness:
+The full-key Maurer–Wolf certificates use the deterministic test scalar $k_{\text{bench}} = \operatorname{SHA-256}(\text{"secp256k1-live-q57-cheon-2026"}) \bmod n$ sealed inside an opaque `SqDH` test harness. **The QNR control is the explicit exception:** it uses $k_{\text{bench}} + 3$, not the unshifted scalar.
 
 ```text
 k_bench = 0x7776a546c23f660c4e35adc67469eeea21ef4abef47a1686a9de7989e20e6dda
 ```
 
-| Solver / Operating Point | Stack | Model | `Lift+Map` | `Spine` | `Inv+BSGS` | **Total `SqDH`** | Wall Time | Verified Output |
+| Solver / Operating Point | Stack | Model | `Lift+Map` | `Spine` | `Inv+BSGS` | **Total `SqDH`** | Wall Time (Source) | Certificate / Verification Status |
 |---|---|---|---:|---:|---:|---:|---:|---|
-| **[`Quartic` Low-Query Mode](maurer_wolf_quartic/cert_ultra_low_sqdh_record.json)** | `.qmw` on C++17 12T VM | Sealed `SqDH` | `337` | **`2,551`** | **`3,001`** | **`5,889`** | `864.96 s` | **256 / 256 b** (`21/21` native) |
-| Paper Table 3 Baseline (Heart) | Rust + C++ (M1 Max 10C) | Sealed `SqDH` | `337` | `2,613` | `3,001` | `5,951` | `165.62 s` | **256 / 256 b** (`21/21` Python) |
-| **[`Quartic` Fast Mode](maurer_wolf_quartic/cert_jacobi_fast.json)** | `.qmw` on C++17 12T VM | Sealed `SqDH` | `337` | `2,551` | `9,785` | **`12,673`** | **`34.31 s`** | **256 / 256 b** (`21/21` native) |
-| **[`Quartic` QNR Control (`k+3`)](maurer_wolf_quartic/cert_jacobi_qnr_shift_control.json)** | `.qmw` on C++17 12T VM | Sealed `SqDH` | `1,339` (`c=3`) | `2,551` | `9,785` | **`13,675`** | **`43.60 s`** | **256 / 256 b** (`c=0,1,2` QNR rejected) |
-| **[Python PH Reference](cheon_colab/full-key-certificate.json)** | Pure Python (`maurer_wolf.py`) | Sealed `SqDH` | `1,286` | *(indep. PH)* | *(2048-blk)* | `1,253,085` | `409.66 s` | **256 / 256 b** (correctness baseline) |
-| **[Colab Ultra Cheon Benchmark](cheon_colab/cheon_148bit_colab_ultra.ipynb)** | CUDA PTX + OpenMP | Cheon / `389 SqDH` | — | — | — | `389` *(or aux)* | `~2–8 min` *(H100/A100)* | **147.9245 b** (`18/18` assertions) |
-| **[Zero-Oracle Intersection Audit](maurer_wolf_quartic/zero_oracle_intersection.qmw)** | `.qmw` on C++17 VM | **Zero Oracle** | `0` | `0` | `0` | **`0`** | `0.37 s` | Proves $2^{255}$ conservation + 20b blind BSGS |
+| **[`Quartic` Low-Query Mode](maurer_wolf_quartic/cert_ultra_low_sqdh_record.json)** | `.qmw` on C++17 12T VM | Sealed `SqDH` | `337` | **`2,551`** | **`3,001`** | **`5,889`** | `864.96 s` (certificate) | JSON inspected; certificate records **256 / 256 b** and `21/21` native checks. **VM not rerun here.** |
+| Paper Table 3 Baseline (Heart) | Rust + C++ (M1 Max 10C) | Sealed `SqDH` | `337` | `2,613` | `3,001` | `5,951` | `165.62 s` (paper) | Published **256 / 256 b** reference; not rerun here. |
+| **[`Quartic` Fast Mode](maurer_wolf_quartic/cert_jacobi_fast.json)** | `.qmw` on C++17 12T VM | Sealed `SqDH` | `337` | `2,551` | `9,785` | **`12,673`** | **`34.31 s`** (certificate) | JSON inspected; certificate records **256 / 256 b** and `21/21` native checks. **VM not rerun here.** |
+| **[`Quartic` QNR Control (`k_bench+3`)](maurer_wolf_quartic/cert_jacobi_qnr_shift_control.json)** | `.qmw` on C++17 12T VM | Sealed `SqDH` | `1,339` (`c=3`) | `2,551` | `9,785` | **`13,675`** | **`43.60 s`** (certificate) | JSON inspected; certificate records **256 / 256 b**, `c=0,1,2` rejected and `c=3` accepted. **VM not rerun here.** |
+| **[Python PH Reference](cheon_colab/full-key-certificate.json)** | Pure Python (`maurer_wolf.py`) | Sealed `SqDH` | `1,286` | *(indep. PH)* | *(2048-blk)* | `1,253,085` | `409.657 s` (recorded benchmark) | **Certificate verifier rerun:** `valid: true`, exact $[k]G$ target match, shift `0`, **13 stages**. |
+| **[Colab Ultra Cheon Benchmark](cheon_colab/cheon_148bit_colab_ultra.ipynb)** | CUDA PTX + OpenMP | Cheon / `389 SqDH` | — | — | — | `389` *(or aux)* | `~2–8 min` *(notebook estimate; not measured here)* | **147.9245 b auxiliary-input partial result**; original `18/18` Python assertions rerun. **No GPU launched here.** |
+| **[Zero-Oracle Intersection Audit](maurer_wolf_quartic/zero_oracle_intersection.qmw)** | `.qmw` on C++17 VM | **Zero Oracle** | `0` | `0` | `0` | **`0`** | `0.37 s` (recorded; not rerun) | Recorded native audit: $2^{255}$ conservation + 20b blind BSGS. **VM not rerun here.** |
+
+### Independent Verification in This Session
+
+- **Pure-Python full-key certificate:** independently reran `verify_maurer_wolf.py`; it returned `"valid": true` and `"key_matches_target": true`, with an exact $[k]G$ target match. The recorded benchmark contains **1,253,085 `SqDH` queries**, **409.657 s**, shift **0**, and **13 stages**; the verifier rerun checks the certificate rather than re-executing that full benchmark.
+- **Regression checks:** all **13 `unittest` tests** passed across `test_cheon_recovery.py` and `test_maurer_wolf.py`; the original `verify_cheon_148bit.py --reference` check passed **18/18 assertions**.
+- **Native `Quartic` certificates:** inspected the JSON for the **5,889-query low-query** point (`864.96 s`), **12,673-query fast** point (`34.31 s`), and **13,675-query QNR control** (`43.60 s`). The native VM was **not rerun** in this session.
+- **Colab GPU:** no GPU was launched and no GPU timing was measured here.
+
+The independently checked Python target point is:
+
+```text
+x = 0x171fb11d89b24290d23958aed9a3bdb22a81a7e33c378f50d8055cdb24d6a20f
+y = 0x3e5487b26143351f10dfe2d4363257769716694d331a049df2b91696c823538e
+```
 
 <details>
 <summary><b>Expand Full 9-Stage Breakdown of the <code>5,889-Query</code> <code>SqDH</code> Reduction Benchmark (<code>cert_ultra_low_sqdh_record.json</code>)</b></summary>
@@ -88,11 +106,42 @@ Overhead: **`337 SqDH`** (1-shot $\mu_{64}$ Tonelli–Shanks + 3-`SqDH` zero-inv
 
 ---
 
+## Certificate Visualization
+
+[`visualization/`](visualization/) is a local **JSON Crack-style exact-big-integer explorer** for the full-key recovery certificate. It keeps large values exact rather than lossily coercing them to JavaScript numbers and turns the certificate into a navigable, inspectable graph.
+
+| Capability | What It Provides |
+|---|---|
+| **Expandable certificate graph** | Progressive expansion of nested certificate data with an expandable graph layout. |
+| **Search with ancestor expansion** | Finds matching nodes and expands their ancestor chain so results are visible in context. |
+| **Pan, zoom & fit** | Desktop and mobile graph navigation with fit-to-view controls. |
+| **Node inspector & stage metrics** | Exact values, node details, and per-stage recovery metrics alongside the graph. |
+| **Raw JSON workflow** | Inspect raw JSON and import, copy, or download certificate data locally. |
+
+Run the explorer from the repository root:
+
+```bash
+cd visualization
+npm install
+npm run dev
+```
+
+Production and quality checks:
+
+```bash
+npm run build
+npm run lint
+```
+
+**Local validation status:** production build, lint, and desktop/mobile interaction checks passed. After dependency updates, `npm audit` reported **zero vulnerabilities**. This directory contains local source code; no hosted deployment is implied.
+
+---
+
 ## Google Colab Ultra GPU Suite (`cheon_colab/`)
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/HarleyCoops/crypto/blob/main/cheon_colab/cheon_148bit_colab_ultra.ipynb)
 
-[`cheon_colab/cheon_148bit_colab_ultra.ipynb`](cheon_colab/cheon_148bit_colab_ultra.ipynb) is a **100% self-contained turnkey notebook** (embedding its CUDA C++17 kernel, sealed oracle, and 18-assertion verifier directly in notebook cells) built to replicate and accelerate the paper's live **147.92-bit Cheon crack** on **Colab Ultra (`H100 80GB`, `A100 80GB`, or `L4 24GB` + multi-core Xeon/EPYC CPUs)**.
+[`cheon_colab/cheon_148bit_colab_ultra.ipynb`](cheon_colab/cheon_148bit_colab_ultra.ipynb) is a **100% self-contained turnkey notebook** (embedding its CUDA C++17 kernel, sealed oracle, and 18-assertion verifier directly in notebook cells) built to replicate and accelerate the paper's **147.92-bit auxiliary-input Cheon partial-recovery benchmark** on **Colab Ultra (`H100 80GB`, `A100 80GB`, or `L4 24GB` + multi-core Xeon/EPYC CPUs)**.
 
 ### How to Run on Colab Ultra
 1. Click **Open in Colab** above (or upload [`cheon_colab/cheon_148bit_colab_ultra.ipynb`](cheon_colab/cheon_148bit_colab_ultra.ipynb)).
@@ -197,17 +246,27 @@ clang++ -O3 -std=c++17 -march=native quartic_vm.cpp -o quartic_vm
 
 ---
 
+## Progress in This Session
+
+| Area | Verified State |
+|---|---|
+| **Remote solver commit** | [`11665fb95afe7cc28bbbe59f9c1be1754079209e`](https://github.com/HarleyCoops/secp256k1Crack/commit/11665fb95afe7cc28bbbe59f9c1be1754079209e) — full 256-bit implicit Maurer–Wolf solver state. |
+| **Remote explorer commit** | [`cf7ab3d051363c1a47ea34946f398cfbce9400e5`](https://github.com/HarleyCoops/secp256k1Crack/commit/cf7ab3d051363c1a47ea34946f398cfbce9400e5) — recovery certificate explorer. |
+| **Explicit non-claims** | No GPU was launched, no Hugging Face table was published, and no $q^{108}$-wall or standalone-key breakthrough is claimed. |
+
+---
+
 ## Repository Directory Map
 
 ```text
-crypto/
+secp256k1Crack/
 ├── maurer_wolf_quartic/                  # Zero-Python Quartic (.qmw) language & 5,889-SqDH 256-bit solver
 │   ├── quartic_vm.cpp                    # Standalone C++17 lexer, parser, capability VM & 128-lane GLV comb
 │   ├── maurer_wolf_256.qmw               # 9-stage 0M+8S Jacobi-quartic solver + 66/66 native assertions
 │   ├── zero_oracle_intersection.qmw      # Zero-oracle Cheon x Maurer-Wolf intersection & blind BSGS audit
-│   ├── cert_ultra_low_sqdh_record.json   # Live 5,889-SqDH low-query reduction certificate
-│   ├── cert_jacobi_fast.json             # Live 34.31s Fast-mode reduction certificate
-│   └── cert_jacobi_qnr_shift_control.json# Live k+3 QNR-shift (c=0,1,2 -> c=3) certificate
+│   ├── cert_ultra_low_sqdh_record.json   # Native 5,889-SqDH low-query reduction certificate
+│   ├── cert_jacobi_fast.json             # Native 34.31 s fast-mode reduction certificate
+│   └── cert_jacobi_qnr_shift_control.json# Native k_bench+3 QNR-shift (c=0,1,2 -> c=3) certificate
 ├── cheon_colab/                          # Google Colab Ultra CUDA + OpenMP Cheon & Python baselines
 │   ├── cheon_148bit_colab_ultra.ipynb    # Self-contained H100/A100 Colab Ultra 147.92-bit Cheon notebook
 │   ├── cheon_engine.cu                   # 32-bit PTX Comba CUDA + OpenMP distinguished-point engine
@@ -221,6 +280,10 @@ crypto/
 │   ├── lean/                             # 39 Lean 4 modules (SqDHSecp256k1Ledger, SqDHAsymmetricCost, ...)
 │   ├── notes/                            # 20 technical audits (Bochum TN, fast-ecdlp, open-directions, ...)
 │   └── validation/                       # Reproducible JSON verification certificates
+├── visualization/                        # Local exact-big-integer JSON certificate explorer
+│   ├── src/App.tsx                       # Expandable graph, search, inspector, stage metrics & JSON tools
+│   ├── src/data/full-key-certificate.json# Bundled full-key recovery certificate
+│   └── package.json                      # Vite development, production build & lint commands
 ├── main.tex & appendix.tex               # Full 19-page LaTeX paper source (`latexmk -pdf main.tex`)
 ├── figures/                              # Vector PDF plots (Figures 1–4)
 └── original/paper1.pdf                   # Reference PDF
