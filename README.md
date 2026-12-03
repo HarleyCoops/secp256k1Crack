@@ -6,14 +6,14 @@
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/HarleyCoops/crypto/blob/main/cheon_colab/cheon_148bit_colab_ultra.ipynb)
 ![Language: Quartic (.qmw)](https://img.shields.io/badge/DSL-Quartic%20(.qmw)%20C%2B%2B17%20VM-7c3aed)
-![Record: 5,889 SqDH](https://img.shields.io/badge/256--Bit%20Maurer--Wolf-5%2C889%20SqDH%20Record-059669)
-![Cheon: 147.92 Bits](https://img.shields.io/badge/CUDA%20%2B%20OpenMP%20Cheon-147.9245%20Bits%20Live-2563eb)
+![Maurer-Wolf: 5,889 SqDH](https://img.shields.io/badge/SqDH%20Reduction-5%2C889%20Queries-059669)
+![Cheon: 147.92 Bits](https://img.shields.io/badge/CUDA%20%2B%20OpenMP%20Cheon-147.9245%20Bits%20Aux-2563eb)
 ![Lean 4: 39 Modules](https://img.shields.io/badge/Lean%204-39%20Proof%20Modules-d97706)
 
-*Code, live cryptographic certificates, Colab Ultra GPU notebooks, custom `Quartic` (`.qmw`) compiler/VM, Lean 4 proofs, and recovered LaTeX source based on Cassandra A. Heart's paper:*
+*Code, live benchmark certificates, Colab Ultra GPU notebooks, custom `Quartic` (`.qmw`) compiler/VM, Lean 4 proofs, and recovered LaTeX source based on Cassandra A. Heart's paper:*
 **"From $2^{54.37}$ Free-Base Cheon to 5,951-Query Jacobi-Quartic Maurer–Wolf: Concrete Auxiliary-Input Cryptanalysis, Spectral Structure, and Cycle-Free GLV-Rho on `secp256k1`"**
 
-[Live Leaderboard](#live-verified-results--leaderboard) •
+[Benchmark Summary](#live-verified-benchmarks) •
 [Colab Ultra GPU Notebook](#google-colab-ultra-gpu-suite-cheon_colab) •
 [`Quartic` (`.qmw`) Language](#the-quartic-qmw-language--zero-python-vm) •
 [Security Boundary & Lean 4](#security-boundary-audit-can-we-unlock-arbitrary-secp256k1-keys) •
@@ -35,41 +35,41 @@ flowchart TD
     PK -->|"Regime 2: Auxiliary Power Points {[k^d]G}"| CH["CUDA PTX + OpenMP Free-Base Cheon (Colab Ultra)"]
     PK -->|"Regime 3: Standalone Key Only (Zero Oracle)"| SA["Asymmetric 3-List Semaev Audit & GLV-Rho (Lean 4)"]
 
-    MW --> MW_OUT["FULL 256-BIT KEY RECOVERED LIVE: 5,889 SqDH Record / 34.31 s Fast"]
-    CH --> CH_OUT["147.9245 BITS RECOVERED LIVE: ind_7(k) mod (S * q57 * q67)"]
+    MW --> MW_OUT["ORACLE-ASSISTED 256-BIT REDUCTION: 5,889 SqDH Queries / 34.31 s Fast"]
+    CH --> CH_OUT["AUXILIARY-INPUT PARTIAL LOG: 147.9245 bits mod (S * q57 * q67)"]
     SA --> SA_OUT["2^127.03 SECURITY INTACT: q^(2/5) gated on theta < 1/8 (< 2^21 ops/call)"]
 ```
 
 > [!IMPORTANT]
-> **Standalone `secp256k1` keys are NOT broken.** The full 256-bit recovery (`5,889 SqDH` queries) and 147.92-bit Cheon recovery (`~2^{35.5}` group steps) operate strictly under **sealed `SqDH` oracle** or **strong-DH auxiliary-input** models. In standard Bitcoin, Ethereum, ECDSA, and ECDH deployments—where neither `[a^2 mod n]G` nor `[k^d]G` is exposed—unassisted classical security remains **$2^{127.03}$ group operations** ($\mu_6$ cycle-free GLV-rho).
+> **Standalone `secp256k1` keys are NOT broken.** The 256-bit Maurer–Wolf reduction (`5,889 SqDH` queries) and 147.92-bit Cheon recovery (`~2^{35.5}` group steps) operate strictly under **synthetic `SqDH` oracle** or **strong-DH auxiliary-input** models. In standard Bitcoin, Ethereum, ECDSA, and ECDH deployments—where neither `[a^2 mod n]G` nor `[k^d]G` is exposed—unassisted classical security remains **$2^{127.03}$ group operations** ($\mu_6$ cycle-free GLV-rho).
 
 ---
 
-## Live Verified Results & Leaderboard
+## Live Verified Benchmarks
 
-All benchmark runs target the deterministic sealed secret $k_{\text{bench}} = \operatorname{SHA-256}(\text{"secp256k1-live-q57-cheon-2026"}) \bmod n$:
+All benchmark runs target the deterministic test scalar $k_{\text{bench}} = \operatorname{SHA-256}(\text{"secp256k1-live-q57-cheon-2026"}) \bmod n$ sealed inside an opaque `SqDH` test harness:
 
 ```text
 k_bench = 0x7776a546c23f660c4e35adc67469eeea21ef4abef47a1686a9de7989e20e6dda
 ```
 
-| Solver / Operating Point | Stack | Model | `Lift+Map` | `Spine` | `Inv+BSGS` | **Total `SqDH`** | Wall Time | Bits Recovered & Checks |
+| Solver / Operating Point | Stack | Model | `Lift+Map` | `Spine` | `Inv+BSGS` | **Total `SqDH`** | Wall Time | Verified Output |
 |---|---|---|---:|---:|---:|---:|---:|---|
-| **[`Quartic` Ultra-Low Record](maurer_wolf_quartic/cert_ultra_low_sqdh_record.json)** | `.qmw` on C++17 12T VM | Sealed `SqDH` | `337` | **`2,551`** | **`3,001`** | **`5,889`** 🏆 | `864.96 s` | **256 / 256 b** (`21/21` native) |
-| Paper Record Baseline (Heart, Table 3) | Rust + C++ (M1 Max 10C) | Sealed `SqDH` | `337` | `2,613` | `3,001` | `5,951` | `165.62 s` | **256 / 256 b** (`21/21` Python) |
-| **[`Quartic` Fast Mode](maurer_wolf_quartic/cert_jacobi_fast.json)** | `.qmw` on C++17 12T VM | Sealed `SqDH` | `337` | `2,551` | `9,785` | **`12,673`** | **`34.31 s`** ⚡ | **256 / 256 b** (`21/21` native) |
+| **[`Quartic` Low-Query Mode](maurer_wolf_quartic/cert_ultra_low_sqdh_record.json)** | `.qmw` on C++17 12T VM | Sealed `SqDH` | `337` | **`2,551`** | **`3,001`** | **`5,889`** | `864.96 s` | **256 / 256 b** (`21/21` native) |
+| Paper Table 3 Baseline (Heart) | Rust + C++ (M1 Max 10C) | Sealed `SqDH` | `337` | `2,613` | `3,001` | `5,951` | `165.62 s` | **256 / 256 b** (`21/21` Python) |
+| **[`Quartic` Fast Mode](maurer_wolf_quartic/cert_jacobi_fast.json)** | `.qmw` on C++17 12T VM | Sealed `SqDH` | `337` | `2,551` | `9,785` | **`12,673`** | **`34.31 s`** | **256 / 256 b** (`21/21` native) |
 | **[`Quartic` QNR Control (`k+3`)](maurer_wolf_quartic/cert_jacobi_qnr_shift_control.json)** | `.qmw` on C++17 12T VM | Sealed `SqDH` | `1,339` (`c=3`) | `2,551` | `9,785` | **`13,675`** | **`43.60 s`** | **256 / 256 b** (`c=0,1,2` QNR rejected) |
 | **[Python PH Reference](cheon_colab/full-key-certificate.json)** | Pure Python (`maurer_wolf.py`) | Sealed `SqDH` | `1,286` | *(indep. PH)* | *(2048-blk)* | `1,253,085` | `409.66 s` | **256 / 256 b** (correctness baseline) |
-| **[Colab Ultra Cheon Crack](cheon_colab/cheon_148bit_colab_ultra.ipynb)** | CUDA PTX + OpenMP | Cheon / `389 SqDH` | — | — | — | `389` *(or aux)* | `~2–8 min` *(H100/A100)* | **147.9245 b** (`18/18` assertions) |
+| **[Colab Ultra Cheon Benchmark](cheon_colab/cheon_148bit_colab_ultra.ipynb)** | CUDA PTX + OpenMP | Cheon / `389 SqDH` | — | — | — | `389` *(or aux)* | `~2–8 min` *(H100/A100)* | **147.9245 b** (`18/18` assertions) |
 | **[Zero-Oracle Intersection Audit](maurer_wolf_quartic/zero_oracle_intersection.qmw)** | `.qmw` on C++17 VM | **Zero Oracle** | `0` | `0` | `0` | **`0`** | `0.37 s` | Proves $2^{255}$ conservation + 20b blind BSGS |
 
 <details>
-<summary><b>📊 Expand Full 9-Stage Breakdown of Our <code>5,889-SqDH</code> World-Record Crack (<code>cert_ultra_low_sqdh_record.json</code>)</b></summary>
+<summary><b>Expand Full 9-Stage Breakdown of the <code>5,889-Query</code> <code>SqDH</code> Reduction Benchmark (<code>cert_ultra_low_sqdh_record.json</code>)</b></summary>
 
 <br/>
 
 Auxiliary Weber-8 CM curve ($-D = -525{,}027{,}343$) over $\mathbb{F}_n$: $E_M(\mathbb{F}_n) \cong E_J(\mathbb{F}_n) \cong \mathbb{Z}_{d_1} \times \mathbb{Z}_{2384}$ ($2384 = 16 \cdot 149$).
-Overhead: **`337 SqDH`** (1-shot $\mu_{64}$ Tonelli–Shanks + 3-`SqDH` zero-inversion map) + **`2,551 SqDH`** (Generalized Signed-Offset Shamir JSF Spine) + **`3,001 SqDH`** (7-`SqDH`/step Projective BSGS) = **`5,889 SqDH`** (`212.8×` below the unoptimized Python PH baseline and **`62 SqDH` below** the paper's `5,951` record).
+Overhead: **`337 SqDH`** (1-shot $\mu_{64}$ Tonelli–Shanks + 3-`SqDH` zero-inversion map) + **`2,551 SqDH`** (Generalized Signed-Offset Shamir JSF Spine) + **`3,001 SqDH`** (7-`SqDH`/step Projective BSGS) = **`5,889 SqDH`** (`212.8×` below the unoptimized Python PH baseline and **`62 SqDH` below** the paper's `5,951`-query Table 3 schedule).
 
 | Stage $s$ | Modulus $M_s$ (Factorization) | Rank-2 $r_2$ | Giant Steps $g_s$ | Stage `SqDH` | Baby Ops Evaluated | Time (s) | Recovered $u_{\text{crt}} \bmod M_s$ | $v_s$ |
 |---:|---|---:|---:|---:|---:|---:|---:|---:|
@@ -153,7 +153,7 @@ fn jdbl_0m8s(box, P) {
 cd maurer_wolf_quartic
 clang++ -O3 -std=c++17 -march=native quartic_vm.cpp -o quartic_vm
 
-# 1. Run all 3 full 256-bit cracks (Fast 34s, QNR k+3 Control, and 5,889-SqDH Record) + 66/66 assertions:
+# 1. Run all 3 full 256-bit SqDH-reduction benchmarks (Fast 34s, QNR k+3 Control, and 5,889-SqDH Low-Query) + 66/66 assertions:
 ./quartic_vm maurer_wolf_256.qmw
 
 # 2. Run the zero-oracle Cheon x Maurer-Wolf candidate-intersection audit (0 SqDH, 4/4 assertions):
@@ -180,8 +180,8 @@ clang++ -O3 -std=c++17 -march=native quartic_vm.cpp -o quartic_vm
 ## Future Ideas & Development Roadmap
 
 ### A. Systems, GPU & `Quartic` Compiler Engineering
-1. **Colab Ultra CUDA Backend for `Quartic` (`maurer_wolf_256_colab_ultra.ipynb` — Target `< 1.5 s` Record Crack):**
-   - Offload `quartic_vm.cpp`'s `parallel_bsgs_jacobi` (`1.57B` baby ops in the `5,889-SqDH` record run) onto H100/A100 GPUs by pairing our `33.08 MiB` L2-persisting CUDA GLV comb with 3-mul affine Jacobi baby steps over $\mathbb{F}_n$, compressing the `865 s` CPU record run into **`~1–2 seconds`**.
+1. **Colab Ultra CUDA Backend for `Quartic` (`maurer_wolf_256_colab_ultra.ipynb` — Target `< 1.5 s` Low-Query Run):**
+   - Offload `quartic_vm.cpp`'s `parallel_bsgs_jacobi` (`1.57B` baby ops in the `5,889-SqDH` schedule) onto H100/A100 GPUs by pairing our `33.08 MiB` L2-persisting CUDA GLV comb with 3-mul affine Jacobi baby steps over $\mathbb{F}_n$, compressing the `865 s` CPU run into **`~1–2 seconds`**.
 2. **Sub-`5,750 SqDH` 3-Way Shamir & Shortest-Addition-Chain Pass in `.qmw`:**
    - Extend `jmul_wnaf4`'s signed-offset 2-split JSF (`2,551 SqDH`) to 3-way multi-scalar JSF ($k = \alpha 2^{2h} + \beta 2^h + \gamma$) and exact Bergeron–Berstel–Brlek–Duboc addition chains for the 8 spine moduli, targeting **`< 2,380 SqDH`** on the spine (**`< 5,720 SqDH`** end-to-end).
 3. **GPU Cycle-Free $\mu_6$ GLV-Rho Notebook (Algorithm 3):**
@@ -205,8 +205,8 @@ crypto/
 │   ├── quartic_vm.cpp                    # Standalone C++17 lexer, parser, capability VM & 128-lane GLV comb
 │   ├── maurer_wolf_256.qmw               # 9-stage 0M+8S Jacobi-quartic solver + 66/66 native assertions
 │   ├── zero_oracle_intersection.qmw      # Zero-oracle Cheon x Maurer-Wolf intersection & blind BSGS audit
-│   ├── cert_ultra_low_sqdh_record.json   # Live 5,889-SqDH 256-bit crack certificate
-│   ├── cert_jacobi_fast.json             # Live 34.31s Fast 256-bit crack certificate
+│   ├── cert_ultra_low_sqdh_record.json   # Live 5,889-SqDH low-query reduction certificate
+│   ├── cert_jacobi_fast.json             # Live 34.31s Fast-mode reduction certificate
 │   └── cert_jacobi_qnr_shift_control.json# Live k+3 QNR-shift (c=0,1,2 -> c=3) certificate
 ├── cheon_colab/                          # Google Colab Ultra CUDA + OpenMP Cheon & Python baselines
 │   ├── cheon_148bit_colab_ultra.ipynb    # Self-contained H100/A100 Colab Ultra 147.92-bit Cheon notebook
