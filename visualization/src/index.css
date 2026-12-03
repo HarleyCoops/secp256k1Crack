@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ink-0: oklch(0.155 0.012 195);
+  --ink-1: oklch(0.19 0.014 195);
+  --ink-2: oklch(0.235 0.016 195);
+  --ink-3: oklch(0.32 0.018 195);
+  --paper: oklch(0.93 0.012 165);
+  --muted: oklch(0.69 0.018 180);
+  --mint: oklch(0.84 0.12 164);
+  --mint-dim: oklch(0.84 0.12 164 / 0.11);
+  --amber: oklch(0.8 0.12 82);
+  --blue: oklch(0.76 0.09 225);
+  --line: oklch(0.37 0.02 190 / 0.55);
+  --background: var(--ink-0);
+  --foreground: var(--paper);
+  --border: var(--line);
+  --ring: var(--mint);
+  font-family: "Aptos", "Segoe UI Variable", "Segoe UI", sans-serif;
+  color: var(--paper);
+  background: var(--ink-0);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+html, body, #root { margin: 0; min-width: 320px; min-height: 100%; }
+body { min-height: 100dvh; overflow-x: hidden; }
+button, input, textarea { font: inherit; }
+button, label { -webkit-tap-highlight-color: transparent; }
+button { color: inherit; }
+button:focus-visible, input:focus-visible, textarea:focus-visible, label:focus-within {
+  outline: 2px solid var(--mint);
+  outline-offset: 3px;
+}
+::selection { color: var(--ink-0); background: var(--mint); }
+code, pre, textarea, .mono { font-family: "Cascadia Code", "SFMono-Regular", Consolas, monospace; }
