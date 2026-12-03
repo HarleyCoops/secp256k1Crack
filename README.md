@@ -14,6 +14,7 @@ LaTeX source recovered from `paper1.pdf`:
 | `appendix.tex` | Appendix A (proofs), B (curve parameters), C (Algorithms 1–3) |
 | `figures/*.pdf` | Figures 1–4, cropped as vector PDF from the original |
 | `original/paper1.pdf` | The source PDF, for comparison |
+| `cheon_colab/` | Heterogeneous CUDA GPU + OpenMP CPU Colab Ultra replication of the live 147.92-bit Cheon crack (`cheon_148bit_colab_ultra.ipynb`) |
 
 ## Build
 

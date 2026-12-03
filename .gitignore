@@ -8,3 +8,8 @@
 *.bbl
 *.blg
 main.pdf
+__pycache__/
+*.pyc
+*.exe
+cheon_colab/cheon_engine
+cheon_148bit_ultra/
