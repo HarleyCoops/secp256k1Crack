@@ -1,0 +1,117 @@
+{
+  "adaptive_spine_sqdh": 2551,
+  "assertions_passed": 21,
+  "inv_bsgs_sqdh": 9785,
+  "language": "Quartic (.qmw) on Native C++17/OpenMP VM",
+  "lift_map_sqdh": 337,
+  "operating_point": "Jacobi 0M+8S Fast",
+  "qnr_shifts_rejected": [],
+  "recovered_key_hex": "0x7776a546c23f660c4e35adc67469eeea21ef4abef47a1686a9de7989e20e6dda",
+  "shift_c": 0,
+  "stages": [
+    {
+      "M_s": 33530554423,
+      "baby_evals": 17472256,
+      "giant_steps": 560,
+      "r2": 1,
+      "stage": 8,
+      "stage_sqdh": 4256,
+      "time_ms": 8993,
+      "u_crt_mod_Ms": 19441427159,
+      "v_s": "-1"
+    },
+    {
+      "M_s": 736507,
+      "baby_evals": 1993074,
+      "giant_steps": 24,
+      "r2": 149,
+      "stage": 7,
+      "stage_sqdh": 504,
+      "time_ms": 1746,
+      "u_crt_mod_Ms": 416224,
+      "v_s": 65
+    },
+    {
+      "M_s": 9118192,
+      "baby_evals": 2994207,
+      "giant_steps": 24,
+      "r2": 16,
+      "stage": 6,
+      "stage_sqdh": 504,
+      "time_ms": 1970,
+      "u_crt_mod_Ms": 5208785,
+      "v_s": 9
+    },
+    {
+      "M_s": 286401769,
+      "baby_evals": 3934720,
+      "giant_steps": 12,
+      "r2": 1,
+      "stage": 5,
+      "stage_sqdh": 420,
+      "time_ms": 2146,
+      "u_crt_mod_Ms": 102575391,
+      "v_s": "-1"
+    },
+    {
+      "M_s": 7530239,
+      "baby_evals": 1705856,
+      "giant_steps": 2,
+      "r2": 1,
+      "stage": 4,
+      "stage_sqdh": 349,
+      "time_ms": 854,
+      "u_crt_mod_Ms": 4832389,
+      "v_s": "-1"
+    },
+    {
+      "M_s": 151277087,
+      "baby_evals": 818944,
+      "giant_steps": 8,
+      "r2": 1,
+      "stage": 3,
+      "stage_sqdh": 392,
+      "time_ms": 441,
+      "u_crt_mod_Ms": 102512857,
+      "v_s": "-1"
+    },
+    {
+      "M_s": 2592784379,
+      "baby_evals": 18046208,
+      "giant_steps": 64,
+      "r2": 1,
+      "stage": 2,
+      "stage_sqdh": 784,
+      "time_ms": 10173,
+      "u_crt_mod_Ms": 1728024114,
+      "v_s": "-1"
+    },
+    {
+      "M_s": 17149149799,
+      "baby_evals": 6512384,
+      "giant_steps": 320,
+      "r2": 1,
+      "stage": 1,
+      "stage_sqdh": 2576,
+      "time_ms": 3645,
+      "u_crt_mod_Ms": 15587451796,
+      "v_s": "-1"
+    },
+    {
+      "M_s": 14868929,
+      "baby_evals": 4601344,
+      "giant_steps": 0,
+      "r2": 1,
+      "stage": 0,
+      "stage_sqdh": 0,
+      "time_ms": 2955,
+      "u_crt_mod_Ms": 2704392,
+      "v_s": "-1"
+    }
+  ],
+  "total_baby_ops": 58078993,
+  "total_sqdh_calls": 12673,
+  "u_crt": "11905741394698842949377887493906491215819039925776960056546442721406226577",
+  "v_crt": 1257,
+  "wall_time_ms": 34313
+}

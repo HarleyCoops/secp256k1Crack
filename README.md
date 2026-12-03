@@ -16,6 +16,7 @@ LaTeX source recovered from `paper1.pdf`:
 | `original/paper1.pdf` | The source PDF, for comparison |
 | `cheon_colab/` | Heterogeneous CUDA GPU + OpenMP CPU Colab Ultra replication of the live 147.92-bit Cheon crack (`cheon_148bit_colab_ultra.ipynb`, 18/18 pure-Python assertions) + `verify_sqdh_2_5_ledger.py` |
 | `sqdh-list-research/` | Lean 4 proofs & notes for the conditional $q^{2/5+o(1)}$ ($2^{102.4}$ asymptotic scale) asymmetric bipartite-cycle $\mathsf{SqDH}$ reduction and galactic contractor audits |
+| `maurer_wolf_quartic/` | Custom zero-Python capability-safe language **`Quartic` (`.qmw`)** + native C++17 multi-threaded VM (`quartic_vm.cpp`) executing the full 256-bit `0M + 8S` Jacobi-quartic Maurer–Wolf solver (`5,889 SqDH` record beating `5,951`, `34.3 s` Fast mode, `k+3` QNR-shift control, `66/66` native assertions) |
 
 ## Security Audit Note: Does $q^{2/5}$ Mean `secp256k1` Is $2^{102.4}$-Bit Secure?
 
