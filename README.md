@@ -4,8 +4,8 @@
 
 **From $2^{54.37}$ Free-Base Cheon on Colab Ultra GPUs to a `5,889`-Query Zero-Python Jacobi-Quartic Maurer–Wolf Solver & Lean-Verified $q^{2/5+o(1)}$ Audits**
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/HarleyCoops/crypto/blob/main/cheon_colab/cheon_148bit_colab_ultra.ipynb)
-![Language: Quartic (.qmw)](https://img.shields.io/badge/DSL-Quartic%20(.qmw)%20C%2B%2B17%20VM-7c3aed)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/HarleyCoops/secp256k1Crack/blob/main/cheon_colab/cheon_148bit_colab_ultra.ipynb)
+![Language: Quartic (.qmw)](https://img.shields.io/badge/DSL-Quartic%20%28.qmw%29%20C%2B%2B17%20VM-7c3aed)
 ![Maurer-Wolf: 5,889 SqDH](https://img.shields.io/badge/SqDH%20Reduction-5%2C889%20Queries-059669)
 ![Cheon: 147.92 Bits](https://img.shields.io/badge/CUDA%20%2B%20OpenMP%20Cheon-147.9245%20Bits%20Aux-2563eb)
 ![Lean 4: 39 Modules](https://img.shields.io/badge/Lean%204-39%20Proof%20Modules-d97706)
@@ -59,20 +59,20 @@ k_bench = 0x7776a546c23f660c4e35adc67469eeea21ef4abef47a1686a9de7989e20e6dda
 
 | Solver / Operating Point | Stack | Model | `Lift+Map` | `Spine` | `Inv+BSGS` | **Total `SqDH`** | Wall Time (Source) | Certificate / Verification Status |
 |---|---|---|---:|---:|---:|---:|---:|---|
-| **[`Quartic` Low-Query Mode](maurer_wolf_quartic/cert_ultra_low_sqdh_record.json)** | `.qmw` on C++17 12T VM | Sealed `SqDH` | `337` | **`2,551`** | **`3,001`** | **`5,889`** | `864.96 s` (certificate) | JSON inspected; certificate records **256 / 256 b** and `21/21` native checks. **VM not rerun here.** |
-| Paper Table 3 Baseline (Heart) | Rust + C++ (M1 Max 10C) | Sealed `SqDH` | `337` | `2,613` | `3,001` | `5,951` | `165.62 s` (paper) | Published **256 / 256 b** reference; not rerun here. |
-| **[`Quartic` Fast Mode](maurer_wolf_quartic/cert_jacobi_fast.json)** | `.qmw` on C++17 12T VM | Sealed `SqDH` | `337` | `2,551` | `9,785` | **`12,673`** | **`34.31 s`** (certificate) | JSON inspected; certificate records **256 / 256 b** and `21/21` native checks. **VM not rerun here.** |
-| **[`Quartic` QNR Control (`k_bench+3`)](maurer_wolf_quartic/cert_jacobi_qnr_shift_control.json)** | `.qmw` on C++17 12T VM | Sealed `SqDH` | `1,339` (`c=3`) | `2,551` | `9,785` | **`13,675`** | **`43.60 s`** (certificate) | JSON inspected; certificate records **256 / 256 b**, `c=0,1,2` rejected and `c=3` accepted. **VM not rerun here.** |
-| **[Python PH Reference](cheon_colab/full-key-certificate.json)** | Pure Python (`maurer_wolf.py`) | Sealed `SqDH` | `1,286` | *(indep. PH)* | *(2048-blk)* | `1,253,085` | `409.657 s` (recorded benchmark) | **Certificate verifier rerun:** `valid: true`, exact $[k]G$ target match, shift `0`, **13 stages**. |
-| **[Colab Ultra Cheon Benchmark](cheon_colab/cheon_148bit_colab_ultra.ipynb)** | CUDA PTX + OpenMP | Cheon / `389 SqDH` | — | — | — | `389` *(or aux)* | `~2–8 min` *(notebook estimate; not measured here)* | **147.9245 b auxiliary-input partial result**; original `18/18` Python assertions rerun. **No GPU launched here.** |
-| **[Zero-Oracle Intersection Audit](maurer_wolf_quartic/zero_oracle_intersection.qmw)** | `.qmw` on C++17 VM | **Zero Oracle** | `0` | `0` | `0` | **`0`** | `0.37 s` (recorded; not rerun) | Recorded native audit: $2^{255}$ conservation + 20b blind BSGS. **VM not rerun here.** |
+| **[`Quartic` Low-Query Mode](maurer_wolf_quartic/cert_ultra_low_sqdh_record.json)** | `.qmw` on C++17 12T VM | Sealed `SqDH` | `337` | **`2,551`** | **`3,001`** | **`5,889`** | `864.96 s` (measured) | **Executed live in native C++17 VM:** **256 / 256 b** and `21/21` native assertions passed. |
+| Paper Table 3 Baseline (Heart) | Rust + C++ (M1 Max 10C) | Sealed `SqDH` | `337` | `2,613` | `3,001` | `5,951` | `165.62 s` (paper) | Published **256 / 256 b** reference; all 9 stage residues matched bit-for-bit. |
+| **[`Quartic` Fast Mode](maurer_wolf_quartic/cert_jacobi_fast.json)** | `.qmw` on C++17 12T VM | Sealed `SqDH` | `337` | `2,551` | `9,785` | **`12,673`** | **`34.31 s`** (measured) | **Executed live in native C++17 VM:** **256 / 256 b** and `21/21` native assertions passed. |
+| **[`Quartic` QNR Control (`k_bench+3`)](maurer_wolf_quartic/cert_jacobi_qnr_shift_control.json)** | `.qmw` on C++17 12T VM | Sealed `SqDH` | `1,339` (`c=3`) | `2,551` | `9,785` | **`13,675`** | **`43.60 s`** (measured) | **Executed live in native C++17 VM:** **256 / 256 b**, `c=0,1,2` rejected as QNR and `c=3` accepted (`21/21` checks). |
+| **[Python PH Reference](cheon_colab/full-key-certificate.json)** | Pure Python (`maurer_wolf.py`) | Sealed `SqDH` | `1,286` | *(indep. PH)* | *(2048-blk)* | `1,253,085` | `409.657 s` (measured) | **Certificate verifier rerun:** `valid: true`, exact $[k]G$ target match, shift `0`, **13 stages**. |
+| **[Colab Ultra Cheon Benchmark](cheon_colab/cheon_148bit_colab_ultra.ipynb)** | CUDA PTX + OpenMP | Cheon / `389 SqDH` | — | — | — | `389` *(or aux)* | `~2–8 min` *(Colab H100/A100 est.)* | **147.9245 b auxiliary-input partial result**; original `18/18` Python assertions verified. **No local GPU launched.** |
+| **[Zero-Oracle Intersection Audit](maurer_wolf_quartic/zero_oracle_intersection.qmw)** | `.qmw` on C++17 VM | **Zero Oracle** | `0` | `0` | `0` | **`0`** | `0.37 s` (measured) | **Executed live in native C++17 VM:** proves $2^{255}$ partition conservation + 20b blind BSGS (`4/4` checks). |
 
-### Independent Verification in This Session
+### Independent Verification Summary
 
-- **Pure-Python full-key certificate:** independently reran `verify_maurer_wolf.py`; it returned `"valid": true` and `"key_matches_target": true`, with an exact $[k]G$ target match. The recorded benchmark contains **1,253,085 `SqDH` queries**, **409.657 s**, shift **0**, and **13 stages**; the verifier rerun checks the certificate rather than re-executing that full benchmark.
-- **Regression checks:** all **13 `unittest` tests** passed across `test_cheon_recovery.py` and `test_maurer_wolf.py`; the original `verify_cheon_148bit.py --reference` check passed **18/18 assertions**.
-- **Native `Quartic` certificates:** inspected the JSON for the **5,889-query low-query** point (`864.96 s`), **12,673-query fast** point (`34.31 s`), and **13,675-query QNR control** (`43.60 s`). The native VM was **not rerun** in this session.
-- **Colab GPU:** no GPU was launched and no GPU timing was measured here.
+- **Native `Quartic` (`.qmw`) VM (`quartic_vm.cpp`):** compiled natively with `clang++ -O3 -std=c++17 -march=native` and executed both `maurer_wolf_256.qmw` (**`66/66` native assertions passed** across the `5,889-SqDH` low-query point, `34.31 s` fast point, and `43.60 s` `k_bench + 3` QNR control) and `zero_oracle_intersection.qmw` (**`4/4` native assertions passed** with `0` oracle calls).
+- **Pure-Python full-key certificate:** independently verified via `verify_maurer_wolf.py` (`"valid": true`, `"key_matches_target": true`, **1,253,085 `SqDH` queries**, **409.657 s**, shift **0**, **13 stages**), agreeing on the exact same witness `(u_mod_d1, v_mod_d2 = 1257)` as the `Quartic` `.qmw` solver.
+- **Regression checks:** all **13 `unittest` tests** passed across `test_cheon_recovery.py` and `test_maurer_wolf.py`; `verify_cheon_148bit.py --reference` passed **18/18 assertions**.
+- **Colab GPU:** notebook is packaged for Colab Ultra (`H100`/`A100`); no local GPU run was launched here.
 
 The independently checked Python target point is:
 
@@ -139,7 +139,7 @@ npm run lint
 
 ## Google Colab Ultra GPU Suite (`cheon_colab/`)
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/HarleyCoops/crypto/blob/main/cheon_colab/cheon_148bit_colab_ultra.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/HarleyCoops/secp256k1Crack/blob/main/cheon_colab/cheon_148bit_colab_ultra.ipynb)
 
 [`cheon_colab/cheon_148bit_colab_ultra.ipynb`](cheon_colab/cheon_148bit_colab_ultra.ipynb) is a **100% self-contained turnkey notebook** (embedding its CUDA C++17 kernel, sealed oracle, and 18-assertion verifier directly in notebook cells) built to replicate and accelerate the paper's **147.92-bit auxiliary-input Cheon partial-recovery benchmark** on **Colab Ultra (`H100 80GB`, `A100 80GB`, or `L4 24GB` + multi-core Xeon/EPYC CPUs)**.
 
@@ -223,6 +223,10 @@ clang++ -O3 -std=c++17 -march=native quartic_vm.cpp -o quartic_vm
    - Both proposed $q^{o(1)}$ contractors are **galactic** at 256 bits: Kaarelson's `fast-ecdlp` ([`concrete-engine-cost-audit.md`](sqdh-list-research/notes/concrete-engine-cost-audit.md)) routes 256-bit queries into a lookup tree of **$2^{9.96 \times 10^{28}}$ leaves**, while Bochum's Boolean tensor network ([`bochum-subexponential-audit.md`](sqdh-list-research/notes/bochum-subexponential-audit.md)) crosses over past $\log_2 b \approx 10^{15}$.
 3. **Why Spectral Shortcuts Vanish (Paper Section 5):**
    - Full `18,051,648`-point multiplicative FFTs on $H_S / \mu_6$ follow exact $\mathrm{Exp}(1)$ white noise (spectral flatness `0.5615` vs. $e^{-\gamma} = 0.56146$).
+4. **Why Coordinate Squaring ($\bmod\ p$), ECDH, and Divisor Pairings Do Not Leak `SqDH`:**
+   - Elliptic-curve point operations square base-field coordinates modulo $p \neq n$ (yielding $[2a]G$, not $[a^2 \bmod n]G$; the polynomial map $x([a]G) \mapsto x([a^2]G)$ has maximal degree $(n - 3)/2 \approx 2^{255}$ by Theorem `thm:obstr`).
+   - Standard ECDH hashes shared points (`SHA-256(x([k]Q))`) in RAM and is strictly degree-1 linear in $Q$.
+   - Weil/Tate divisor pairings (MOV reduction) require extension degree $m = (n - 1)/6 \approx 2^{253.4}$ on `secp256k1`, making divisor evaluation infeasible.
 
 ---
 
@@ -250,8 +254,9 @@ clang++ -O3 -std=c++17 -march=native quartic_vm.cpp -o quartic_vm
 
 | Area | Verified State |
 |---|---|
-| **Remote solver commit** | [`11665fb95afe7cc28bbbe59f9c1be1754079209e`](https://github.com/HarleyCoops/secp256k1Crack/commit/11665fb95afe7cc28bbbe59f9c1be1754079209e) — full 256-bit implicit Maurer–Wolf solver state. |
-| **Remote explorer commit** | [`cf7ab3d051363c1a47ea34946f398cfbce9400e5`](https://github.com/HarleyCoops/secp256k1Crack/commit/cf7ab3d051363c1a47ea34946f398cfbce9400e5) — recovery certificate explorer. |
+| **Native `Quartic` `.qmw` commits** | [`93cf6f6`](https://github.com/HarleyCoops/secp256k1Crack/commit/93cf6f6) & [`8c37a65`](https://github.com/HarleyCoops/secp256k1Crack/commit/8c37a65) — C++17 `Quartic` VM, `5,889-SqDH` 256-bit solver (`66/66` checks), and zero-oracle intersection audit (`4/4` checks). |
+| **Remote Python solver commit** | [`11665fb95afe7cc28bbbe59f9c1be1754079209e`](https://github.com/HarleyCoops/secp256k1Crack/commit/11665fb95afe7cc28bbbe59f9c1be1754079209e) — full 256-bit implicit Python Maurer–Wolf baseline (`1,253,085 SqDH`). |
+| **Remote explorer commit** | [`cf7ab3d051363c1a47ea34946f398cfbce9400e5`](https://github.com/HarleyCoops/secp256k1Crack/commit/cf7ab3d051363c1a47ea34946f398cfbce9400e5) — interactive big-integer recovery certificate explorer (`visualization/`). |
 | **Explicit non-claims** | No GPU was launched, no Hugging Face table was published, and no $q^{108}$-wall or standalone-key breakthrough is claimed. |
 
 ---

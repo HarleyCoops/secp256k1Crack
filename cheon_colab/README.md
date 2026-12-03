@@ -1,6 +1,6 @@
 # Live 147.92-Bit Cheon Crack on `secp256k1` — Colab Ultra CUDA + OpenMP Engine
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/HarleyCoops/crypto/blob/main/cheon_colab/cheon_148bit_colab_ultra.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/HarleyCoops/secp256k1Crack/blob/main/cheon_colab/cheon_148bit_colab_ultra.ipynb)
 
 Replication of **Contribution #2 (Section 3 & Table 2)** of *"From $2^{54.37}$ Free-Base Cheon to 5,951-Query Jacobi-Quartic Maurer–Wolf"* (Cassandra A. Heart, Quilibrium, Inc.) engineered for **Google Colab Ultra GPUs (`H100 80GB`, `A100 80GB`, `L4 24GB`) + Multi-Core Xeon/EPYC Host CPUs**.
 
