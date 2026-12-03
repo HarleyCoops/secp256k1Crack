@@ -12,5 +12,5 @@ __pycache__/
 *.pyc
 *.exe
 cheon_colab/cheon_engine
-maurer_wolf_quartic/quartic_vm
 cheon_148bit_ultra/
+cheon_colab/test_outputs/

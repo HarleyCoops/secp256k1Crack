@@ -221,7 +221,7 @@ def ec_add_mixed(a: Point, b: AffinePoint) -> Point:
     x1, y1, z1 = a
     x2, y2 = b
     z1s = z1 * z1 % P
-    u2, s2 = x2 * z1s % P, y2 * z1 * z1s % P
+    u2, s2 = x2 * z1s % P, y2 * z1s % P
     h, r0 = (u2 - x1) % P, (s2 - y1) % P
     if h == 0:
         return ec_double(a) if r0 == 0 else None
@@ -318,6 +318,18 @@ class FixedBaseTable:
             if digit:
                 result = ec_add_mixed(result, self.table[i][digit - 1])
         return result
+
+
+_G_TABLES: dict[int, FixedBaseTable] = {}
+
+
+def secp256k1_public(scalar: int, width: int = 8) -> AffinePoint:
+    """Evaluate [scalar]G with a process-local fixed-window table."""
+    table = _G_TABLES.get(width)
+    if table is None:
+        table = FixedBaseTable((GX, GY), width)
+        _G_TABLES[width] = table
+    return ec_affine(table.multiply(scalar % N))
 
 
 def ec_quotient_ok(group: Subgroup, aux: AffinePoint, residue: int, table: Optional[FixedBaseTable] = None) -> bool:
@@ -578,7 +590,7 @@ def verify_transcript(path: Path, replay: bool = False) -> dict[str, Any]:
     for record in records:
         expected = pow(group.h, record["exponent"], group.modulus)
         if record["base"] and mode == "field":
-            expected = expected * observation % group.modulus
+            expected = expected * record["base"] * observation % group.modulus
         if expected != record["value"]:
             raise ValueError("DP endpoint value does not match its exponent")
         canonical, point = canonical_for_walk(mode, group, record["value"], record["base"], aux, [])
@@ -735,7 +747,7 @@ def main() -> None:
         group = Subgroup(args.modulus, args.generator, args.q)
         mode = "field" if args.command == "recover-field" else "ec"
         observation = args.observation if mode == "field" else 1
-        aux = None if mode == "field" else (args.aux_x, args.aux_y)
+        aux = None if mode == "ec" else (args.aux_x, args.aux_y)
         result = recover(mode, group, observation, aux, args.workers, args.walks,
                          args.dp_bits, args.max_steps, args.seed, args.window, args.output)
     print(json.dumps(result, indent=2))
