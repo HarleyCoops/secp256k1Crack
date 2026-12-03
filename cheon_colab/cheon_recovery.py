@@ -221,7 +221,7 @@ def ec_add_mixed(a: Point, b: AffinePoint) -> Point:
     x1, y1, z1 = a
     x2, y2 = b
     z1s = z1 * z1 % P
-    u2, s2 = x2 * z1s % P, y2 * z1s % P
+    u2, s2 = x2 * z1s % P, y2 * z1 * z1s % P
     h, r0 = (u2 - x1) % P, (s2 - y1) % P
     if h == 0:
         return ec_double(a) if r0 == 0 else None
@@ -590,7 +590,7 @@ def verify_transcript(path: Path, replay: bool = False) -> dict[str, Any]:
     for record in records:
         expected = pow(group.h, record["exponent"], group.modulus)
         if record["base"] and mode == "field":
-            expected = expected * record["base"] * observation % group.modulus
+            expected = expected * observation % group.modulus
         if expected != record["value"]:
             raise ValueError("DP endpoint value does not match its exponent")
         canonical, point = canonical_for_walk(mode, group, record["value"], record["base"], aux, [])
@@ -720,7 +720,7 @@ def self_test() -> dict[str, Any]:
         point = ec_affine(ec_scalar(scalar))
         table = FixedBaseTable((GX, GY), 4)
         if ec_affine(table.multiply(scalar % N)) != point:
-            raise AssertionError(f"fixed-base scalar multiplication failed for {scalar}")
+            raise AssertionError(f"fixed-table scalar multiplication failed for {scalar}")
     # A short real search produces a transcript whose endpoints and paths are checked.
     group = Subgroup(397, 7, 11)
     x = 321
@@ -747,7 +747,7 @@ def main() -> None:
         group = Subgroup(args.modulus, args.generator, args.q)
         mode = "field" if args.command == "recover-field" else "ec"
         observation = args.observation if mode == "field" else 1
-        aux = None if mode == "ec" else (args.aux_x, args.aux_y)
+        aux = None if mode == "field" else (args.aux_x, args.aux_y)
         result = recover(mode, group, observation, aux, args.workers, args.walks,
                          args.dp_bits, args.max_steps, args.seed, args.window, args.output)
     print(json.dumps(result, indent=2))

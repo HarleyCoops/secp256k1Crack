@@ -127,7 +127,13 @@ def create_sealed_sqdh_oracle(seed_phrase: bytes = b"secp256k1-live-q57-cheon-20
         def reveal_affine(self, h: OracleHandle) -> AffinePoint:
             s = _table[h.token]
             if s not in _point_cache:
-                _point_cache[s] = ec_mul(s, G_PT)
+                # reveal_affine always evaluates [s]G, so use the same
+                # fixed-window path as public BSGS baby-step encoding.
+                try:
+                    from .cheon_recovery import secp256k1_public
+                except ImportError:
+                    from cheon_recovery import secp256k1_public
+                _point_cache[s] = secp256k1_public(s)
             return _point_cache[s]
 
     return SealedOracle()
