@@ -1,0 +1,26 @@
+{
+  "benchmark_k": "0x7776a546c23f660c4e35adc67469eeea21ef4abef47a1686a9de7989e20e6dda",
+  "factorization_verified": true,
+  "S": {
+    "full_residue_mod_S": 3596000,
+    "verified": true
+  },
+  "q57": {
+    "residue_mod_q57": 17723174002147990,
+    "full_residue_mod_6q57": 232446761635339064,
+    "verified": true
+  },
+  "q67": {
+    "residue_mod_q67": 172529964261399068466,
+    "full_residue_mod_6q67": 871424394399056554262,
+    "verified": true
+  },
+  "CRT": {
+    "modulus": 338624364920977752681389262317185522840540224,
+    "modulus_bits": 148,
+    "residue": 241294562934865584317704249645133904082156064,
+    "matches_paper": true,
+    "q108_power_certificate": true
+  },
+  "scope": "This verifies the published 147.9245-bit partial logarithm, not recovery of all 256 key bits."
+}
